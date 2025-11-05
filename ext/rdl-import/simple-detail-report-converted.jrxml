@@ -1,0 +1,109 @@
+<jasperReport name="RDL_Import" language="java" pageWidth="612" pageHeight="792" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="6bc504a4-17c4-4782-9025-aaa1333df5a7">
+	<query language="sql"><![CDATA[SELECT EmployeeID, FirstName, LastName, Department, Salary FROM Employees ORDER BY Department, LastName]]></query>
+	<field name="employeeID" class="java.lang.Integer"/>
+	<field name="firstName" class="java.lang.String"/>
+	<field name="lastName" class="java.lang.String"/>
+	<field name="department" class="java.lang.String"/>
+	<field name="salary" class="java.lang.Double"/>
+	<title height="39">
+		<element kind="staticText" uuid="605ed0ba-bb4a-4fc7-a322-da0324689c55" x="180" y="7" width="216" height="29" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Employee Detail Report]]></text>
+		</element>
+	</title>
+	<columnHeader height="28">
+		<element kind="staticText" uuid="9765f7ec-30d6-494a-8248-7e5a1fb4d861" x="0" y="0" width="43" height="18" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[ID]]></text>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="24fa6e24-0ed5-4930-9814-62fb30541bfa" x="43" y="0" width="108" height="18" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[First Name]]></text>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="14d04c14-06be-44be-9ab4-23fd0abd0c9e" x="151" y="0" width="108" height="18" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Last Name]]></text>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="da7e0816-f015-45fe-b1fa-f3ec2454acef" x="259" y="0" width="130" height="18" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Department]]></text>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="b07c0b9f-d674-4875-9f35-3f4276873c2a" x="389" y="0" width="86" height="18" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Salary]]></text>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="28">
+			<element kind="textField" uuid="7126290c-807f-4282-9afe-44e0f2eede93" x="0" y="0" width="43" height="18" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{employeeID}]]></expression>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="af493f51-06bf-4828-bfcd-9c9405ae5c2d" x="43" y="0" width="108" height="18" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{firstName}]]></expression>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="b1c569bb-e5fa-4aca-890e-4ccfafd1c653" x="151" y="0" width="108" height="18" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{lastName}]]></expression>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="760ba20f-c459-477f-a8a7-247e29ff45c0" x="259" y="0" width="130" height="18" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{department}]]></expression>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="e8b2a63e-3830-45bd-94cd-6dc8a7cd5713" x="389" y="0" width="86" height="18" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{salary}]]></expression>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+		</band>
+	</detail>
+</jasperReport>

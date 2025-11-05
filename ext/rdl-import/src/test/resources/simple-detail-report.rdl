@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSets>
+    <DataSet Name="EmployeeDataSet">
+      <Query>
+        <DataSourceName>EmployeeDB</DataSourceName>
+        <CommandText>SELECT EmployeeID, FirstName, LastName, Department, Salary FROM Employees ORDER BY Department, LastName</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="EmployeeID">
+          <DataField>EmployeeID</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="FirstName">
+          <DataField>FirstName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="LastName">
+          <DataField>LastName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Department">
+          <DataField>Department</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Salary">
+          <DataField>Salary</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <Body>
+    <ReportItems>
+      <!-- Report Title -->
+      <Textbox Name="ReportTitle">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Employee Detail Report</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.1in</Top>
+        <Left>2.5in</Left>
+        <Height>0.4in</Height>
+        <Width>3in</Width>
+      </Textbox>
+
+      <!-- Column Headers -->
+      <Textbox Name="HeaderID">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>ID</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.6in</Top>
+        <Left>0.5in</Left>
+        <Height>0.25in</Height>
+        <Width>0.6in</Width>
+      </Textbox>
+
+      <Textbox Name="HeaderFirstName">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>First Name</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.6in</Top>
+        <Left>1.2in</Left>
+        <Height>0.25in</Height>
+        <Width>1.5in</Width>
+      </Textbox>
+
+      <Textbox Name="HeaderLastName">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Last Name</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.6in</Top>
+        <Left>2.8in</Left>
+        <Height>0.25in</Height>
+        <Width>1.5in</Width>
+      </Textbox>
+
+      <Textbox Name="HeaderDepartment">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Department</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.6in</Top>
+        <Left>4.4in</Left>
+        <Height>0.25in</Height>
+        <Width>1.8in</Width>
+      </Textbox>
+
+      <Textbox Name="HeaderSalary">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Salary</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.6in</Top>
+        <Left>6.3in</Left>
+        <Height>0.25in</Height>
+        <Width>1.2in</Width>
+      </Textbox>
+
+      <!-- Data Fields - Detail Row -->
+      <Textbox Name="EmployeeID">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!EmployeeID.Value</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>1.0in</Top>
+        <Left>0.5in</Left>
+        <Height>0.25in</Height>
+        <Width>0.6in</Width>
+      </Textbox>
+
+      <Textbox Name="FirstName">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!FirstName.Value</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>1.0in</Top>
+        <Left>1.2in</Left>
+        <Height>0.25in</Height>
+        <Width>1.5in</Width>
+      </Textbox>
+
+      <Textbox Name="LastName">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!LastName.Value</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>1.0in</Top>
+        <Left>2.8in</Left>
+        <Height>0.25in</Height>
+        <Width>1.5in</Width>
+      </Textbox>
+
+      <Textbox Name="Department">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!Department.Value</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>1.0in</Top>
+        <Left>4.4in</Left>
+        <Height>0.25in</Height>
+        <Width>1.8in</Width>
+      </Textbox>
+
+      <Textbox Name="Salary">
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Fields!Salary.Value</Value>
+              </TextRun>
+            </TextRuns>
+          </Paragraph>
+        </Paragraphs>
+        <Top>1.0in</Top>
+        <Left>6.3in</Left>
+        <Height>0.25in</Height>
+        <Width>1.2in</Width>
+      </Textbox>
+    </ReportItems>
+    <Height>1.5in</Height>
+  </Body>
+  <Width>8in</Width>
+  <Page>
+    <PageHeight>11in</PageHeight>
+    <PageWidth>8.5in</PageWidth>
+  </Page>
+</Report>
