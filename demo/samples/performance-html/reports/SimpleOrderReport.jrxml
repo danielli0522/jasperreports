@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="SimpleOrderReport"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="simple-test-report-001">
+
+    <!-- 字段定义 - 匹配 OrderPerformanceDataSource -->
+    <field name="Id" class="java.lang.Integer"/>
+    <field name="OrderId" class="java.lang.String"/>
+    <field name="OrderDate" class="java.util.Date"/>
+    <field name="CustomerName" class="java.lang.String"/>
+    <field name="ProductName" class="java.lang.String"/>
+    <field name="Quantity" class="java.lang.Integer"/>
+    <field name="UnitPrice" class="java.math.BigDecimal"/>
+    <field name="TotalAmount" class="java.math.BigDecimal"/>
+
+    <!-- 标题 -->
+    <title>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="10" width="555" height="30" uuid="title-text"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[订单简明报表]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <!-- 列标题 -->
+    <columnHeader>
+        <band height="25">
+            <staticText>
+                <reportElement x="0" y="0" width="50" height="25" uuid="header-id"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="50" y="0" width="100" height="25" uuid="header-orderid"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[订单号]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="150" y="0" width="150" height="25" uuid="header-customer"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[客户名称]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="300" y="0" width="155" height="25" uuid="header-product"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[产品名称]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="455" y="0" width="100" height="25" uuid="header-total"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[总金额]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- 明细行 -->
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="50" height="20" uuid="detail-id"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Id}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="50" y="0" width="100" height="20" uuid="detail-orderid"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{OrderId}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="150" y="0" width="150" height="20" uuid="detail-customer"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{CustomerName}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="300" y="0" width="155" height="20" uuid="detail-product"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ProductName}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement x="455" y="0" width="100" height="20" uuid="detail-total"/>
+                <box rightPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{TotalAmount}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- 页脚 -->
+    <pageFooter>
+        <band height="20">
+            <textField>
+                <reportElement x="400" y="0" width="100" height="20" uuid="page-number"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["第 " + $V{PAGE_NUMBER} + " 页"]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>

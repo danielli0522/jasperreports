@@ -68,121 +68,121 @@
     <detail>
         <band height="25">
             <!-- Level 1 节点 -->
-            <element kind="textField" uuid="level1-name" positionType="Float" mode="Opaque"
+            <element kind="textField" uuid="a1b2c3d4-e5f6-7890-abcd-ef1234567890" positionType="Float" mode="Opaque"
                      x="0" y="3" width="200" height="20" textAdjust="StretchHeight"
                      bookmarkLevel="1" style="Level1Style">
                 <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
                 <expression><![CDATA[$F{nodeName}]]></expression>
                 <anchorNameExpression><![CDATA[$F{nodeName}]]></anchorNameExpression>
             </element>
-            <element kind="textField" uuid="level1-type" positionType="Float" mode="Opaque"
+            <element kind="textField" uuid="b2c3d4e5-f6a7-8901-bcde-f2345678901" positionType="Float" mode="Opaque"
                      x="200" y="3" width="80" height="20" backcolor="#E0E0FF">
                 <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
                 <expression><![CDATA[$F{nodeType}]]></expression>
             </element>
-            <element kind="textField" uuid="level1-sales" positionType="Float" mode="Opaque"
+            <element kind="textField" uuid="c3d4e5f6-a7b8-9012-cdef-3456789012" positionType="Float" mode="Opaque"
                      x="280" y="3" width="100" height="20" pattern="¥#,##0.00"
                      hTextAlign="Right" backcolor="#E0E0FF" bold="true">
                 <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
                 <expression><![CDATA[$F{salesAmount}]]></expression>
             </element>
-            <element kind="textField" uuid="level1-count" positionType="Float" mode="Opaque"
+            <element kind="textField" uuid="d4e5f6g7-b8c9-0123-def0-4567899013" positionType="Float" mode="Opaque"
                      x="380" y="3" width="60" height="20" hTextAlign="Right"
                      backcolor="#E0E0FF" bold="true">
                 <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
                 <expression><![CDATA[$F{orderCount}]]></expression>
             </element>
-            <element kind="textField" uuid="level1-manager" positionType="Float" mode="Opaque"
+            <element kind="textField" uuid="e5f6g7h8-i9j0-1234-567890123414" positionType="Float" mode="Opaque"
                      x="440" y="3" width="75" height="20" backcolor="#E0E0FF">
                 <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
                 <expression><![CDATA[$F{manager}]]></expression>
             </element>
 
             <!-- Level 2 节点 - 缩进20像素 -->
-            <element kind="textField" uuid="level2-name" positionType="Float"
+            <element kind="textField" uuid="f6g7h8i9-j0k1-2345-678901234567" positionType="Float"
                      x="20" y="3" width="180" height="20" textAdjust="StretchHeight"
                      bookmarkLevel="2" style="Level2Style">
                 <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
                 <expression><![CDATA["→ " + $F{nodeName}]]></expression>
                 <anchorNameExpression><![CDATA[$F{nodeName}]]></anchorNameExpression>
             </element>
-            <element kind="textField" uuid="level2-type" positionType="Float"
+            <element kind="textField" uuid="g7h8i9j0-k1l2-3456-789012345678" positionType="Float"
                      x="200" y="3" width="80" height="20">
                 <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
                 <expression><![CDATA[$F{nodeType}]]></expression>
             </element>
-            <element kind="textField" uuid="level2-sales" positionType="Float"
+            <element kind="textField" uuid="h8i9j0k1-l2m3-4567-890123456789" positionType="Float"
                      x="280" y="3" width="100" height="20" pattern="¥#,##0.00"
                      hTextAlign="Right" bold="true" style="Level2Style">
                 <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
                 <expression><![CDATA[$F{salesAmount}]]></expression>
             </element>
-            <element kind="textField" uuid="level2-count" positionType="Float"
+            <element kind="textField" uuid="i9j0k1l2-m3n4-5678-901234567890" positionType="Float"
                      x="380" y="3" width="60" height="20" hTextAlign="Right" style="Level2Style">
                 <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
                 <expression><![CDATA[$F{orderCount}]]></expression>
             </element>
-            <element kind="textField" uuid="level2-manager" positionType="Float"
+            <element kind="textField" uuid="j0k1l2m3-n4o5-6789-012345678901" positionType="Float"
                      x="440" y="3" width="75" height="20">
                 <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
                 <expression><![CDATA[$F{manager}]]></expression>
             </element>
 
             <!-- Level 3 节点 - 缩进40像素 -->
-            <element kind="textField" uuid="level3-name" positionType="Float"
+            <element kind="textField" uuid="k1l2m3n4-o5p6-7890-123456789012" positionType="Float"
                      x="40" y="3" width="160" height="20" textAdjust="StretchHeight"
                      bookmarkLevel="3" style="Level3Style">
                 <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
                 <expression><![CDATA["  ▸ " + $F{nodeName}]]></expression>
                 <anchorNameExpression><![CDATA[$F{nodeName}]]></anchorNameExpression>
             </element>
-            <element kind="textField" uuid="level3-type" positionType="Float"
+            <element kind="textField" uuid="l2m3n4o5-p6q7-8901-234567890123" positionType="Float"
                      x="200" y="3" width="80" height="20">
                 <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
                 <expression><![CDATA[$F{nodeType}]]></expression>
             </element>
-            <element kind="textField" uuid="level3-sales" positionType="Float"
+            <element kind="textField" uuid="m3n4o5p6-q7r8-9012-345678901234" positionType="Float"
                      x="280" y="3" width="100" height="20" pattern="¥#,##0.00"
                      hTextAlign="Right" style="Level3Style">
                 <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
                 <expression><![CDATA[$F{salesAmount}]]></expression>
             </element>
-            <element kind="textField" uuid="level3-count" positionType="Float"
+            <element kind="textField" uuid="n4o5p6q7-r8s9-0123-456789012345" positionType="Float"
                      x="380" y="3" width="60" height="20" hTextAlign="Right">
                 <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
                 <expression><![CDATA[$F{orderCount}]]></expression>
             </element>
-            <element kind="textField" uuid="level3-manager" positionType="Float"
+            <element kind="textField" uuid="o5p6q7r8-s9t0-1234-567890123456" positionType="Float"
                      x="440" y="3" width="75" height="20">
                 <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
                 <expression><![CDATA[$F{manager}]]></expression>
             </element>
 
             <!-- Level 4 节点 - 缩进60像素 -->
-            <element kind="textField" uuid="level4-name" positionType="Float"
+            <element kind="textField" uuid="p6q7r8s9-t0u1-2345-678901234567" positionType="Float"
                      x="60" y="3" width="140" height="20" textAdjust="StretchHeight"
                      bookmarkLevel="4" style="Level4Style">
                 <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
                 <expression><![CDATA["    • " + $F{nodeName}]]></expression>
                 <anchorNameExpression><![CDATA[$F{nodeName}]]></anchorNameExpression>
             </element>
-            <element kind="textField" uuid="level4-type" positionType="Float"
+            <element kind="textField" uuid="q7r8s9t0-u1v2-3456-789012345678" positionType="Float"
                      x="200" y="3" width="80" height="20">
                 <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
                 <expression><![CDATA[$F{nodeType}]]></expression>
             </element>
-            <element kind="textField" uuid="level4-sales" positionType="Float"
+            <element kind="textField" uuid="r8s9t0u1-v2w3-4567-890123456789" positionType="Float"
                      x="280" y="3" width="100" height="20" pattern="¥#,##0.00"
                      hTextAlign="Right">
                 <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
                 <expression><![CDATA[$F{salesAmount}]]></expression>
             </element>
-            <element kind="textField" uuid="level4-count" positionType="Float"
+            <element kind="textField" uuid="s9t0u1v2-w3x4-5678-901234567890" positionType="Float"
                      x="380" y="3" width="60" height="20" hTextAlign="Right">
                 <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
                 <expression><![CDATA[$F{orderCount}]]></expression>
             </element>
-            <element kind="textField" uuid="level4-manager" positionType="Float"
+            <element kind="textField" uuid="t0u1v2w3-x4y5-6789-012345678901" positionType="Float"
                      x="440" y="3" width="75" height="20">
                 <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
                 <expression><![CDATA[$F{manager}]]></expression>
@@ -192,8 +192,8 @@
 
     <!-- 页脚 -->
     <pageFooter height="30">
-        <element kind="line" uuid="footer-line" x="0" y="5" width="515" height="1"/>
-        <element kind="textField" uuid="footer-page" x="200" y="10" width="115" height="15"
+        <element kind="line" uuid="u1v2w3x4-y5z6-7890-123456789012" x="0" y="5" width="515" height="1"/>
+        <element kind="textField" uuid="v2w3x4y5-z6a7-8901-234567890123" x="200" y="10" width="115" height="15"
                  hTextAlign="Center">
             <expression><![CDATA["第 " + $V{PAGE_NUMBER} + " 页"]]></expression>
         </element>
@@ -201,7 +201,7 @@
 
     <!-- 总结 -->
     <summary height="50">
-        <element kind="staticText" uuid="summary-text" x="0" y="20" width="515" height="20"
+        <element kind="staticText" uuid="w3x4y5z6-a7b8-9012-345678901234" x="0" y="20" width="515" height="20"
                  fontSize="10.0" hTextAlign="Center" italic="true">
             <text><![CDATA[提示: 在PDF阅读器中查看左侧书签面板,可以看到完整的树状结构并点击导航]]></text>
         </element>

@@ -12,11 +12,14 @@
 				ShipCountry = $P{Country} AND
 				ShippedDate IS NOT NULL]]></query>
 		<field name="ShippedDate" class="java.sql.Timestamp"/>
+		<field name="Area" class="java.lang.String"/>
 		<field name="ShipRegion" class="java.lang.String"/>
 		<field name="ShipCity" class="java.lang.String"/>
 		<field name="Freight" class="java.lang.Float"/>
 	</dataset>
 	<query language="sql"><![CDATA[SELECT DISTINCT ShipCountry FROM Orders]]></query>
+	<!-- 提供给子数据集的数据源映射：key 为国家名，value 为对应 JRDataSource -->
+	<parameter name="SubDataSources" class="java.util.Map"/>
 	<field name="ShipCountry" class="java.lang.String"/>
 	<detail>
 		<band height="50">
@@ -29,6 +32,8 @@
 						<parameter name="Country">
 							<expression><![CDATA[$F{ShipCountry}]]></expression>
 						</parameter>
+						<!-- 使用从主报表参数传入的 Map 按国家名选择对应的 JRDataSource -->
+						<dataSourceExpression><![CDATA[(net.sf.jasperreports.engine.JRDataSource)((java.util.Map)$P{SubDataSources}).get($F{ShipCountry})]]></dataSourceExpression>
 					</datasetRun>
 				</dataset>
 				<headerCell>
@@ -39,6 +44,28 @@
 						<pen lineWidth="1.0"/>
 					</box>
 				</headerCell>
+				<!-- 新增最上层行分组：Area，用于聚合多个 Region -->
+				<rowGroup name="Area" totalPosition="End" width="60">
+					<bucket class="java.lang.String">
+						<expression><![CDATA[$F{Area}]]></expression>
+					</bucket>
+					<header>
+						<element kind="textField" uuid="a1e9f0e4-6f32-4c9f-b0b1-0f7c2d9d2a11" x="5" y="5" width="50" height="26">
+							<expression><![CDATA[$V{Area} == null ? "No area" : $V{Area}]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</header>
+					<totalHeader mode="Opaque" backcolor="#A0FFA0">
+						<element kind="staticText" uuid="c3c2c7b1-9f9f-4a92-8d5d-1d2d1c2a5f77" x="5" y="0" width="110" height="22" vTextAlign="Middle">
+							<text><![CDATA[Area Total]]></text>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</totalHeader>
+				</rowGroup>
 				<rowGroup name="Region" totalPosition="End" width="50">
 					<bucket class="java.lang.String">
 						<expression><![CDATA[$F{ShipRegion}]]></expression>
@@ -99,6 +126,28 @@
 					<totalHeader mode="Opaque" backcolor="#FFFF60">
 						<element kind="staticText" uuid="837e75c7-0cc4-433d-84b2-2e75e91675dd" x="5" y="5" width="35" height="15">
 							<text><![CDATA[Total]]></text>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</totalHeader>
+				</columnGroup>
+				<!-- 新增季度列分组：在年份与月份之间插入季度层级，扩大列组宽度与复杂性 -->
+				<columnGroup name="ShipQuarter" totalPosition="End" height="25">
+					<bucket class="java.util.Date">
+						<expression><![CDATA[CrosstabApp.truncateToQuarter($F{ShippedDate})]]></expression>
+					</bucket>
+					<header>
+						<element kind="textField" uuid="7f0a4c50-5a88-4c1b-9a66-8a9a0c5e1b13" x="5" y="2" width="35" height="21" hTextAlign="Center">
+							<expression><![CDATA["Q" + CrosstabApp.quarterIndex($V{ShipQuarter})]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</header>
+					<totalHeader mode="Opaque" backcolor="#FFF0A0">
+						<element kind="textField" uuid="6c4f31cf-9d9f-4abd-9b4f-04b21ee69b90" x="5" y="2" width="35" height="21" hTextAlign="Center">
+							<expression><![CDATA[msg("{0,date,yyyy} Q Total", $V{ShipYear})]]></expression>
 						</element>
 						<box>
 							<pen lineWidth="1.0"/>
@@ -195,6 +244,46 @@
 							<expression><![CDATA[$V{FreightSum}]]></expression>
 						</element>
 						<element kind="textField" uuid="d80bb123-0551-4c3a-aa01-b2408f07beb7" x="0" y="12" width="40" height="12" hTextAlign="Right" style="Sans_Bold">
+							<expression><![CDATA[msg("({0,number,percent})", $V{FreightSum} / $V{FreightSum_ShipYear_ALL})]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</contents>
+				</cell>
+				<!-- Area 总计单元格（默认、按月总计、按年总计）用于对应新增行分组的汇总展示 -->
+				<cell height="24" rowTotalGroup="Area">
+					<contents mode="Opaque" backcolor="#A0FFA0">
+						<element kind="textField" uuid="f1f6e2a4-9b65-4b99-8f0b-2a0f66b2c940" x="0" y="0" width="40" height="12" pattern="#0.0" hTextAlign="Right" vTextAlign="Bottom" style="Sans_Bold">
+							<expression><![CDATA[$V{FreightSum}]]></expression>
+						</element>
+						<element kind="textField" uuid="abf40bde-5c64-4b79-8f35-77e0f784a3a2" x="0" y="12" width="40" height="12" hTextAlign="Right" style="Sans_Bold">
+							<expression><![CDATA[msg("({0,number,percent})", $V{FreightSum} / $V{FreightSum_ShipYear_ALL})]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</contents>
+				</cell>
+				<cell rowTotalGroup="Area" columnTotalGroup="ShipMonth">
+					<contents mode="Opaque" backcolor="#A0FFC0">
+						<element kind="textField" uuid="bfbe2a2b-cc61-4d4f-a28f-8e0a3fdc7b5b" x="0" y="0" width="40" height="12" pattern="#0.0" hTextAlign="Right" vTextAlign="Bottom" style="Sans_Bold">
+							<expression><![CDATA[$V{FreightSum}]]></expression>
+						</element>
+						<element kind="textField" uuid="7c7a8e34-3f47-4dca-89f3-1d0b1c3490c8" x="0" y="12" width="40" height="12" hTextAlign="Right" style="Sans_Bold">
+							<expression><![CDATA[msg("({0,number,percent})", $V{FreightSum} / $V{FreightSum_ShipYear_ALL})]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</contents>
+				</cell>
+				<cell rowTotalGroup="Area" columnTotalGroup="ShipYear">
+					<contents mode="Opaque" backcolor="#A0FF60">
+						<element kind="textField" uuid="b6c1c0aa-e4bb-4b9b-9c9c-6b6f6c2f0d1f" x="0" y="0" width="40" height="12" pattern="#0.0" hTextAlign="Right" vTextAlign="Bottom" style="Sans_Bold">
+							<expression><![CDATA[$V{FreightSum}]]></expression>
+						</element>
+						<element kind="textField" uuid="3a3d1a02-2695-4a83-9a6a-92b829b7b25a" x="0" y="12" width="40" height="12" hTextAlign="Right" style="Sans_Bold">
 							<expression><![CDATA[msg("({0,number,percent})", $V{FreightSum} / $V{FreightSum_ShipYear_ALL})]]></expression>
 						</element>
 						<box>

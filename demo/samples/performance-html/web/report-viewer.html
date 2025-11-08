@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>报表查看器 - 订单明细报表</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; }
+        .viewer-header { background: white; padding: 20px; border-bottom: 2px solid #007bff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .viewer-header h1 { color: #333; margin-bottom: 5px; }
+        .header-info { color: #666; font-size: 14px; }
+        .metrics-bar { background: #e7f3ff; padding: 15px 20px; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; border-bottom: 1px solid #ccc; }
+        .metric-item { text-align: center; }
+        .metric-label { font-size: 12px; color: #666; margin-bottom: 5px; }
+        .metric-value { font-size: 18px; font-weight: bold; color: #007bff; }
+        .pagination-nav { background: white; padding: 15px 20px; display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap; border-bottom: 1px solid #ddd; }
+        .nav-btn { padding: 10px 20px; border: 2px solid #007bff; background: white; color: #007bff; border-radius: 5px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
+        .nav-btn:hover:not(:disabled) { background: #007bff; color: white; }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; border-color: #ccc; color: #ccc; }
+        .page-info { font-size: 16px; font-weight: bold; color: #333; padding: 0 20px; }
+        .page-jump { display: flex; align-items: center; gap: 10px; }
+        .page-jump input { width: 80px; padding: 8px; border: 2px solid #ddd; border-radius: 5px; text-align: center; font-size: 14px; }
+        .report-content-wrapper { background: white; margin: 20px; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); min-height: 600px; position: relative; }
+        .loading-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #007bff; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .report-content { overflow-x: auto; }
+        .report-content table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .report-content th, .report-content td { border: 1px solid #ddd; padding: 8px; }
+        .report-content th { background: #e0e0e0; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+    <!-- 页眉 -->
+    <div class="viewer-header">
+        <h1>📊 订单明细报表</h1>
+        <div class="header-info">
+            <span id="testIdDisplay">测试ID: -</span>
+        </div>
+    </div>
+
+    <!-- 性能指标栏 -->
+    <div class="metrics-bar">
+        <div class="metric-item">
+            <div class="metric-label">首页渲染时间</div>
+            <div class="metric-value" id="firstPageRenderTime">-</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-label">当前页渲染时间</div>
+            <div class="metric-value" id="currentPageRenderTime">-</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-label">总页数</div>
+            <div class="metric-value" id="totalPagesDisplay">-</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-label">总记录数</div>
+            <div class="metric-value" id="totalRecordsDisplay">-</div>
+        </div>
+    </div>
+
+    <!-- 分页导航（顶部） -->
+    <nav class="pagination-nav">
+        <button id="firstPageBtn" class="nav-btn">首页</button>
+        <button id="prevPageBtn" class="nav-btn">上一页</button>
+
+        <div class="page-info">
+            第 <span id="currentPageTop">1</span> / <span id="totalPagesTop">1</span> 页
+        </div>
+
+        <button id="nextPageBtn" class="nav-btn">下一页</button>
+        <button id="lastPageBtn" class="nav-btn">尾页</button>
+
+        <div class="page-jump">
+            跳转到: <input type="number" id="pageJumpInput" min="1" value="1">
+            <button id="pageJumpBtn" class="nav-btn">GO</button>
+        </div>
+    </nav>
+
+    <!-- 报表内容区域 -->
+    <div class="report-content-wrapper">
+        <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+            <div class="spinner"></div>
+            <div>加载中...</div>
+        </div>
+
+        <div id="reportContent" class="report-content">
+            <!-- 动态加载的HTML内容 -->
+        </div>
+    </div>
+
+    <!-- 分页导航（底部） -->
+    <nav class="pagination-nav">
+        <button id="firstPageBtnBottom" class="nav-btn">首页</button>
+        <button id="prevPageBtnBottom" class="nav-btn">上一页</button>
+
+        <div class="page-info">
+            第 <span id="currentPageBottom">1</span> / <span id="totalPagesBottom">1</span> 页
+        </div>
+
+        <button id="nextPageBtnBottom" class="nav-btn">下一页</button>
+        <button id="lastPageBtnBottom" class="nav-btn">尾页</button>
+    </nav>
+
+    <script>
+        let testId = null;
+        let currentPage = 1;
+        let totalPages = 1;
+        let firstPageRenderTime = null;
+
+        // 初始化
+        function init() {
+            const params = new URLSearchParams(window.location.search);
+            testId = params.get('testId');
+
+            if (!testId) {
+                alert('缺少测试ID参数');
+                return;
+            }
+
+            document.getElementById('testIdDisplay').textContent = `测试ID: ${testId}`;
+
+            bindEvents();
+            loadMetadata();
+            loadPage(1);
+        }
+
+        function bindEvents() {
+            document.getElementById('firstPageBtn').addEventListener('click', () => navigateToPage(1));
+            document.getElementById('firstPageBtnBottom').addEventListener('click', () => navigateToPage(1));
+
+            document.getElementById('prevPageBtn').addEventListener('click', () => navigateToPage(currentPage - 1));
+            document.getElementById('prevPageBtnBottom').addEventListener('click', () => navigateToPage(currentPage - 1));
+
+            document.getElementById('nextPageBtn').addEventListener('click', () => navigateToPage(currentPage + 1));
+            document.getElementById('nextPageBtnBottom').addEventListener('click', () => navigateToPage(currentPage + 1));
+
+            document.getElementById('lastPageBtn').addEventListener('click', () => navigateToPage(totalPages));
+            document.getElementById('lastPageBtnBottom').addEventListener('click', () => navigateToPage(totalPages));
+
+            document.getElementById('pageJumpBtn').addEventListener('click', () => {
+                const pageNum = parseInt(document.getElementById('pageJumpInput').value);
+                navigateToPage(pageNum);
+            });
+
+            document.getElementById('pageJumpInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const pageNum = parseInt(e.target.value);
+                    navigateToPage(pageNum);
+                }
+            });
+        }
+
+        async function loadMetadata() {
+            try {
+                const response = await fetch(`http://localhost:8083/api/report/metrics/${testId}`);
+                const metadata = await response.json();
+
+                totalPages = metadata.totalPages;
+
+                document.getElementById('totalPagesTop').textContent = totalPages;
+                document.getElementById('totalPagesBottom').textContent = totalPages;
+                document.getElementById('totalPagesDisplay').textContent = formatNumber(totalPages);
+                document.getElementById('totalRecordsDisplay').textContent = formatNumber(metadata.totalRecords);
+
+                document.getElementById('pageJumpInput').max = totalPages;
+
+            } catch (error) {
+                console.error('加载元数据失败:', error);
+            }
+        }
+
+        async function loadPage(pageNumber) {
+            if (pageNumber < 1 || pageNumber > totalPages) {
+                return;
+            }
+
+            try {
+                showLoading();
+
+                const frontendStartTime = performance.now();
+
+                const response = await fetch(`http://localhost:8083/api/report/page/${testId}/${pageNumber}`);
+                const data = await response.json();
+
+                document.getElementById('reportContent').innerHTML = data.htmlContent;
+
+                const frontendRenderTime = performance.now() - frontendStartTime;
+
+                hideLoading();
+
+                currentPage = pageNumber;
+                updatePageInfo();
+
+                const totalRenderTime = frontendRenderTime;
+                document.getElementById('currentPageRenderTime').textContent = `${totalRenderTime.toFixed(0)}ms`;
+
+                if (pageNumber === 1 && firstPageRenderTime === null) {
+                    firstPageRenderTime = totalRenderTime;
+                    document.getElementById('firstPageRenderTime').textContent = `${firstPageRenderTime.toFixed(0)}ms`;
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                hideLoading();
+                alert('加载页面失败: ' + error.message);
+            }
+        }
+
+        function navigateToPage(pageNumber) {
+            if (pageNumber >= 1 && pageNumber <= totalPages) {
+                loadPage(pageNumber);
+            }
+        }
+
+        function updatePageInfo() {
+            document.getElementById('currentPageTop').textContent = currentPage;
+            document.getElementById('currentPageBottom').textContent = currentPage;
+            document.getElementById('pageJumpInput').value = currentPage;
+
+            const isFirstPage = currentPage === 1;
+            const isLastPage = currentPage === totalPages;
+
+            document.getElementById('firstPageBtn').disabled = isFirstPage;
+            document.getElementById('firstPageBtnBottom').disabled = isFirstPage;
+            document.getElementById('prevPageBtn').disabled = isFirstPage;
+            document.getElementById('prevPageBtnBottom').disabled = isFirstPage;
+
+            document.getElementById('lastPageBtn').disabled = isLastPage;
+            document.getElementById('lastPageBtnBottom').disabled = isLastPage;
+            document.getElementById('nextPageBtn').disabled = isLastPage;
+            document.getElementById('nextPageBtnBottom').disabled = isLastPage;
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        // 启动
+        init();
+    </script>
+</body>
+</html>

@@ -33,5 +33,21 @@
 			<scope>compile</scope>
 			<optional>false</optional>
 		</dependency>
+		<!-- Ensure JDT compiler is available at runtime for in-memory compilation -->
+		<dependency>
+			<groupId>net.sf.jasperreports</groupId>
+			<artifactId>jasperreports-jdt</artifactId>
+			<version>${revision}</version>
+			<scope>runtime</scope>
+			<optional>false</optional>
+		</dependency>
+		<!-- PDF export extension so JasperExportManager.exportReportToPdfFile works -->
+		<dependency>
+			<groupId>net.sf.jasperreports</groupId>
+			<artifactId>jasperreports-pdf</artifactId>
+			<version>${revision}</version>
+			<scope>runtime</scope>
+			<optional>false</optional>
+		</dependency>
 	</dependencies>
 </project>

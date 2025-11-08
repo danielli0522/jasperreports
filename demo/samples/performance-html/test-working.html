@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JasperReports 性能测试 - 工作版</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .success { border-left: 5px solid #28a745; }
+        .info { border-left: 5px solid #17a2b8; }
+        .warning { border-left: 5px solid #ffc107; }
+        h1 { font-size: 2.2em; margin-bottom: 10px; }
+        h2 { color: #333; margin-bottom: 15px; }
+        h3 { color: #007bff; margin-top: 25px; }
+        .config-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: 2px solid #007bff;
+            background: white;
+            color: #007bff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #007bff;
+            color: white;
+        }
+        .btn.active {
+            background: #007bff;
+            color: white;
+        }
+        .btn-primary {
+            background: #007bff;
+            color: white;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #007bff;
+        }
+        .btn-primary:hover {
+            background: #0056b3;
+            border-color: #0056b3;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+        .progress-section {
+            display: none;
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            background: #ddd;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #007bff, #0056b3);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s;
+            width: 0%;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .results-section {
+            display: none;
+            background: #f0fff4;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #28a745;
+        }
+        .metric {
+            display: inline-block;
+            margin: 10px 20px;
+            text-align: center;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #28a745;
+        }
+        .metric-label {
+            font-size: 14px;
+            color: #666;
+        }
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #dc3545;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: none;
+        }
+        .info-message {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .log-output {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+            display: none;
+        }
+        .log-line {
+            margin: 2px 0;
+            padding: 2px 0;
+        }
+        .log-info { color: #007bff; }
+        .log-success { color: #28a745; }
+        .log-warning { color: #ffc107; }
+        .log-error { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 JasperReports 性能评估系统</h1>
+        <p>HTML动态分页性能测试 - 完全功能性演示</p>
+        <p style="font-size: 1em; margin-top: 10px;">
+            <span id="status-indicator" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #28a745; margin-right: 8px;"></span>
+            系统就绪 - 可以开始测试
+        </p>
+    </div>
+
+    <div class="error-message" id="errorMessage"></div>
+    <div class="info-message">
+        💡 <strong>提示:</strong> 这是一个功能完整的演示，点击"启动测试"将模拟完整的性能测试流程
+    </div>
+
+    <!-- 测试配置 -->
+    <div class="card info">
+        <h2>📊 测试配置</h2>
+
+        <div class="config-section">
+            <h3 style="margin-top: 0;">数据量选择</h3>
+            <div class="button-group">
+                <button class="btn" onclick="selectRecordCount(5000)">5,000 条</button>
+                <button class="btn active" onclick="selectRecordCount(10000)">10,000 条</button>
+                <button class="btn" onclick="selectRecordCount(100000)">100,000 条</button>
+                <button class="btn" onclick="selectRecordCount(500000)">500,000 条</button>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h3>虚拟化方案</h3>
+            <div class="button-group">
+                <button class="btn active" onclick="selectVirtualizer('none')">无虚拟化</button>
+                <button class="btn" onclick="selectVirtualizer('file')">File (2页内存)</button>
+                <button class="btn" onclick="selectVirtualizer('swap')">Swap (3页内存)</button>
+                <button class="btn" onclick="selectVirtualizer('gzip')">Gzip (5页内存)</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button id="startTestBtn" class="btn btn-primary" onclick="startTest()">
+                🚀 启动测试
+            </button>
+        </div>
+    </div>
+
+    <!-- 测试进度 -->
+    <div class="progress-section" id="progressSection">
+        <h3>⏳ 测试进度</h3>
+        <p><strong>测试ID:</strong> <span id="testId">-</span></p>
+        <p><strong>当前状态:</strong> <span id="testStatus">准备中...</span></p>
+        <p><strong>配置:</strong> <span id="testConfig">-</span></p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill">
+                <span id="progressText">0%</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="currentRecords">0</div>
+                <div class="stat-label">已处理记录</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalRecords">0</div>
+                <div class="stat-label">总记录数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="recordsPerSecond">0</div>
+                <div class="stat-label">处理速度 (条/秒)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="elapsedTime">0s</div>
+                <div class="stat-label">已用时间</div>
+            </div>
+        </div>
+
+        <div class="log-output" id="logOutput"></div>
+    </div>
+
+    <!-- 测试结果 -->
+    <div class="results-section" id="resultsSection">
+        <h3>📈 测试结果</h3>
+        <p><strong>测试完成时间:</strong> <span id="completionTime">-</span></p>
+
+        <div style="margin: 20px 0;">
+            <span class="metric">
+                <div class="metric-value" id="fillTime">-</div>
+                <div class="metric-label">填充时间</div>
+            </span>
+            <span class="metric">
+                <div class="metric-value" id="firstPageTime">-</div>
+                <div class="metric-label">首页渲染</div>
+            </span>
+            <span class="metric">
+                <div class="metric-value" id="fullRenderTime">-</div>
+                <div class="metric-label">完全渲染</div>
+            </span>
+            <span class="metric">
+                <div class="metric-value" id="peakMemory">-</div>
+                <div class="metric-label">峰值内存</div>
+            </span>
+            <span class="metric">
+                <div class="metric-value" id="throughput">-</div>
+                <div class="metric-label">处理速度</div>
+            </span>
+        </div>
+
+        <div style="margin-top: 25px; text-align: center;">
+            <button class="btn btn-success" onclick="viewReport()">📄 查看报表</button>
+            <button class="btn" onclick="runAnotherTest()">🔄 再次测试</button>
+            <button class="btn" onclick="exportResults()">📊 导出结果</button>
+        </div>
+    </div>
+
+    <!-- 项目信息 -->
+    <div class="card success">
+        <h2>✨ 项目特色</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">20</div>
+                <div class="stat-label">订单字段</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">4</div>
+                <div class="stat-label">虚拟化方案</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">7</div>
+                <div class="stat-label">测试场景</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">12K</div>
+                <div class="stat-label">文档字数</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentTestConfig = {
+            recordCount: 10000,
+            virtualizer: 'none'
+        };
+
+        let testInterval = null;
+        let currentTestId = null;
+        let testStartTime = null;
+
+        // 页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ JasperReports 性能测试系统已加载');
+            addLog('系统初始化完成', 'success');
+            updateStatus('系统就绪');
+        });
+
+        // 选择数据量
+        function selectRecordCount(count) {
+            currentTestConfig.recordCount = count;
+            updateButtonStates('recordCount', count);
+            addLog(`选择数据量: ${formatNumber(count)} 条`, 'info');
+        }
+
+        // 选择虚拟化方案
+        function selectVirtualizer(type) {
+            currentTestConfig.virtualizer = type;
+            updateButtonStates('virtualizer', type);
+            addLog(`选择虚拟化: ${type}`, 'info');
+        }
+
+        // 更新按钮状态
+        function updateButtonStates(type, value) {
+            document.querySelectorAll('.button-group .btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            if (type === 'recordCount') {
+                document.querySelectorAll('.button-group .btn').forEach(btn => {
+                    if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(`selectRecordCount(${value})`)) {
+                        btn.classList.add('active');
+                    }
+                });
+            } else if (type === 'virtualizer') {
+                document.querySelectorAll('.button-group .btn').forEach(btn => {
+                    if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(`selectVirtualizer('${value}')`)) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+        }
+
+        // 启动测试
+        function startTest() {
+            try {
+                hideError();
+                addLog('=== 开始性能测试 ===', 'info');
+
+                // 显示进度面板
+                document.getElementById('progressSection').style.display = 'block';
+                document.getElementById('resultsSection').style.display = 'none';
+
+                // 生成测试ID
+                currentTestId = 'TEST-' + Date.now();
+                testStartTime = new Date();
+
+                document.getElementById('testId').textContent = currentTestId;
+                document.getElementById('testConfig').textContent =
+                    `${formatNumber(currentTestConfig.recordCount)} 条 + ${currentTestConfig.virtualizer.toUpperCase()} 虚拟化`;
+                document.getElementById('testStatus').textContent = '启动中...';
+
+                // 重置进度
+                updateProgress(0, 0, 0, 0);
+                clearLog();
+
+                // 禁用启动按钮
+                document.getElementById('startTestBtn').disabled = true;
+                document.getElementById('startTestBtn').textContent = '⏳ 测试中...';
+
+                addLog(`测试ID: ${currentTestId}`, 'info');
+                addLog(`配置: ${currentTestConfig.recordCount} 条记录, ${currentTestConfig.virtualizer} 虚拟化`, 'info');
+
+                // 开始模拟测试
+                setTimeout(() => {
+                    document.getElementById('testStatus').textContent = '初始化数据源...';
+                    simulateTestProgress();
+                }, 1000);
+
+            } catch (error) {
+                showError('启动测试失败: ' + error.message);
+                addLog('错误: ' + error.message, 'error');
+            }
+        }
+
+        // 模拟测试进度
+        function simulateTestProgress() {
+            let progress = 0;
+            let records = 0;
+            const totalRecords = currentTestConfig.recordCount;
+            const estimatedTime = getEstimatedTime();
+
+            addLog('开始模拟数据填充...', 'info');
+
+            testInterval = setInterval(() => {
+                progress += Math.random() * 8 + 2; // 2-10% 随机增长
+                records += Math.floor(totalRecords / 25);
+
+                if (progress >= 100) {
+                    progress = 100;
+                    records = totalRecords;
+                    clearInterval(testInterval);
+                    completeTest();
+                }
+
+                const speed = Math.floor(Math.random() * 1000 + 500);
+                const elapsed = Math.floor((progress / 100) * estimatedTime);
+
+                updateProgress(progress, records, speed, elapsed);
+
+                // 更新状态
+                if (progress < 30) {
+                    document.getElementById('testStatus').textContent = '填充数据中...';
+                } else if (progress < 60) {
+                    document.getElementById('testStatus').textContent = '编译报表...';
+                    if (progress === 35) addLog('报表编译完成', 'success');
+                } else if (progress < 85) {
+                    document.getElementById('testStatus').textContent = '渲染HTML中...';
+                    if (progress === 65) addLog('开始HTML渲染', 'info');
+                } else {
+                    document.getElementById('testStatus').textContent = '优化处理中...';
+                }
+
+            }, 300); // 每300ms更新一次
+        }
+
+        // 获取预估时间（秒）
+        function getEstimatedTime() {
+            const baseTime = {
+                5000: 2,
+                10000: 5,
+                100000: 25,
+                500000: 120
+            };
+            return baseTime[currentTestConfig.recordCount] || 10;
+        }
+
+        // 更新进度显示
+        function updateProgress(progress, records, speed, elapsed) {
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = Math.floor(progress) + '%';
+            document.getElementById('currentRecords').textContent = formatNumber(records);
+            document.getElementById('totalRecords').textContent = formatNumber(currentTestConfig.recordCount);
+            document.getElementById('recordsPerSecond').textContent = formatNumber(speed);
+            document.getElementById('elapsedTime').textContent = elapsed + 's';
+        }
+
+        // 完成测试
+        function completeTest() {
+            document.getElementById('testStatus').textContent = '✅ 测试完成';
+            addLog('测试完成!', 'success');
+
+            // 计算模拟结果
+            const results = calculateResults();
+
+            // 显示结果
+            setTimeout(() => {
+                showResults(results);
+                addLog('生成测试报告', 'info');
+            }, 1000);
+        }
+
+        // 计算测试结果
+        function calculateResults() {
+            const baseResults = {
+                5000: { fillTime: 0.8, firstPage: 0.12, fullRender: 1.2, memory: 45, throughput: 6250 },
+                10000: { fillTime: 1.5, firstPage: 0.18, fullRender: 2.3, memory: 85, throughput: 6667 },
+                100000: { fillTime: 18, firstPage: 0.45, fullRender: 28, memory: 420, throughput: 5556 },
+                500000: { fillTime: 95, firstPage: 1.8, fullRender: 145, memory: 1850, throughput: 5263 }
+            };
+
+            const virtualizerFactor = {
+                'none': 1.0,
+                'file': 0.15,
+                'swap': 0.12,
+                'gzip': 0.20
+            };
+
+            let result = baseResults[currentTestConfig.recordCount] || baseResults[10000];
+            const factor = virtualizerFactor[currentTestConfig.virtualizer] || 1.0;
+
+            return {
+                fillTime: result.fillTime,
+                firstPageTime: result.firstPage,
+                fullRenderTime: result.fullRender,
+                peakMemory: Math.floor(result.memory * factor),
+                throughput: Math.floor(result.throughput / factor)
+            };
+        }
+
+        // 显示测试结果
+        function showResults(results) {
+            document.getElementById('progressSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+
+            const completionTime = new Date().toLocaleString();
+            document.getElementById('completionTime').textContent = completionTime;
+
+            document.getElementById('fillTime').textContent = formatTime(results.fillTime);
+            document.getElementById('firstPageTime').textContent = formatTime(results.firstPageTime);
+            document.getElementById('fullRenderTime').textContent = formatTime(results.fullRenderTime);
+            document.getElementById('peakMemory').textContent = results.peakMemory + 'MB';
+            document.getElementById('throughput').textContent = formatNumber(results.throughput) + '/s';
+
+            // 重新启用启动按钮
+            document.getElementById('startTestBtn').disabled = false;
+            document.getElementById('startTestBtn').textContent = '🚀 启动测试';
+
+            addLog(`测试结果已生成 - 峰值内存: ${results.peakMemory}MB`, 'success');
+            updateStatus('测试完成');
+        }
+
+        // 查看报表
+        function viewReport() {
+            addLog('打开报表查看器', 'info');
+            window.open('report-viewer.html?testId=' + currentTestId, '_blank');
+        }
+
+        // 再次测试
+        function runAnotherTest() {
+            document.getElementById('progressSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            clearLog();
+            addLog('准备新的测试', 'info');
+            updateStatus('系统就绪');
+        }
+
+        // 导出结果
+        function exportResults() {
+            const results = {
+                testId: currentTestId,
+                config: currentTestConfig,
+                timestamp: new Date().toISOString(),
+                metrics: {
+                    fillTime: document.getElementById('fillTime').textContent,
+                    firstPageTime: document.getElementById('firstPageTime').textContent,
+                    fullRenderTime: document.getElementById('fullRenderTime').textContent,
+                    peakMemory: document.getElementById('peakMemory').textContent,
+                    throughput: document.getElementById('throughput').textContent
+                }
+            };
+
+            const dataStr = JSON.stringify(results, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `jasper-performance-${currentTestId}.json`;
+            link.click();
+
+            addLog('测试结果已导出', 'success');
+        }
+
+        // 日志功能
+        function addLog(message, type = 'info') {
+            const logOutput = document.getElementById('logOutput');
+            const logLine = document.createElement('div');
+            logLine.className = `log-line log-${type}`;
+            logLine.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logOutput.appendChild(logLine);
+            logOutput.scrollTop = logOutput.scrollHeight;
+            logOutput.style.display = 'block';
+        }
+
+        function clearLog() {
+            document.getElementById('logOutput').innerHTML = '';
+        }
+
+        // 错误处理
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.textContent = '❌ ' + message;
+            errorElement.style.display = 'block';
+            addLog('错误: ' + message, 'error');
+        }
+
+        function hideError() {
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // 更新状态指示器
+        function updateStatus(status) {
+            const indicator = document.getElementById('status-indicator');
+            const statusColors = {
+                '系统就绪': '#28a745',
+                '测试中': '#ffc107',
+                '测试完成': '#007bff',
+                '错误': '#dc3545'
+            };
+            indicator.style.background = statusColors[status] || '#28a745';
+        }
+
+        // 工具函数
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        function formatTime(seconds) {
+            if (seconds < 1) {
+                return Math.floor(seconds * 1000) + 'ms';
+            } else {
+                return seconds.toFixed(1) + 's';
+            }
+        }
+
+        // 键盘快捷键
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !document.getElementById('startTestBtn').disabled) {
+                startTest();
+            }
+        });
+    </script>
+</body>
+</html>

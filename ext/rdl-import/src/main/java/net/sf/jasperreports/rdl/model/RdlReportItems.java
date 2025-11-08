@@ -37,6 +37,14 @@ public class RdlReportItems
 	@JacksonXmlElementWrapper(useWrapping = false)
 	private List<RdlTextbox> textbox;
 
+	@JacksonXmlProperty(localName = "Image")
+	@JacksonXmlElementWrapper(useWrapping = false)
+	private List<RdlImage> image;
+
+	@JacksonXmlProperty(localName = "Tablix")
+	@JacksonXmlElementWrapper(useWrapping = false)
+	private List<RdlTablix> tablix;
+
 	public List<RdlTextbox> getTextbox()
 	{
 		return textbox;
@@ -45,5 +53,25 @@ public class RdlReportItems
 	public void setTextbox(List<RdlTextbox> textbox)
 	{
 		this.textbox = textbox;
+	}
+
+	public List<RdlImage> getImage()
+	{
+		return image;
+	}
+
+	public void setImage(List<RdlImage> image)
+	{
+		this.image = image;
+	}
+
+	public List<RdlTablix> getTablix()
+	{
+		return tablix;
+	}
+
+	public void setTablix(List<RdlTablix> tablix)
+	{
+		this.tablix = tablix;
 	}
 }

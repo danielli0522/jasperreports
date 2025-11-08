@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="HighVolumeDetailReport"
+              pageWidth="1200" pageHeight="1192"  <!-- 更宽的页面以容纳20列 -->
+              columnWidth="1140" leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30"
+              orientation="Landscape"
+              uuid="a1b2c3d4-e5f6-7890-abcd-ef1234567890">
+
+    <!-- 启用性能优化属性 -->
+    <property name="net.sf.jasperreports.export.html.exclude.origin.keep.size" value="true"/>
+    <property name="net.sf.jasperreports.print.keep.full.text" value="true"/>
+    <property name="net.sf.jasperreports.export.xls.wrap.text" value="false"/>
+
+    <!-- 报表参数 -->
+    <parameter name="ReportTitle" class="java.lang.String"/>
+    <parameter name="GeneratedDate" class="java.util.Date"/>
+    <parameter name="TotalRecords" class="java.lang.Integer"/>
+
+    <!-- 数据字段定义 -->
+    <field name="Id" class="java.lang.Integer"/>
+    <field name="OrderId" class="java.lang.String"/>
+    <field name="OrderDate" class="java.lang.String"/>
+    <field name="ProductName" class="java.lang.String"/>
+    <field name="Category" class="java.lang.String"/>
+    <field name="CustomerName" class="java.lang.String"/>
+    <field name="Region" class="java.lang.String"/>
+    <field name="SalesRep" class="java.lang.String"/>
+    <field name="Quantity" class="java.lang.Integer"/>
+    <field name="UnitPrice" class="java.math.BigDecimal"/>
+    <field name="TotalAmount" class="java.math.BigDecimal"/>
+    <field name="Discount" class="java.math.BigDecimal"/>
+    <field name="NetAmount" class="java.math.BigDecimal"/>
+    <field name="Priority" class="java.lang.String"/>
+    <field name="Status" class="java.lang.String"/>
+    <field name="ShippingMethod" class="java.lang.String"/>
+    <field name="DeliveryDate" class="java.lang.String"/>
+    <field name="CustomerCode" class="java.lang.String"/>
+    <field name="ProductCode" class="java.lang.String"/>
+    <field name="Warehouse" class="java.lang.String"/>
+    <field name="Weight" class="java.lang.String"/>
+    <field name="TrackingNumber" class="java.lang.String"/>
+
+    <!-- 变量定义 -->
+    <variable name="TotalQuantity" class="java.lang.Long" calculation="Sum">
+        <variableExpression><![CDATA[$F{Quantity}]]></variableExpression>
+    </variable>
+
+    <variable name="TotalAmount" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{NetAmount}]]></variableExpression>
+    </variable>
+
+    <variable name="AvgOrderValue" class="java.math.BigDecimal" calculation="Average">
+        <variableExpression><![CDATA[$F{NetAmount}]]></variableExpression>
+    </variable>
+
+    <variable name="PageRowCount" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{Id}]]></variableExpression>
+    </variable>
+
+    <variable name="TotalRowCount" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{Id}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <!-- 样式定义 -->
+    <style name="Base" default="true" fontName="Arial" fontSize="8" pdfFontName="Arial"/>
+    <style name="Header" style="Base" fontName="Arial" fontSize="10" bold="true" forecolor="#FFFFFF" backcolor="#2C3E50"/>
+    <style name="Title" style="Base" fontName="Arial" fontSize="16" bold="true" forecolor="#2C3E50"/>
+    <style name="SubTitle" style="Base" fontName="Arial" fontSize="12" forecolor="#34495E"/>
+    <style name="Data" style="Base" fontName="Arial" fontSize="9"/>
+    <style name="DataAlternate" style="Data" backcolor="#F8F9FA"/>
+    <style name="Highlight" style="Data" forecolor="#E74C3C" bold="true"/>
+    <style name="Footer" style="Base" fontName="Arial" fontSize="9" forecolor="#7F8C8D"/>
+    <style name="Summary" style="Header" fontSize="11" backcolor="#34495E"/>
+
+    <!-- 状态颜色样式 -->
+    <style name="StatusCompleted" style="Data" forecolor="#27AE60"/>
+    <style name="StatusProcessing" style="Data" forecolor="#F39C12"/>
+    <style name="StatusPending" style="Data" forecolor="#8E44AD"/>
+    <style name="StatusShipped" style="Data" forecolor="#3498DB"/>
+
+    <!-- 优先级颜色样式 -->
+    <style name="PriorityHigh" style="Data" forecolor="#E74C3C" bold="true"/>
+    <style name="PriorityUrgent" style="Data" forecolor="#C0392B" bold="true" forecolor="#E74C3C" backcolor="#FADBD8"/>
+
+    <!-- 标题区域 -->
+    <title height="80">
+        <band height="80">
+            <element kind="staticText" uuid="title-1" x="0" y="10" width="782" height="30" style="Title" hTextAlign="Center">
+                <text><![CDATA[高容量明细报表 (High Volume Detail Report)]]></text>
+            </element>
+
+            <element kind="textField" uuid="title-2" x="0" y="40" width="200" height="20" style="SubTitle">
+                <expression><![CDATA["生成时间: " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format($P{GeneratedDate})]]></expression>
+            </element>
+
+            <element kind="textField" uuid="title-3" x="400" y="40" width="200" height="20" style="SubTitle" hTextAlign="Center">
+                <expression><![CDATA["总记录数: " + $P{TotalRecords}]]></expression>
+            </element>
+
+            <element kind="textField" uuid="title-4" x="600" y="40" width="182" height="20" style="SubTitle" hTextAlign="Right">
+                <expression><![CDATA[$P{ReportTitle} == null ? "" : $P{ReportTitle}]]></expression>
+            </element>
+        </band>
+    </title>
+
+    <!-- 列头定义 -->
+    <columnHeader height="25">
+        <band height="25">
+            <!-- 第一列组：基本信息 -->
+            <element kind="staticText" uuid="header-id" x="5" y="2" width="35" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[ID]]></text>
+            </element>
+            <element kind="staticText" uuid="header-order" x="40" y="2" width="70" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[订单号]]></text>
+            </element>
+            <element kind="staticText" uuid="header-date" x="110" y="2" width="65" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[订单日期]]></text>
+            </element>
+
+            <!-- 第二列组：产品信息 -->
+            <element kind="staticText" uuid="header-product" x="175" y="2" width="120" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[产品名称]]></text>
+            </element>
+            <element kind="staticText" uuid="header-category" x="295" y="2" width="60" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[分类]]></text>
+            </element>
+
+            <!-- 第三列组：客户信息 -->
+            <element kind="staticText" uuid="header-customer" x="355" y="2" width="100" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[客户名称]]></text>
+            </element>
+            <element kind="staticText" uuid="header-region" x="455" y="2" width="50" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[地区]]></text>
+            </element>
+            <element kind="staticText" uuid="header-rep" x="505" y="2" width="50" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[销售代表]]></text>
+            </element>
+
+            <!-- 第四列组：金额信息 -->
+            <element kind="staticText" uuid="header-quantity" x="555" y="2" width="40" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[数量]]></text>
+            </element>
+            <element kind="staticText" uuid="header-unit" x="595" y="2" width="50" height="21" style="Header" hTextAlign="Right" vTextAlign="Middle">
+                <text><![CDATA[单价]]></text>
+            </element>
+            <element kind="staticText" uuid="header-total" x="645" y="2" width="50" height="21" style="Header" hTextAlign="Right" vTextAlign="Middle">
+                <text><![CDATA[总金额]]></text>
+            </element>
+
+            <!-- 第五列组：状态信息 -->
+            <element kind="staticText" uuid="header-status" x="695" y="2" width="42" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[状态]]></text>
+            </element>
+            <element kind="staticText" uuid="header-priority" x="737" y="2" width="40" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[优先级]]></text>
+            </element>
+
+            <!-- 第六列组：扩展信息 -->
+            <element kind="staticText" uuid="header-customer-code" x="777" y="2" width="70" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[客户编码]]></text>
+            </element>
+            <element kind="staticText" uuid="header-product-code" x="847" y="2" width="65" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[产品编码]]></text>
+            </element>
+            <element kind="staticText" uuid="header-warehouse" x="912" y="2" width="50" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[仓库]]></text>
+            </element>
+            <element kind="staticText" uuid="header-weight" x="962" y="2" width="50" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[重量]]></text>
+            </element>
+            <element kind="staticText" uuid="header-tracking" x="1012" y="2" width="120" height="21" style="Header" hTextAlign="Center" vTextAlign="Middle">
+                <text><![CDATA[快递单号]]></text>
+            </element>
+        </band>
+    </columnHeader>
+
+    <!-- 明细数据区域 -->
+    <detail>
+        <band height="18" splitType="Prevent">
+            <!-- 基本信息列 -->
+            <element kind="textField" uuid="data-id" x="5" y="1" width="35" height="16" style="Data" hTextAlign="Right">
+                <expression><![CDATA[$F{Id}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-order" x="40" y="1" width="70" height="16" style="Data">
+                <expression><![CDATA[$F{OrderId}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-date" x="110" y="1" width="65" height="16" style="Data" hTextAlign="Center">
+                <expression><![CDATA[$F{OrderDate}]]></expression>
+            </element>
+
+            <!-- 产品信息列 -->
+            <element kind="textField" uuid="data-product" x="175" y="1" width="120" height="16" style="Data">
+                <expression><![CDATA[$F{ProductName}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-category" x="295" y="1" width="60" height="16" style="Data" hTextAlign="Center">
+                <expression><![CDATA[$F{Category}]]></expression>
+            </element>
+
+            <!-- 客户信息列 -->
+            <element kind="textField" uuid="data-customer" x="355" y="1" width="100" height="16" style="Data">
+                <expression><![CDATA[$F{CustomerName}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-region" x="455" y="1" width="50" height="16" style="Data" hTextAlign="Center">
+                <expression><![CDATA[$F{Region}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-rep" x="505" y="1" width="50" height="16" style="Data">
+                <expression><![CDATA[$F{SalesRep}]]></expression>
+            </element>
+
+            <!-- 金额信息列 -->
+            <element kind="textField" uuid="data-quantity" x="555" y="1" width="40" height="16" style="Data" hTextAlign="Right">
+                <expression><![CDATA[$F{Quantity}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-unit" x="595" y="1" width="50" height="16" style="Data" hTextAlign="Right" pattern="¥#,##0.00">
+                <expression><![CDATA[$F{UnitPrice}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-total" x="645" y="1" width="50" height="16" style="Data" hTextAlign="Right" pattern="¥#,##0.00">
+                <expression><![CDATA[$F{NetAmount}]]></expression>
+            </element>
+
+            <!-- 状态信息列 -->
+            <element kind="textField" uuid="data-status" x="695" y="1" width="42" height="16" style="Data" hTextAlign="Center">
+                <printWhenExpression><![CDATA["已完成".equals($F{Status})]]></printWhenExpression>
+                <expression><![CDATA[$F{Status}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-status-processing" x="695" y="1" width="42" height="16" style="StatusProcessing" hTextAlign="Center">
+                <printWhenExpression><![CDATA["处理中".equals($F{Status})]]></printWhenExpression>
+                <expression><![CDATA[$F{Status}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-status-pending" x="695" y="1" width="42" height="16" style="StatusPending" hTextAlign="Center">
+                <printWhenExpression><![CDATA["待审核".equals($F{Status})]]></printWhenExpression>
+                <expression><![CDATA[$F{Status}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-status-shipped" x="695" y="1" width="42" height="16" style="StatusShipped" hTextAlign="Center">
+                <printWhenExpression><![CDATA["已发货".equals($F{Status})]]></printWhenExpression>
+                <expression><![CDATA[$F{Status}]]></expression>
+            </element>
+
+            <!-- 优先级列 -->
+            <element kind="textField" uuid="data-priority-normal" x="737" y="1" width="40" height="16" style="Data" hTextAlign="Center">
+                <printWhenExpression><![CDATA[!("高".equals($F{Priority}) || "紧急".equals($F{Priority}))]]></printWhenExpression>
+                <expression><![CDATA[$F{Priority}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-priority-high" x="737" y="1" width="40" height="16" style="PriorityHigh" hTextAlign="Center">
+                <printWhenExpression><![CDATA["高".equals($F{Priority})]]></printWhenExpression>
+                <expression><![CDATA[$F{Priority}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-priority-urgent" x="737" y="1" width="40" height="16" style="PriorityUrgent" hTextAlign="Center">
+                <printWhenExpression><![CDATA["紧急".equals($F{Priority})]]></printWhenExpression>
+                <expression><![CDATA[$F{Priority}]]></expression>
+            </element>
+
+            <!-- 扩展信息列 -->
+            <element kind="textField" uuid="data-customer-code" x="777" y="1" width="70" height="16" style="Data" hTextAlign="Center">
+                <expression><![CDATA[$F{CustomerCode}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-product-code" x="847" y="1" width="65" height="16" style="Data" hTextAlign="Center">
+                <expression><![CDATA[$F{ProductCode}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-warehouse" x="912" y="1" width="50" height="16" style="Data" hTextAlign="Center">
+                <expression><![CDATA[$F{Warehouse}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-weight" x="962" y="1" width="50" height="16" style="Data" hTextAlign="Right">
+                <expression><![CDATA[$F{Weight}]]></expression>
+            </element>
+            <element kind="textField" uuid="data-tracking" x="1012" y="1" width="120" height="16" style="Data" fontSize="8">
+                <expression><![CDATA[$F{TrackingNumber}]]></expression>
+            </element>
+        </band>
+    </detail>
+
+    <!-- 列汇总区域 -->
+    <columnFooter height="30">
+        <band height="30">
+            <element kind="line" uuid="footer-line-1" x="0" y="5" width="782" height="1" forecolor="#BDC3C7"/>
+
+            <element kind="staticText" uuid="footer-label-1" x="400" y="8" width="80" height="18" style="Footer" hTextAlign="Right">
+                <text><![CDATA[本页总计:]]></text>
+            </element>
+            <element kind="textField" uuid="footer-count" x="480" y="8" width="60" height="18" style="Footer" hTextAlign="Right">
+                <expression><![CDATA[$V{PageRowCount} + " 条记录"]]></expression>
+            </element>
+
+            <element kind="staticText" uuid="footer-label-2" x="550" y="8" width="50" height="18" style="Footer" hTextAlign="Right">
+                <text><![CDATA[总金额:]]></text>
+            </element>
+            <element kind="textField" uuid="footer-amount" x="600" y="8" width="95" height="18" style="Highlight" hTextAlign="Right" pattern="¥#,##0.00">
+                <expression><![CDATA["¥" + $V{TotalAmount}.setScale(2, java.math.BigDecimal.ROUND_HALF_UP)]]></expression>
+            </element>
+
+            <element kind="staticText" uuid="footer-label-3" x="695" y="8" width="42" height="18" style="Footer" hTextAlign="Center">
+                <text><![CDATA[均单:]]></text>
+            </element>
+            <element kind="textField" uuid="footer-avg" x="737" y="8" width="40" height="18" style="Footer" hTextAlign="Right" pattern="¥#,##0.00">
+                <expression><![CDATA[$V{AvgOrderValue}]]></expression>
+            </element>
+        </band>
+    </columnFooter>
+
+    <!-- 页脚区域 -->
+    <pageFooter height="25">
+        <band height="25">
+            <element kind="line" uuid="footer-line-2" x="0" y="3" width="782" height="1" forecolor="#BDC3C7"/>
+
+            <element kind="staticText" uuid="footer-generated" x="5" y="8" width="150" height="14" style="Footer">
+                <text><![CDATA[由JasperReports高容量引擎生成]]></text>
+            </element>
+
+            <element kind="textField" uuid="footer-page" x="350" y="8" width="82" height="14" style="Footer" hTextAlign="Center">
+                <expression><![CDATA["第 " + $V{PAGE_NUMBER} + " 页，共 "]]></expression>
+            </element>
+            <element kind="textField" uuid="footer-total-pages" x="432" y="8" width="40" height="14" style="Footer" hTextAlign="Left">
+                <expression><![CDATA[$V{PAGE_NUMBER}]]></expression>
+            </element>
+            <element kind="textField" uuid="footer-total-pages-label" x="472" y="8" width="30" height="14" style="Footer">
+                <expression><![CDATA[" 页"]]></expression>
+            </element>
+
+            <element kind="textField" uuid="footer-time" x="600" y="8" width="177" height="14" style="Footer" hTextAlign="Right">
+                <expression><![CDATA[new java.text.SimpleDateFormat("HH:mm:ss").format(new java.util.Date())]]></expression>
+            </element>
+        </band>
+    </pageFooter>
+
+    <!-- 总结区域 -->
+    <summary height="60">
+        <band height="60">
+            <element kind="rectangle" uuid="summary-bg" x="5" y="10" width="772" height="40" forecolor="#2C3E50" backcolor="#2C3E50"/>
+
+            <element kind="staticText" uuid="summary-title" x="15" y="20" width="100" height="20" style="Summary">
+                <text><![CDATA[报表统计摘要]]></text>
+            </element>
+
+            <element kind="staticText" uuid="summary-total-label" x="150" y="20" width="80" height="20" style="Summary">
+                <text><![CDATA[总记录数:]]></text>
+            </element>
+            <element kind="textField" uuid="summary-total-records" x="230" y="20" width="100" height="20" style="Summary">
+                <expression><![CDATA[$P{TotalRecords} + " 条记录"]]></expression>
+            </element>
+
+            <element kind="staticText" uuid="summary-total-quantity-label" x="380" y="20" width="80" height="20" style="Summary">
+                <text><![CDATA[总数量:]]></text>
+            </element>
+            <element kind="textField" uuid="summary-total-quantity" x="460" y="20" width="100" height="20" style="Summary">
+                <expression><![CDATA[$V{TotalQuantity}]]></expression>
+            </element>
+
+            <element kind="staticText" uuid="summary-total-amount-label" x="590" y="20" width="80" height="20" style="Summary">
+                <text><![CDATA[总销售额:]]></text>
+            </element>
+            <element kind="textField" uuid="summary-total-amount" x="670" y="20" width="100" height="20" style="Summary" pattern="¥#,##0.00">
+                <expression><![CDATA[$V{TotalAmount}]]></expression>
+            </element>
+        </band>
+    </summary>
+
+</jasperReport>

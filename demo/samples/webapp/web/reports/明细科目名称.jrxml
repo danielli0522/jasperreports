@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 明细科目名称报表 - 从RDLX转换 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="明细科目名称"
+              pageWidth="595"
+              pageHeight="842"
+              whenNoDataType="AllSectionsNoDetail"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="a1b2c3d4-e5f6-7890-abcd-ef1234567890">
+
+    <!-- 报表属性 -->
+    <property name="ireport.zoom" value="1.0"/>
+    <property name="ireport.x" value="0"/>
+    <property name="ireport.y" value="0"/>
+
+    <!-- 样式定义 -->
+    <style name="Default" isDefault="true" fontName="微软雅黑" fontSize="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+    <style name="Title" fontName="微软雅黑" fontSize="12" isBold="true" hAlign="Center" vAlign="Middle"/>
+    <style name="Header" fontName="微软雅黑" fontSize="10" isBold="true" hAlign="Center" vAlign="Middle" mode="Opaque" backcolor="#E0E0E0">
+        <box>
+            <pen lineWidth="0.5" lineColor="DimGray"/>
+            <topPen lineWidth="0.5" lineColor="DimGray"/>
+            <leftPen lineWidth="0.5" lineColor="DimGray"/>
+            <bottomPen lineWidth="0.5" lineColor="DimGray"/>
+            <rightPen lineWidth="0.5" lineColor="DimGray"/>
+        </box>
+    </style>
+    <style name="Detail" fontName="微软雅黑" fontSize="10" hAlign="Center" vAlign="Middle">
+        <box>
+            <pen lineWidth="0.5" lineColor="DimGray"/>
+            <topPen lineWidth="0.5" lineColor="DimGray"/>
+            <leftPen lineWidth="0.5" lineColor="DimGray"/>
+            <bottomPen lineWidth="0.5" lineColor="DimGray"/>
+            <rightPen lineWidth="0.5" lineColor="DimGray"/>
+        </box>
+    </style>
+    <style name="Footer" fontName="微软雅黑" fontSize="9" hAlign="Center" vAlign="Middle"/>
+    <style name="PageInfo" fontName="宋体" fontSize="9" hAlign="Right" vAlign="Middle"/>
+
+    <!-- 参数定义 -->
+    <parameter name="REPORT_TITLE" class="java.lang.String" isForPrompting="false">
+        <defaultValueExpression><![CDATA["明细科目名称"]]></defaultValueExpression>
+    </parameter>
+
+    <!-- 字段定义 - 从RDLX映射 -->
+    <field name="层级编码" class="java.lang.String"/>
+    <field name="项目分期GUID" class="java.lang.String"/>
+    <field name="测算单位" class="java.lang.String"/>
+    <field name="测算基础" class="java.lang.String"/>
+    <field name="父级节点" class="java.lang.String"/>
+    <field name="分摊模式" class="java.lang.String"/>
+    <field name="科目名称" class="java.lang.String"/>
+    <field name="所属标准科目GUID" class="java.lang.String"/>
+    <field name="科目类别名称" class="java.lang.String"/>
+    <field name="科目说明" class="java.lang.String"/>
+    <field name="科目短编码" class="java.lang.String"/>
+    <field name="测算基础值" class="java.lang.String"/>
+    <field name="所属科目模板库GUID" class="java.lang.String"/>
+    <field name="项目科目id" class="java.lang.String"/>
+    <field name="主键" class="java.lang.String"/>
+    <field name="科目编码" class="java.lang.String"/>
+    <field name="ETL更新时间" class="java.sql.Timestamp"/>
+    <field name="时间戳" class="java.sql.Timestamp"/>
+    <field name="按业态管理" class="java.lang.String"/>
+    <field name="集团管控科目" class="java.lang.String"/>
+    <field name="成本管控科目" class="java.lang.String"/>
+    <field name="科目大类" class="java.lang.String"/>
+    <field name="科目级数" class="java.lang.Integer"/>
+    <field name="是否为末级科目" class="java.lang.String"/>
+    <field name="是否启用" class="java.lang.String"/>
+    <field name="科目类别枚举" class="java.lang.String"/>
+    <field name="分摊模式枚举" class="java.lang.String"/>
+
+    <!-- 变量定义 -->
+    <variable name="记录总数" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{主key}]]></variableExpression>
+    </variable>
+    <variable name="科目总数" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{科目名称}]]></variableExpression>
+    </variable>
+    <variable name="启用科目总数" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{是否启用}]]></variableExpression>
+    </variable>
+
+    <!-- 分组定义 - 按科目名称分组 -->
+    <group name="科目名称分组">
+        <groupExpression><![CDATA[$F{科目名称}]]></groupExpression>
+        <groupHeader>
+            <band height="20">
+                <textField>
+                    <reportElement x="0" y="0" width="180" height="20" uuid="group1"/>
+                    <textElement style="Header">
+                        <font isBold="true"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA[$F{科目名称} + "-总"]]></textFieldExpression>
+                </textField>
+                <textField>
+                    <reportElement x="180" y="0" width="180" height="20" uuid="group2"/>
+                    <textElement style="Header"/>
+                    <textFieldExpression><![CDATA[$V{科目总数}]]></textFieldExpression>
+                </textField>
+                <textField>
+                    <reportElement x="360" y="0" width="180" height="20" uuid="group3"/>
+                    <textElement style="Header"/>
+                    <textFieldExpression><![CDATA["1"]]></textFieldExpression>
+                </textField>
+            </band>
+        </groupHeader>
+        <groupFooter>
+            <band height="5"/>
+        </groupFooter>
+    </group>
+
+    <!-- 页面头部 -->
+    <pageHeader>
+        <band height="100">
+            <!-- 报表标题 -->
+            <textField>
+                <reportElement x="200" y="30" width="160" height="25" uuid="title"/>
+                <textElement style="Title"/>
+                <textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression>
+            </textField>
+
+            <!-- 制表日期 -->
+            <textField>
+                <reportElement x="0" y="70" width="200" height="20" uuid="date"/>
+                <textElement style="PageInfo"/>
+                <textFieldExpression><![CDATA["制表日期：" + new java.text.SimpleDateFormat("yyyy-MM-dd").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+
+            <!-- 页码信息 -->
+            <textField>
+                <reportElement x="360" y="70" width="200" height="20" uuid="page"/>
+                <textElement style="PageInfo"/>
+                <textFieldExpression><![CDATA["第" + $V{PAGE_NUMBER} + "页 / 共" + ($V{PAGE_COUNT} == 0 ? 1 : $V{PAGE_COUNT}) + "页"]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageHeader>
+
+    <!-- 列头部 -->
+    <columnHeader>
+        <band height="25">
+            <!-- 科目名称 -->
+            <staticText>
+                <reportElement x="0" y="0" width="180" height="25" uuid="col1"/>
+                <textElement style="Header"/>
+                <text><![CDATA[科目名称]]></text>
+            </staticText>
+
+            <!-- 科目类别名称 -->
+            <staticText>
+                <reportElement x="180" y="0" width="180" height="25" uuid="col2"/>
+                <textElement style="Header"/>
+                <text><![CDATA[科目类别名称]]></text>
+            </staticText>
+
+            <!-- 是否启用 -->
+            <staticText>
+                <reportElement x="360" y="0" width="180" height="25" uuid="col3"/>
+                <textElement style="Header"/>
+                <text><![CDATA[是否启用]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- 明细数据 -->
+    <detail>
+        <band height="25">
+            <!-- 科目名称 -->
+            <textField>
+                <reportElement x="0" y="0" width="180" height="25" uuid="detail1"/>
+                <textElement style="Detail"/>
+                <textFieldExpression><![CDATA[$F{科目名称}]]></textFieldExpression>
+            </textField>
+
+            <!-- 科目类别名称 -->
+            <textField>
+                <reportElement x="180" y="0" width="180" height="25" uuid="detail2"/>
+                <textElement style="Detail"/>
+                <textFieldExpression><![CDATA[$F{科目类别名称}]]></textFieldExpression>
+            </textField>
+
+            <!-- 是否启用 -->
+            <textField>
+                <reportElement x="360" y="0" width="180" height="25" uuid="detail3"/>
+                <textElement style="Detail"/>
+                <textFieldExpression><![CDATA[$F{是否启用}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- 列脚部 -->
+    <columnFooter>
+        <band height="25">
+            <!-- 总记录数 -->
+            <textField>
+                <reportElement x="0" y="0" width="180" height="25" uuid="footer1"/>
+                <textElement style="Footer"/>
+                <textFieldExpression><![CDATA[$V{记录总数}]]></textFieldExpression>
+            </textField>
+
+            <!-- 占位 -->
+            <textField>
+                <reportElement x="180" y="0" width="180" height="25" uuid="footer2"/>
+                <textElement style="Footer"/>
+                <textFieldExpression><![CDATA[""]]></textFieldExpression>
+            </textField>
+
+            <!-- 启用科目总数 -->
+            <textField>
+                <reportElement x="360" y="0" width="180" height="25" uuid="footer3"/>
+                <textElement style="Footer"/>
+                <textFieldExpression><![CDATA[$V{启用科目总数}]]></textFieldExpression>
+            </textField>
+        </band>
+    </columnFooter>
+
+    <!-- 页面脚部 -->
+    <pageFooter>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="200" height="20" uuid="footer_date"/>
+                <textElement style="PageInfo"/>
+                <textFieldExpression><![CDATA["生成时间: " + new java.text.SimpleDateFormat("HH:mm:ss").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="360" y="0" width="200" height="20" uuid="footer_page"/>
+                <textElement style="PageInfo"/>
+                <textFieldExpression><![CDATA["JasperReports 转换版本"]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <!-- 汇总 -->
+    <summary>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="15" width="200" height="20" uuid="summary1"/>
+                <textElement style="Footer">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[报表汇总信息]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="200" y="15" width="180" height="20" uuid="summary2"/>
+                <textElement style="Footer"/>
+                <textFieldExpression><![CDATA["总记录数: " + $V{记录总数}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="380" y="15" width="180" height="20" uuid="summary3"/>
+                <textElement style="Footer"/>
+                <textFieldExpression><![CDATA["转换完成: " + new java.util.Date()]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

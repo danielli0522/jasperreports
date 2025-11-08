@@ -28,4 +28,26 @@
 			<optional>false</optional>
 		</dependency>
 	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.1.0</version>
+				<configuration>
+							<mainClass>BookApp</mainClass>
+							<arguments>
+								<argument>test</argument>
+							</arguments>
+							<systemProperties>
+								<systemProperty>
+									<key>hsqldb.server.port</key>
+									<value>9001</value>
+								</systemProperty>
+							</systemProperties>
+						</configuration>
+			</plugin>
+		</plugins>
+	</build>
 </project>

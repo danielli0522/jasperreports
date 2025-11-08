@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>测试页面显示</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>直接显示服务器返回的HTML</h1>
+    <div id="content"></div>
+
+    <script>
+    async function loadPage() {
+        try {
+            const response = await fetch('http://localhost:8083/api/report/page/JR-1762571256357/1');
+            const data = await response.json();
+            document.getElementById('content').innerHTML = data.htmlContent;
+
+            // 统计表格行数
+            const rows = document.querySelectorAll('tbody tr').length;
+            document.getElementById('rowCount').textContent = rows;
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+    window.onload = loadPage;
+    </script>
+
+    <h2>统计信息：</h2>
+    <p>表格行数: <span id="rowCount">0</span> (应该显示20)</p>
+</body>
+</html>

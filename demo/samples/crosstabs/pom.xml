@@ -13,13 +13,68 @@
 		<sample.base.name>Crosstab</sample.base.name>
 		<sample.report.name>ShipmentsReport</sample.report.name>
 	</properties>
-	<dependencies>
+	<repositories>
+		<repository>
+			<id>central</id>
+			<url>https://repo.maven.apache.org/maven2</url>
+		</repository>
+	</repositories>
+  <dependencies>
+    <!-- JRViewerFX for JavaFX-based JasperReports viewer (will fallback to Swing if unavailable) -->
+    <dependency>
+      <groupId>win.zqxu</groupId>
+      <artifactId>jrviewer-fx</artifactId>
+      <version>0.1.1</version>
+      <optional>true</optional>
+    </dependency>
+
 		<dependency>
 			<groupId>org.hsqldb</groupId>
 			<artifactId>hsqldb</artifactId>
 			<version>${hsqldb.version}</version>
-			<scope>runtime</scope>
+			<scope>compile</scope>
 			<optional>false</optional>
 		</dependency>
-	</dependencies>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<version>3.8.0</version>
+				<executions>
+					<execution>
+						<id>copy-dependencies</id>
+						<phase>prepare-package</phase>
+						<goals>
+							<goal>copy-dependencies</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${project.build.directory}/lib</outputDirectory>
+							
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.0</version>
+        <configuration>
+          <mainClass>EnhancedVirtualizedCrosstabViewer</mainClass>
+          <arguments>
+            <argument>-XX:ReservedCodeCacheSize=512m</argument>
+            <argument>-Xmx4g</argument>
+            <argument>100</argument>
+            <argument>10</argument>
+          </arguments>
+          <additionalClasspathElements>
+            <additionalClasspathElement>${project.build.outputDirectory}</additionalClasspathElement>
+            <additionalClasspathElement>${project.build.directory}/lib/*</additionalClasspathElement>
+          </additionalClasspathElements>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

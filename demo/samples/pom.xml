@@ -78,6 +78,7 @@
 		<module>text</module>
 		<module>unicode</module>
 		<module>virtualizer</module>
+        <module>customdatasource</module>
 		<module>webapp</module>
 		<module>xchart</module>
 		<module>xchartcomponent</module>

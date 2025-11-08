@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>net.sf.jasperreports</groupId>
+  <artifactId>jasperreports-samples-crosstabs</artifactId>
+  <version>master-SNAPSHOT</version>
+  <description>Free Java Reporting Library</description>
+  <url>http://jasperreports.sourceforge.net/jasperreports-samples-common/jasperreports-samples-parent/jasperreports-samples-crosstabs</url>
+  <organization>
+    <name>Cloud Software Group, Inc.</name>
+    <url>https://www.jaspersoft.com/</url>
+  </organization>
+  <licenses>
+    <license>
+      <name>GNU Lesser General Public License</name>
+      <url>http://jasperreports.sourceforge.net/license.html</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <id>teodord</id>
+      <name>Teodor Danciu</name>
+      <email>teodord@users.sourceforge.net</email>
+      <url>http://sourceforge.net/users/teodord</url>
+      <organization>Cloud Software Group, Inc.</organization>
+      <organizationUrl>http://www.jaspersoft.com</organizationUrl>
+      <roles>
+        <role>architect</role>
+        <role>developer</role>
+      </roles>
+      <timezone>+2</timezone>
+    </developer>
+    <developer>
+      <id>lucianc</id>
+      <name>Lucian Chirita</name>
+      <email>lucianc@users.sourceforge.net</email>
+      <url>http://sourceforge.net/users/lucianc</url>
+      <organization>Cloud Software Group, Inc.</organization>
+      <organizationUrl>http://www.jaspersoft.com</organizationUrl>
+      <roles>
+        <role>architect</role>
+        <role>developer</role>
+      </roles>
+      <timezone>+2</timezone>
+    </developer>
+    <developer>
+      <id>shertage</id>
+      <name>Sanda Zaharia</name>
+      <email>shertage@users.sourceforge.net</email>
+      <url>http://sourceforge.net/users/shertage</url>
+      <organization>Cloud Software Group, Inc.</organization>
+      <organizationUrl>http://www.jaspersoft.com</organizationUrl>
+      <roles>
+        <role>developer</role>
+      </roles>
+      <timezone>+2</timezone>
+    </developer>
+    <developer>
+      <id>narcism</id>
+      <name>Narcis Marcu</name>
+      <email>narcism@users.sourceforge.net</email>
+      <url>http://sourceforge.net/users/narcism</url>
+      <organization>Cloud Software Group, Inc.</organization>
+      <organizationUrl>http://www.jaspersoft.com</organizationUrl>
+      <roles>
+        <role>developer</role>
+      </roles>
+      <timezone>+2</timezone>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/Jaspersoft/jasperreports.git/jasperreports-samples-common/jasperreports-samples-parent/jasperreports-samples-crosstabs</connection>
+    <tag>master-SNAPSHOT</tag>
+    <url>https://github.com/Jaspersoft/jasperreports/jasperreports-samples-common/jasperreports-samples-parent/jasperreports-samples-crosstabs</url>
+  </scm>
+  <dependencies>
+    <dependency>
+      <groupId>win.zqxu</groupId>
+      <artifactId>jrviewer-fx</artifactId>
+      <version>0.1.1</version>
+      <scope>compile</scope>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>org.hsqldb</groupId>
+      <artifactId>hsqldb</artifactId>
+      <version>2.7.2</version>
+      <scope>runtime</scope>
+      <optional>false</optional>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.jasperreports</groupId>
+      <artifactId>jasperreports</artifactId>
+      <version>master-SNAPSHOT</version>
+      <scope>compile</scope>
+      <optional>false</optional>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.jasperreports</groupId>
+      <artifactId>jasperreports-jdt</artifactId>
+      <version>master-SNAPSHOT</version>
+      <scope>runtime</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>net.sf.jasperreports</groupId>
+          <artifactId>jasperreports</artifactId>
+        </exclusion>
+      </exclusions>
+      <optional>false</optional>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.jasperreports</groupId>
+      <artifactId>jasperreports-fonts</artifactId>
+      <version>master-SNAPSHOT</version>
+      <scope>runtime</scope>
+      <optional>false</optional>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.jasperreports</groupId>
+      <artifactId>jasperreports-pdf</artifactId>
+      <version>master-SNAPSHOT</version>
+      <scope>compile</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>net.sf.jasperreports</groupId>
+          <artifactId>jasperreports</artifactId>
+        </exclusion>
+      </exclusions>
+      <optional>false</optional>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.jasperreports</groupId>
+      <artifactId>jasperreports-excel-poi</artifactId>
+      <version>master-SNAPSHOT</version>
+      <scope>compile</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>net.sf.jasperreports</groupId>
+          <artifactId>jasperreports</artifactId>
+        </exclusion>
+      </exclusions>
+      <optional>false</optional>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-core</artifactId>
+      <version>2.24.3</version>
+      <scope>runtime</scope>
+      <optional>false</optional>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-jcl</artifactId>
+      <version>2.24.3</version>
+      <scope>runtime</scope>
+      <optional>false</optional>
+    </dependency>
+  </dependencies>
+  <repositories>
+    <repository>
+      <id>jaspersoft-third-party</id>
+      <url>https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
+    </repository>
+    <repository>
+      <id>jr-ce-snapshots</id>
+      <name>JasperReports CE Snapshots</name>
+      <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-snapshots</url>
+    </repository>
+    <repository>
+      <id>jr-ce-releases</id>
+      <name>JasperReports CE Releases</name>
+      <url>https://jaspersoft.jfrog.io/jaspersoft/jr-ce-releases</url>
+    </repository>
+  </repositories>
+</project>

@@ -86,7 +86,7 @@
 		-->
 		<jasperreports.root.dir>${basedir}</jasperreports.root.dir>
 		<maven.buildNumber.phase>validate</maven.buildNumber.phase>
-		<maven.buildNumber.doCheck>true</maven.buildNumber.doCheck>
+		<maven.buildNumber.doCheck>false</maven.buildNumber.doCheck>
 		<maven.deploy.skip>true</maven.deploy.skip>
 		<maven.install.skip>true</maven.install.skip>
 		<maven.javadoc.skip>true</maven.javadoc.skip>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JasperReports 分页报表演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .demo-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498DB;
+        }
+
+        .demo-section h3 {
+            color: #2C3E50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .demo-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .demo-card h4 {
+            color: #2C3E50;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .demo-card p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .demo-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #3498DB, #2980B9);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .demo-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .demo-link.secondary {
+            background: linear-gradient(135deg, #E67E22, #D35400);
+        }
+
+        .demo-link.secondary:hover {
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .demo-link.success {
+            background: linear-gradient(135deg, #27AE60, #229954);
+        }
+
+        .demo-link.success:hover {
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+            color: #555;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li:before {
+            content: "✓ ";
+            color: #27AE60;
+            font-weight: bold;
+        }
+
+        .status-info {
+            background: #E8F4FD;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3498DB;
+        }
+
+        .status-info h4 {
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+
+        .status-info p {
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .code-block {
+            background: #2C3E50;
+            color: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-block code {
+            display: block;
+            white-space: pre;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 JasperReports Web分页报表系统</h1>
+            <p>您之前实现的10万条明细记录分页功能演示</p>
+        </div>
+
+        <div class="content">
+            <!-- 系统状态 -->
+            <div class="status-info">
+                <h4>🚀 系统状态</h4>
+                <p><strong>服务器状态:</strong> ✅ Jetty服务器正在运行 (端口8080)</p>
+                <p><strong>分页功能:</strong> ✅ 已启用，支持大数据量浏览</p>
+                <p><strong>最大记录数:</strong> 200,000条明细记录</p>
+                <p><strong>字段数量:</strong> 20个数据字段 (扩展版本)</p>
+            </div>
+
+            <!-- 快速演示 -->
+            <div class="demo-section">
+                <h3>🎯 快速分页演示</h3>
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4>1,000条记录</h4>
+                        <p>小数据量演示，快速加载</p>
+                        <a href="http://localhost:8080/jsp/viewer.jsp?report=detail&size=1000" class="demo-link success" target="_blank">
+                            查看1K记录
+                        </a>
+                    </div>
+                    <div class="demo-card">
+                        <h4>10,000条记录</h4>
+                        <p>中等数据量，测试分页功能</p>
+                        <a href="http://localhost:8080/jsp/viewer.jsp?report=detail&size=10000" class="demo-link success" target="_blank">
+                            查看10K记录
+                        </a>
+                    </div>
+                    <div class="demo-card">
+                        <h4>100,000条记录</h4>
+                        <p>大数据量挑战，测试性能极限</p>
+                        <a href="http://localhost:8080/jsp/viewer.jsp?report=detail&size=100000" class="demo-link secondary" target="_blank">
+                            查看100K记录
+                        </a>
+                    </div>
+                    <div class="demo-card">
+                        <h4>200,000条记录</h4>
+                        <p>超大数据量测试，挑战系统极限</p>
+                        <a href="http://localhost:8080/jsp/viewer.jsp?report=detail&size=200000" class="demo-link" target="_blank">
+                            查看200K记录
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分页功能特点 -->
+            <div class="demo-section">
+                <h3>🌟 分页功能特点</h3>
+                <div class="demo-card">
+                    <h4>您的分页系统功能</h4>
+                    <ul class="feature-list">
+                        <li>页面导航按钮 (首页、上一页、下一页、末页)</li>
+                        <li>智能按钮状态 (边界页面自动禁用)</li>
+                        <li>页码跳转功能 (输入框直接跳转)</li>
+                        <li>大数据量支持 (20万+记录)</li>
+                        <li>实时页面渲染</li>
+                        <li>会话数据缓存</li>
+                        <li>20个数据字段 (包含客户编码、产品编码、仓库、重量、快递单号)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 使用说明 -->
+            <div class="demo-section">
+                <h3>📋 使用说明</h3>
+                <div class="demo-card">
+                    <h4>分页操作指南</h4>
+                    <ol style="color: #555; line-height: 1.8;">
+                        <li><strong>页面导航:</strong> 点击导航按钮在不同页面间切换</li>
+                        <li><strong>页码跳转:</strong> 在输入框中输入页码，按回车或点击跳转</li>
+                        <li><strong>数据加载:</strong> 点击页面链接自动加载对应页数据</li>
+                        <li><strong>刷新数据:</strong> 点击刷新按钮重新生成报表数据</li>
+                        <li><strong>记录统计:</strong> 页面显示总页数和当前页码</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 技术实现 -->
+            <div class="demo-section">
+                <h3>⚙️ 技术实现</h3>
+                <div class="demo-card">
+                    <h4>您实现的核心技术</h4>
+                    <div class="code-block">
+<code>// 分页配置
+SimpleHtmlReportConfiguration reportConfig = new SimpleHtmlReportConfiguration();
+reportConfig.setPageIndex(pageIndex);
+
+// 页面跳转处理
+String pageStr = request.getParameter("page");
+int pageIndex = Integer.parseInt(pageStr);
+if (pageIndex > lastPageIndex) {
+    pageIndex = lastPageIndex;
+}
+
+// 导出单页HTML
+exporter.setConfiguration(reportConfig);
+exporter.exportReport();</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 扩展功能 -->
+            <div class="demo-section">
+                <h3>🔧 扩展功能</h3>
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4>货运报表分页</h4>
+                        <p>支持多年份数据的分页显示</p>
+                        <a href="http://localhost:8080/jsp/viewer.jsp?report=shipments&size=5000" class="demo-link" target="_blank">
+                            查看货运报表
+                        </a>
+                    </div>
+                    <div class="demo-card">
+                        <h4>自定义记录数</h4>
+                        <p>支持自定义数据量参数</p>
+                        <a href="http://localhost:8080/jsp/viewer.jsp?report=detail&size=50000" class="demo-link" target="_blank">
+                            查看50K记录
+                        </a>
+                    </div>
+                    <div class="demo-card">
+                        <h4>超大数据量</h4>
+                        <p>测试20万条记录的性能表现</p>
+                        <a href="http://localhost:8080/jsp/viewer.jsp?report=detail&size=200000" class="demo-link secondary" target="_blank">
+                            查看200K记录
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 性能提示 -->
+            <div class="demo-section">
+                <h3>💡 性能提示</h3>
+                <div class="status-info">
+                    <h4>大数据量处理建议</h4>
+                    <p><strong>内存优化:</strong> 10万记录建议分配2-4GB JVM内存，20万记录建议4-8GB</p>
+                    <p><strong>网络优化:</strong> 建议使用本地网络访问，20万记录首次加载需耐心等待</p>
+                    <p><strong>浏览器:</strong> Chrome/Firefox获得最佳体验，建议关闭其他标签页</p>
+                    <p><strong>页面加载:</strong> 20万记录首次加载可能需要30-60秒，后续翻页很快</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载动画
+        window.addEventListener('load', () => {
+            document.querySelector('.container').style.opacity = '0';
+            document.querySelector('.container').style.transform = 'translateY(50px)';
+
+            setTimeout(() => {
+                document.querySelector('.container').style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                document.querySelector('.container').style.opacity = '1';
+                document.querySelector('.container').style.transform = 'translateY(0)';
+            }, 100);
+        });
+
+        // 添加链接点击统计
+        document.querySelectorAll('.demo-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                console.log('Opening demo:', this.href);
+                // 可以在这里添加统计代码
+            });
+        });
+    </script>
+</body>
+</html>

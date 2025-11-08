@@ -90,7 +90,7 @@ public class BookApp extends AbstractSampleApp
 	public void fill() throws JRException
 	{
 		long start = System.currentTimeMillis();
-		JasperFillManager.fillReportToFile("target/reports/BookReport.jasper", null, getDemoHsqldbConnection());
+		JasperFillManager.fillReportToFile("target/reports/BookReport.jasper", null, getDemoHsqldbConnection("jdbc:hsqldb:hsql://localhost:9001/test", "sa", ""));
 		System.err.println("Filling time : " + (System.currentTimeMillis() - start));
 	}
 	

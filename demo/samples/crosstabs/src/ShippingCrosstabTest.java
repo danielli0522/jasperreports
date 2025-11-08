@@ -142,9 +142,9 @@ public class ShippingCrosstabTest
 		System.out.println("  ✓ PDF exported: " + pdfFile.getAbsolutePath());
 
 		// Summary
-		System.out.println("\n" + "=".repeat(60));
-		System.out.println("CROSSTAB REPORT SUMMARY");
-		System.out.println("=".repeat(60));
+        System.out.println("\n" + repeat('=', 60));
+        System.out.println("CROSSTAB REPORT SUMMARY");
+        System.out.println(repeat('=', 60));
 		System.out.println("Input Data: 7 shipping records");
 		System.out.println("Countries: 美国 (3), 英国 (2), 德国 (2)");
 		System.out.println("Freight Ranges: 0-100 (1), 100-200 (2), 200-300 (2), 300-400 (2)");
@@ -159,6 +159,17 @@ public class ShippingCrosstabTest
 		System.out.println("\nOutput Files:");
 		System.out.println("  - " + jrprintFile.getName());
 		System.out.println("  - " + pdfFile.getName());
-		System.out.println("=".repeat(60));
-	}
-}
+        System.out.println(repeat('=', 60));
+        }
+
+        // JDK8 兼容的字符重复工具方法
+        private static String repeat(char ch, int count)
+        {
+            StringBuilder sb = new StringBuilder(count);
+            for (int i = 0; i < count; i++)
+            {
+                sb.append(ch);
+            }
+            return sb.toString();
+        }
+    }

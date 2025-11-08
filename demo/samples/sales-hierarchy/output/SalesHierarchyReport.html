@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>销售区域层次分析报表</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+        .level-1 { font-size: 18px; font-weight: bold; color: #1B4F72; background: #E8F6F3; padding: 10px; margin: 5px 0; border-radius: 4px; }
+        .level-2 { font-size: 16px; font-weight: bold; color: #2874A6; padding: 8px; margin: 5px 0 5px 20px; border-left: 3px solid #2874A6; }
+        .level-3 { font-size: 14px; font-weight: bold; color: #1D8348; padding: 6px; margin: 5px 0 5px 40px; border-left: 3px solid #1D8348; }
+        .level-4 { font-size: 12px; color: #6C3483; padding: 4px; margin: 5px 0 5px 60px; border-left: 3px solid #6C3483; }
+        .sales { float: right; color: #e74c3c; font-weight: bold; }
+        .manager { color: #7f8c8d; font-size: 12px; }
+        .summary { background: #2c3e50; color: white; padding: 15px; border-radius: 4px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>销售区域层次分析报表</h1>
+        <p>本报表展示销售区域的4级层次结构：大区 → 省份 → 城市 → 门店</p>
+        <div class="level-1">
+            <span class="name">华东大区</span>
+            <span class="sales">¥856,000,000</span>
+            <div class="manager">负责人: 张建国</div>
+        </div>
+        <div class="level-1">
+            <span class="name">华北大区</span>
+            <span class="sales">¥642,000,000</span>
+            <div class="manager">负责人: 李明华</div>
+        </div>
+        <div class="level-1">
+            <span class="name">华南大区</span>
+            <span class="sales">¥528,000,000</span>
+            <div class="manager">负责人: 王志强</div>
+        </div>
+        <div class="level-2">
+            <span class="name">📍 江苏省</span>
+            <span class="sales">¥320,000,000</span>
+            <div class="manager">负责人: 刘伟</div>
+        </div>
+        <div class="level-2">
+            <span class="name">📍 浙江省</span>
+            <span class="sales">¥285,000,000</span>
+            <div class="manager">负责人: 赵敏</div>
+        </div>
+        <div class="level-2">
+            <span class="name">📍 上海市</span>
+            <span class="sales">¥251,000,000</span>
+            <div class="manager">负责人: 孙杨</div>
+        </div>
+        <div class="level-2">
+            <span class="name">📍 北京市</span>
+            <span class="sales">¥325,000,000</span>
+            <div class="manager">负责人: 周涛</div>
+        </div>
+        <div class="level-2">
+            <span class="name">📍 广东省</span>
+            <span class="sales">¥268,000,000</span>
+            <div class="manager">负责人: 黄丽</div>
+        </div>
+        <div class="level-3">
+            <span class="name">  🏙️ 南京市</span>
+            <span class="sales">¥125,000,000</span>
+            <div class="manager">负责人: 王涛</div>
+        </div>
+        <div class="level-3">
+            <span class="name">  🏙️ 苏州市</span>
+            <span class="sales">¥98,000,000</span>
+            <div class="manager">负责人: 李娜</div>
+        </div>
+        <div class="level-3">
+            <span class="name">  🏙️ 杭州市</span>
+            <span class="sales">¥132,000,000</span>
+            <div class="manager">负责人: 陈静</div>
+        </div>
+        <div class="level-3">
+            <span class="name">  🏙️ 朝阳区</span>
+            <span class="sales">¥85,000,000</span>
+            <div class="manager">负责人: 周强</div>
+        </div>
+        <div class="level-3">
+            <span class="name">  🏙️ 海淀区</span>
+            <span class="sales">¥92,000,000</span>
+            <div class="manager">负责人: 吴敏</div>
+        </div>
+        <div class="level-4">
+            <span class="name">    🏪 朝阳大悦城店</span>
+            <span class="sales">¥25,000,000</span>
+            <div class="manager">负责人: 马丽</div>
+        </div>
+        <div class="level-4">
+            <span class="name">    🏪 朝阳SKP店</span>
+            <span class="sales">¥32,000,000</span>
+            <div class="manager">负责人: 杨军</div>
+        </div>
+        <div class="level-4">
+            <span class="name">    🏪 海淀中关村店</span>
+            <span class="sales">¥31,000,000</span>
+            <div class="manager">负责人: 黄强</div>
+        </div>
+        <div class="level-4">
+            <span class="name">    🏪 杭州西湖店</span>
+            <span class="sales">¥38,000,000</span>
+            <div class="manager">负责人: 张敏</div>
+        </div>
+        <div class="summary">
+            <h3>📊 汇总统计</h3>
+            <p>总区域数: 17 个</p>
+            <p>总销售额: ¥4,133,000,000</p>
+            <p>层次深度: 4 层</p>
+        </div>
+    </div>
+</body>
+</html>

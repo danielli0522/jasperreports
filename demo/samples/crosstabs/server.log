@@ -1,0 +1,16 @@
+user.dir=/Users/lshl124/Documents/daniel/git/code/opensource/jasperreports-master/demo/samples/crosstabs
+Looking for JRXML in: /Users/lshl124/Documents/daniel/git/code/opensource/jasperreports-master/demo/samples/crosstabs/reports
+Compiling 5 report design files.
+Exception in thread "main" java.lang.ExceptionInInitializerError
+	at net.sf.jasperreports.engine.DefaultJasperReportsContext.getExtensions(DefaultJasperReportsContext.java:273)
+	at net.sf.jasperreports.engine.xml.JRXmlLoader.loadXML(JRXmlLoader.java:162)
+	at net.sf.jasperreports.engine.xml.JRXmlLoader.load(JRXmlLoader.java:150)
+	at net.sf.jasperreports.engine.xml.JRXmlLoader.load(JRXmlLoader.java:121)
+	at net.sf.jasperreports.engine.xml.JRXmlLoader.load(JRXmlLoader.java:99)
+	at net.sf.jasperreports.engine.xml.JRXmlLoader.load(JRXmlLoader.java:90)
+	at net.sf.jasperreports.engine.JasperCompileManager.compileToFile(JasperCompileManager.java:246)
+	at net.sf.jasperreports.engine.JasperCompileManager.compileReportToFile(JasperCompileManager.java:547)
+	at CrosstabServer.compileReports(CrosstabServer.java:157)
+	at CrosstabServer.main(CrosstabServer.java:83)
+
+Exception: java.lang.NoClassDefFoundError thrown from the UncaughtExceptionHandler in thread "main"

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+         http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+         version="3.0">
+
+    <display-name>JasperReports Performance Evaluation</display-name>
+    <description>JasperReports HTML Pagination Performance Test</description>
+
+    <!-- 性能测试Servlet -->
+    <servlet>
+        <servlet-name>PerformanceTestServlet</servlet-name>
+        <servlet-class>servlets.PerformanceTestServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>PerformanceTestServlet</servlet-name>
+        <url-pattern>/api/test/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- 报表查看Servlet -->
+    <servlet>
+        <servlet-name>ReportViewerServlet</servlet-name>
+        <servlet-class>servlets.ReportViewerServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ReportViewerServlet</servlet-name>
+        <url-pattern>/api/report/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- 欢迎页面 -->
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+</web-app>

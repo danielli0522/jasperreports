@@ -25,9 +25,15 @@ package net.sf.jasperreports.rdl;
 
 import java.io.InputStream;
 import java.util.Arrays;
+import java.util.HashMap;
 
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRField;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.design.JRDesignBand;
 import net.sf.jasperreports.engine.design.JRDesignSection;
 import net.sf.jasperreports.engine.design.JasperDesign;
@@ -44,9 +50,14 @@ public class SimpleDetailReportTest
 {
 	public static void main(String[] args)
 	{
-		System.out.println("=".repeat(70));
-		System.out.println("  JasperReports RDL Import - Simple Detail Report Test");
-		System.out.println("=".repeat(70));
+		// Force JDT in-memory compiler to avoid disk .class reads
+		System.setProperty("net.sf.jasperreports.compiler.java", "net.sf.jasperreports.jdt.JRJdtCompiler");
+		// Optional: do not keep generated .java files
+		System.setProperty("net.sf.jasperreports.compiler.keep.java.file", "false");
+
+        System.out.println(repeat("=", 70));
+        System.out.println("  JasperReports RDL Import - Simple Detail Report Test");
+        System.out.println(repeat("=", 70));
 		System.out.println();
 
 		try
@@ -170,21 +181,33 @@ public class SimpleDetailReportTest
 			System.out.println("[3/4] Saving converted report as JRXML...");
 			String outputPath = "simple-detail-report-converted.jrxml";
 			JRXmlWriter.writeReport(jasperDesign, outputPath, "UTF-8");
-			System.out.println("✅ JRXML saved to: " + outputPath);
+            System.out.println("✅ JRXML saved to: " + outputPath);
+            System.out.println();
+
+			// Step 4: Compile and fill (JDT)
+			System.out.println("[4/5] Compiling report with JDT compiler...");
+			JasperReport jasperReport = JasperCompileManager.compileReport(jasperDesign);
+			System.out.println("✅ Compilation completed using JDT (in-memory)");
 			System.out.println();
 
-			// Step 4: Final summary
-			System.out.println("[4/4] Conversion Summary:");
+			System.out.println("[5/5] Filling report with sample data...");
+			JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, new HashMap<>(), new JREmptyDataSource(1));
+            System.out.println("✅ Fill succeeded. Pages: " + jasperPrint.getPages().size());
+            System.out.println();
+
+			// Final summary
+			System.out.println("[Summary] Conversion & Compile:");
 			System.out.println("  ✅ RDL file successfully loaded");
 			System.out.println("  ✅ Converted to JasperDesign object");
 			System.out.println("  ✅ " + fields.length + " fields mapped");
 			System.out.println("  ✅ Detail band created");
 			System.out.println("  ✅ JRXML file generated");
+			System.out.println("  ✅ Compiled with JDT and filled");
 			System.out.println();
 
-			System.out.println("=".repeat(70));
-			System.out.println("  ✨ TEST COMPLETED SUCCESSFULLY!");
-			System.out.println("=".repeat(70));
+            System.out.println(repeat("=", 70));
+            System.out.println("  ✨ TEST COMPLETED SUCCESSFULLY!");
+            System.out.println(repeat("=", 70));
 			System.out.println();
 			System.out.println("Next steps:");
 			System.out.println("  1. Open 'simple-detail-report-converted.jrxml' in JasperSoft Studio");
@@ -197,19 +220,25 @@ public class SimpleDetailReportTest
 		{
 			System.err.println();
 			System.err.println("❌ ERROR: Failed to load or convert RDL file");
-			System.err.println("=".repeat(70));
-			e.printStackTrace();
-			System.err.println("=".repeat(70));
-			System.exit(1);
+            System.err.println(repeat("=", 70));
+            e.printStackTrace();
+            System.err.println(repeat("=", 70));
+            System.exit(1);
 		}
 		catch (Exception e)
 		{
 			System.err.println();
 			System.err.println("❌ UNEXPECTED ERROR:");
-			System.err.println("=".repeat(70));
-			e.printStackTrace();
-			System.err.println("=".repeat(70));
-			System.exit(1);
-		}
-	}
+            System.err.println(repeat("=", 70));
+            e.printStackTrace();
+            System.err.println(repeat("=", 70));
+            System.exit(1);
+        }
+    }
+    private static String repeat(String s, int n)
+    {
+        StringBuilder sb = new StringBuilder(s.length() * n);
+        for (int i = 0; i < n; i++) sb.append(s);
+        return sb.toString();
+    }
 }

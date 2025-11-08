@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="LargeDetailReport"
+              pageWidth="842"
+              pageHeight="595"
+              orientation="Landscape"
+              whenNoDataType="AllSectionsNoDetail"
+              columnWidth="802"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              isSummaryWithPageHeaderAndFooter="true"
+              uuid="large-detail-report">
+
+    <property name="ireport.zoom" value="1.0"/>
+    <property name="ireport.x" value="0"/>
+    <property name="ireport.y" value="0"/>
+
+    <parameter name="REPORT_TITLE" class="java.lang.String">
+        <defaultValueExpression><![CDATA["大数据明细报表 - 订单详细记录"]]></defaultValueExpression>
+    </parameter>
+
+    <parameter name="TOTAL_RECORDS" class="java.lang.Integer">
+        <defaultValueExpression><![CDATA[0]]></defaultValueExpression>
+    </parameter>
+
+    <parameter name="GENERATION_TIME" class="java.util.Date">
+        <defaultValueExpression><![CDATA[new java.util.Date()]]></defaultValueExpression>
+    </parameter>
+
+    <parameter name="PAGE_SIZE" class="java.lang.Integer">
+        <defaultValueExpression><![CDATA[1000]]></defaultValueExpression>
+    </parameter>
+
+    <field name="OrderID" class="java.lang.String"/>
+    <field name="Product" class="java.lang.String"/>
+    <field name="Quantity" class="java.lang.Integer"/>
+    <field name="UnitPrice" class="java.lang.Double"/>
+    <field name="TotalAmount" class="java.lang.Double"/>
+    <field name="Freight" class="java.lang.Double"/>
+    <field name="OrderDate" class="java.util.Date"/>
+    <field name="ShipDate" class="java.util.Date"/>
+    <field name="ShipCountry" class="java.lang.String"/>
+    <field name="ShipRegion" class="java.lang.String"/>
+    <field name="ShipCity" class="java.lang.String"/>
+    <field name="CustomerName" class="java.lang.String"/>
+
+    <variable name="PAGE_TOTAL_RECORDS" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{OrderID}]]></variableExpression>
+    </variable>
+
+    <variable name="PAGE_TOTAL_AMOUNT" class="java.lang.Double" calculation="Sum">
+        <variableExpression><![CDATA[$F{TotalAmount}]]></variableExpression>
+    </variable>
+
+    <variable name="PAGE_TOTAL_FREIGHT" class="java.lang.Double" calculation="Sum">
+        <variableExpression><![CDATA[$F{Freight}]]></variableExpression>
+    </variable>
+
+    <pageHeader>
+        <band height="80" splitType="Stretch">
+            <textField>
+                <reportElement x="0" y="0" width="802" height="30" uuid="title-field"/>
+                <textElement textAlignment="Center">
+                    <font fontName="SimHei" size="18" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="0" y="35" width="200" height="20" uuid="total-records-field"/>
+                <textElement>
+                    <font fontName="SimHei" size="12"/>
+                </textElement>
+                <textFieldExpression><![CDATA["总记录数: " + $P{TOTAL_RECORDS}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="200" y="35" width="200" height="20" uuid="generation-time-field"/>
+                <textElement>
+                    <font fontName="SimHei" size="12"/>
+                </textElement>
+                <textFieldExpression><![CDATA["生成时间: " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format($P{GENERATION_TIME})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="400" y="35" width="200" height="20" uuid="page-size-field"/>
+                <textElement>
+                    <font fontName="SimHei" size="12"/>
+                </textElement>
+                <textFieldExpression><![CDATA["每页记录数: " + $P{PAGE_SIZE}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="600" y="35" width="200" height="20" uuid="page-number-field"/>
+                <textElement textAlignment="Right">
+                    <font fontName="SimHei" size="12"/>
+                </textElement>
+                <textFieldExpression><![CDATA["页码: " + $V{PAGE_NUMBER} + " / " + ($V{PAGE_COUNT} == 0 ? 1 : $V{PAGE_COUNT})]]></textFieldExpression>
+            </textField>
+
+            <line>
+                <reportElement x="0" y="60" width="802" height="1" uuid="header-line"/>
+            </line>
+        </band>
+    </pageHeader>
+
+    <columnHeader>
+        <band height="25" splitType="Stretch">
+            <staticText>
+                <reportElement x="0" y="0" width="100" height="25" uuid="col-orderid"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[订单ID]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="100" y="0" width="80" height="25" uuid="col-product"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[产品]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="180" y="0" width="60" height="25" uuid="col-quantity"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[数量]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="240" y="0" width="80" height="25" uuid="col-unitprice"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[单价]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="320" y="0" width="90" height="25" uuid="col-totalamount"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[总金额]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="410" y="0" width="70" height="25" uuid="col-freight"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[运费]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="480" y="0" width="100" height="25" uuid="col-orderdate"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[订单日期]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="580" y="0" width="80" height="25" uuid="col-customer"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[客户]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="660" y="0" width="142" height="25" uuid="col-location"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[发货地区]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20" splitType="Stretch">
+            <textField>
+                <reportElement x="0" y="0" width="100" height="20" uuid="data-orderid"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{OrderID}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="100" y="0" width="80" height="20" uuid="data-product"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Product}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="180" y="0" width="60" height="20" uuid="data-quantity"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Quantity}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="240" y="0" width="80" height="20" uuid="data-unitprice"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.format("%.2f", $F{UnitPrice})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="320" y="0" width="90" height="20" uuid="data-totalamount"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.format("%.2f", $F{TotalAmount})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="410" y="0" width="70" height="20" uuid="data-freight"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.format("%.2f", $F{Freight})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="480" y="0" width="100" height="20" uuid="data-orderdate"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[new java.text.SimpleDateFormat("yyyy-MM-dd").format($F{OrderDate})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="580" y="0" width="80" height="20" uuid="data-customer"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{CustomerName}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="660" y="0" width="142" height="20" uuid="data-location"/>
+                <box>
+                    <topPen lineWidth="0.5"/>
+                    <leftPen lineWidth="0.5"/>
+                    <bottomPen lineWidth="0.5"/>
+                    <rightPen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ShipRegion} + " " + $F{ShipCity}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="30" splitType="Stretch">
+            <line>
+                <reportElement x="0" y="0" width="802" height="1" uuid="footer-line"/>
+            </line>
+
+            <textField>
+                <reportElement x="0" y="5" width="200" height="20" uuid="page-total-records"/>
+                <textElement>
+                    <font fontName="SimHei" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["本页记录数: " + $V{PAGE_TOTAL_RECORDS}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="200" y="5" width="200" height="20" uuid="page-total-amount"/>
+                <textElement>
+                    <font fontName="SimHei" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["本页总金额: " + String.format("%.2f", $V{PAGE_TOTAL_AMOUNT})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="400" y="5" width="200" height="20" uuid="page-total-freight"/>
+                <textElement>
+                    <font fontName="SimHei" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["本页总运费: " + String.format("%.2f", $V{PAGE_TOTAL_FREIGHT})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="600" y="5" width="200" height="20" uuid="footer-page-number"/>
+                <textElement textAlignment="Right">
+                    <font fontName="SimHei" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["第 " + $V{PAGE_NUMBER} + " 页 / 共 " + ($V{PAGE_COUNT} == 0 ? 1 : $V{PAGE_COUNT}) + " 页"]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <summary>
+        <band height="40" splitType="Stretch">
+            <textField>
+                <reportElement x="0" y="10" width="802" height="25" uuid="summary-text"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SimHei" size="12" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["报表生成完成 - 总记录数: " + $P{TOTAL_RECORDS} + " - 生成时间: " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format($P{GENERATION_TIME})]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

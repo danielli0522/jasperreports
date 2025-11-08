@@ -1,0 +1,10 @@
+<settings>
+  <mirrors>
+    <mirror>
+      <id>central-mirror</id>
+      <name>Central Mirror</name>
+      <url>https://repo.maven.apache.org/maven2</url>
+      <mirrorOf>*,!jr-ce-snapshots,!jr-ce-releases</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>

@@ -36,7 +36,7 @@ public class RdlField
 	@JacksonXmlProperty(localName = "DataField")
 	private String dataField;
 
-	@JacksonXmlProperty(localName = "TypeName", namespace = "http://schemas.microsoft.com/SQLServer/reporting/reportdesigner")
+	@JacksonXmlProperty(localName = "rd:TypeName")
 	private String typeName;
 
 	public String getName()

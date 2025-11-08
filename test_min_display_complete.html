@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>最小显示时间功能测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .result { background: #f0f8ff; padding: 10px; margin: 10px 0; }
+        .button { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; margin: 5px; }
+        .progress { width: 100%; background: #eee; height: 20px; margin: 10px 0; }
+        .progress-bar { width: 0%; background: #007bff; height: 100%; transition: width 0.3s; }
+        .status { padding: 10px; background: #f8f9fa; margin: 10px 0; border-radius: 5px; }
+        .log { background: #f8f9fa; padding: 10px; margin: 10px 0; border-left: 4px solid #007bff; font-family: monospace; max-height: 300px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>🧪 最小显示时间功能完整测试</h1>
+
+    <div class="test-section">
+        <h3>🎯 测试目标</h3>
+        <p>验证前端JavaScript最小显示时间功能是否正常工作，确保用户在快速测试中也能看到至少3秒的进度显示。</p>
+    </div>
+
+    <div class="test-section">
+        <h3>🚀 快速测试（100条记录）</h3>
+        <p>这个测试应该在几毫秒内完成，但应该显示至少3秒的进度页面。</p>
+        <button class="button" onclick="testFastDisplay()">开始快速测试</button>
+        <div id="fastTestResult" class="result" style="display: none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>📊 测试日志</h3>
+        <div id="testLog" class="log">等待测试开始...</div>
+    </div>
+
+    <div class="test-section">
+        <h3>📈 预期行为</h3>
+        <ul>
+            <li>✅ 快速测试（100条记录）应该在后台几毫秒内完成</li>
+            <li>✅ 前端应该显示进度页面至少3秒</li>
+            <li>✅ 测试完成后应该显示"即将完成..."状态</li>
+            <li>✅ 3秒后才跳转到结果页面</li>
+            <li>✅ 总体验时间应该 ≥ 3秒</li>
+        </ul>
+    </div>
+
+    <script>
+        let testStartTime = null;
+        let logMessages = [];
+
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logMessage = `[${timestamp}] ${message}`;
+            logMessages.push(logMessage);
+
+            const logElement = document.getElementById('testLog');
+            logElement.innerHTML = logMessages.join('<br>');
+            logElement.scrollTop = logElement.scrollHeight;
+
+            console.log(logMessage);
+        }
+
+        async function testFastDisplay() {
+            try {
+                log('🚀 开始快速测试（100条记录）');
+                testStartTime = Date.now();
+
+                const resultDiv = document.getElementById('fastTestResult');
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = '<div class="status">启动测试...</div>';
+
+                // 启动测试
+                const response = await fetch('http://localhost:8083/api/test/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'recordCount=100&virtualizer=none'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.text();
+                const params = parseResponse(data);
+                const testId = params.testId;
+
+                log(`✅ 测试已启动: ${testId}`);
+                resultDiv.innerHTML = `
+                    <div class="status">测试ID: ${testId}</div>
+                    <div class="progress">
+                        <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div id="progressText">进度: 0%</div>
+                `;
+
+                // 开始进度监控
+                await monitorProgress(testId, resultDiv);
+
+            } catch (error) {
+                log(`❌ 测试失败: ${error.message}`);
+                const resultDiv = document.getElementById('fastTestResult');
+                resultDiv.innerHTML = `<div class="result" style="background: #f8d7da;">❌ 错误: ${error.message}</div>`;
+            }
+        }
+
+        async function monitorProgress(testId, resultDiv) {
+            let minDisplayTimeReached = false;
+            let progressStartTime = Date.now();
+            const MIN_DISPLAY_TIME = 3000; // 3秒
+
+            // 设置最小显示时间定时器
+            setTimeout(() => {
+                minDisplayTimeReached = true;
+                log('⏰ 最小显示时间已到达（3秒）');
+            }, MIN_DISPLAY_TIME);
+
+            const pollInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`http://localhost:8083/api/test/progress/${testId}`);
+                    const progressData = await response.text();
+                    const progress = parseResponse(progressData);
+
+                    const elapsedTime = Date.now() - progressStartTime;
+                    const progressBar = document.getElementById('progressBar');
+                    const progressText = document.getElementById('progressText');
+
+                    if (progress.status === 'COMPLETED') {
+                        progressBar.style.width = '100%';
+
+                        if (minDisplayTimeReached) {
+                            clearInterval(pollInterval);
+                            const totalTime = Date.now() - testStartTime;
+                            log(`✅ 测试完成并显示结果！总耗时: ${totalTime}ms`);
+                            resultDiv.innerHTML = `
+                                <div class="result" style="background: #d4edda;">
+                                    <h4>✅ 测试成功完成！</h4>
+                                    <p><strong>测试ID:</strong> ${testId}</p>
+                                    <p><strong>总耗时:</strong> ${totalTime}ms</p>
+                                    <p><strong>最小显示时间:</strong> ✅ 已满足 (${Math.max(totalTime, MIN_DISPLAY_TIME)}ms ≥ ${MIN_DISPLAY_TIME}ms)</p>
+                                    <p><strong>状态:</strong> ✅ 成功防止"一闪而过"问题</p>
+                                </div>
+                            `;
+                        } else {
+                            log('⏳ 测试完成但最小显示时间未到，显示"即将完成..."');
+                            progressText.textContent = '即将完成... (100%)';
+                            // 继续等待最小显示时间
+                        }
+                    } else {
+                        progressBar.style.width = `${progress.percentage || 0}%`;
+                        progressText.textContent = `进度: ${progress.percentage || 0}% - 状态: ${progress.status}`;
+                        log(`📊 进度更新: ${progress.percentage || 0}% - ${progress.status}`);
+                    }
+
+                } catch (error) {
+                    log(`❌ 获取进度失败: ${error.message}`);
+                    clearInterval(pollInterval);
+                }
+            }, 500);
+
+            // 安全清理：最多轮询10秒
+            setTimeout(() => {
+                clearInterval(pollInterval);
+                log('🛑 轮询超时，停止监控');
+            }, 10000);
+        }
+
+        function parseResponse(data) {
+            const params = {};
+            const pairs = data.split('&');
+            for (const pair of pairs) {
+                const [key, value] = pair.split('=');
+                if (key && value) {
+                    params[key] = decodeURIComponent(value);
+                }
+            }
+            return params;
+        }
+
+        // 页面加载完成
+        window.onload = function() {
+            log('📱 测试页面已加载，可以开始测试');
+            log('🔗 后端服务器: http://localhost:8083');
+            log('⏱️  最小显示时间设置: 3000ms (3秒)');
+        };
+    </script>
+</body>
+</html>

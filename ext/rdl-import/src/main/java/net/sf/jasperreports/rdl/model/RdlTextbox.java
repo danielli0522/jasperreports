@@ -48,6 +48,12 @@ public class RdlTextbox
 	@JacksonXmlProperty(localName = "Width")
 	private String width;
 
+	@JacksonXmlProperty(localName = "Value")
+	private String value;
+
+	@JacksonXmlProperty(localName = "CanGrow")
+	private String canGrow;
+
 	public String getName()
 	{
 		return name;
@@ -106,5 +112,25 @@ public class RdlTextbox
 	public void setWidth(String width)
 	{
 		this.width = width;
+	}
+
+	public String getValue()
+	{
+		return value;
+	}
+
+	public void setValue(String value)
+	{
+		this.value = value;
+	}
+
+	public String getCanGrow()
+	{
+		return canGrow;
+	}
+
+	public void setCanGrow(String canGrow)
+	{
+		this.canGrow = canGrow;
 	}
 }

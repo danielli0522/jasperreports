@@ -24,8 +24,11 @@
 import java.io.File;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -40,6 +43,8 @@ import net.sf.jasperreports.engine.export.ooxml.JRPptxExporter;
 import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
 import net.sf.jasperreports.engine.export.ooxml.XlsxMetadataExporter;
 import net.sf.jasperreports.engine.util.AbstractSampleApp;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.fill.JRGzipVirtualizer;
 import net.sf.jasperreports.engine.util.JRLoader;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOdsReportConfiguration;
@@ -75,6 +80,7 @@ public class CrosstabApp extends AbstractSampleApp
 	{
 		compile();
 		fill();
+		fillVirtualizer();
 		pdf();
 		html();
 		rtf();
@@ -99,17 +105,43 @@ public class CrosstabApp extends AbstractSampleApp
 	 */
 	public void fill() throws JRException
 	{
+		fill(false);
+	}
+
+
+	/**
+	 *
+	 */
+	public void fillVirtualizer() throws JRException
+	{
+		fill(true);
+	}
+
+
+	/**
+	 *
+	 */
+	private void fill(boolean useVirtualizer) throws JRException
+	{
 		File[] files = getFiles(new File("target/reports"), "jasper");
 		for(int i = 0; i < files.length; i++)
 		{
 			File reportFile = files[i];
+			
+			Map<String, Object> params = new HashMap<>();
+			if (useVirtualizer)
+			{
+				JRFileVirtualizer virtualizer = new JRFileVirtualizer(2, "target/virtualizer");
+				params.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+			}
+			
 			long start = System.currentTimeMillis();
 			JasperFillManager.fillReportToFile(
 				reportFile.getAbsolutePath(), 
-				null, 
+				params, 
 				getDemoHsqldbConnection()
 				);
-			System.err.println("Report : " + reportFile + ". Filling time : " + (System.currentTimeMillis() - start));
+			System.err.println("Report : " + reportFile + ". Filling time" + (useVirtualizer ? " (virtualizer)" : "") + " : " + (System.currentTimeMillis() - start));
 		}
 	}
 	
@@ -573,6 +605,30 @@ public class CrosstabApp extends AbstractSampleApp
 		calendar.clear();
 		calendar.set(Calendar.YEAR, year);
 		return calendar.getTime();
+	}
+
+	// 新增：按季度截断到季度首日（月份设为 0/3/6/9，时间清零）
+	public static final Date truncateToQuarter(Date date)
+	{
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+		int month = cal.get(Calendar.MONTH);
+		int qStartMonth = (month / 3) * 3;
+		cal.set(Calendar.MONTH, qStartMonth);
+		cal.set(Calendar.DAY_OF_MONTH, 1);
+		cal.set(Calendar.HOUR_OF_DAY, 0);
+		cal.set(Calendar.MINUTE, 0);
+		cal.set(Calendar.SECOND, 0);
+		cal.set(Calendar.MILLISECOND, 0);
+		return cal.getTime();
+	}
+
+	// 新增：返回季度索引（1..4）
+	public static final int quarterIndex(Date date)
+	{
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+		return (cal.get(Calendar.MONTH) / 3) + 1;
 	}
 
 }

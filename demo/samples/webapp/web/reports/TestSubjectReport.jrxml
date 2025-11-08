@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="TestSubjectReport"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="test123-4567-89ab-cdef12345678">
+
+    <!-- 字段定义 -->
+    <field name="科目名称" class="java.lang.String"/>
+    <field name="科目类别名称" class="java.lang.String"/>
+    <field name="是否启用" class="java.lang.String"/>
+
+    <!-- 变量定义 -->
+    <variable name="记录总数" class="java.lang.Integer" calculation="Count"/>
+
+    <!-- 页面头部 -->
+    <pageHeader>
+        <band height="40">
+            <staticText>
+                <reportElement x="200" y="10" width="160" height="20" uuid="title"/>
+                <text textAlignment="Center">
+                    <font fontName="微软雅黑" size="12" isBold="true"/>
+                </text>
+                <text><![CDATA[明细科目名称报表]]></text>
+            </staticText>
+        </band>
+    </pageHeader>
+
+    <!-- 列头部 -->
+    <columnHeader>
+        <band height="25">
+            <staticText>
+                <reportElement x="0" y="0" width="180" height="25" uuid="col1"/>
+                <text textAlignment="Center">
+                    <font fontName="微软雅黑" size="10" isBold="true"/>
+                </text>
+                <text><![CDATA[科目名称]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="180" y="0" width="180" height="25" uuid="col2"/>
+                <text textAlignment="Center">
+                    <font fontName="微软雅黑" size="10" isBold="true"/>
+                </text>
+                <text><![CDATA[科目类别名称]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="360" y="0" width="180" height="25" uuid="col3"/>
+                <text textAlignment="Center">
+                    <font fontName="微软雅黑" size="10" isBold="true"/>
+                </text>
+                <text><![CDATA[是否启用]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- 明细数据 -->
+    <detail>
+        <band height="25">
+            <textField>
+                <reportElement x="0" y="0" width="180" height="25" uuid="detail1"/>
+                <text textAlignment="Center">
+                    <font fontName="微软雅黑" size="10"/>
+                </text>
+                <textFieldExpression><![CDATA[$F{科目名称}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="180" y="0" width="180" height="25" uuid="detail2"/>
+                <text textAlignment="Center">
+                    <font fontName="微软雅黑" size="10"/>
+                </text>
+                <textFieldExpression><![CDATA[$F{科目类别名称}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="360" y="0" width="180" height="25" uuid="detail3"/>
+                <text textAlignment="Center">
+                    <font fontName="微软雅黑" size="10"/>
+                </text>
+                <textFieldExpression><![CDATA[$F{是否启用}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- 页面脚部 -->
+    <pageFooter>
+        <band height="30">
+            <textField>
+                <reportElement x="0" y="5" width="200" height="20" uuid="footer"/>
+                <text>
+                    <font fontName="微软雅黑" size="9"/>
+                </text>
+                <textFieldExpression><![CDATA["总记录数: " + $V{记录总数}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="360" y="5" width="200" height="20" uuid="page"/>
+                <text textAlignment="Right">
+                    <font fontName="微软雅黑" size="9"/>
+                </text>
+                <textFieldExpression><![CDATA["第 " + $V{PAGE_NUMBER} + " 页"]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>

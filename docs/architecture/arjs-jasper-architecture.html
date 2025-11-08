@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARJS + JasperReport 并行运行架构图</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; margin: 0; }
+    header { padding: 16px 24px; border-bottom: 1px solid #eee; }
+    .wrap { padding: 20px; }
+    .mermaid { margin: 0 auto; max-width: 1600px; }
+    .legend { margin: 12px 0 20px; color: #666; font-size: 14px; }
+  </style>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+  </script>
+</head>
+<body>
+  <header>
+    <h1>ARJS 与 JasperReport 并行运行整体架构</h1>
+    <div class="legend">包含：统一入口、智能路由、双引擎集群、缓存与数据源适配、渲染与结果聚合、监控与告警、运行时管理及 ARJS 特殊处理。</div>
+  </header>
+  <div class="wrap">
+    <div class="mermaid">
+      graph TD
+        %% 客户端入口
+        A[客户端/前端] -->|1. 身份认证/参数校验| GW[API 网关]
+        GW -->|2. 智能路由| SR[Smart Router\nNginx/HAProxy]
+
+        %% 设计器与模板
+        subgraph DESIGNER[统一报表设计器适配层]
+          D1[模板互转: ARJS ⇄ JRXML]
+          D2[模板兼容性校验]
+          D3[双引擎设计时预览]
+        end
+        D1 --> METADB
+        D2 --> METADB
+        D3 --> SR
+
+        %% 元数据库
+        subgraph METADB[共享报表元数据库 (PostgreSQL 集群)]
+          PG1[(模板存储)]
+          PG2[(数据源连接配置)]
+          PG3[(权限与审计元数据)]
+        end
+
+        %% 数据源适配层
+        subgraph DATASRC[数据源适配层]
+          JDBC[统一 JDBC 连接池]
+          PMAP[参数映射/转换]
+          SQLD[SQL 方言适配]
+        end
+        DATASOURCE[(业务数据源)]
+        JDBC --> DATASOURCE
+
+        %% 缓存
+        subgraph CACHE[分布式缓存]
+          RCL[Redis 集群\n(3 主 3 从)]
+          LC[节点本地内存缓存]
+        end
+
+        %% ARJS 集群
+        subgraph ARJSCLUSTER[ARJS 报表服务集群]
+          AR1[ARJS 节点 1\n线程池/容器配额]
+          AR2[ARJS 节点 2]
+          AR3[ARJS 节点 3]
+          ARMon[监控 Agent]
+          AR1 --- AR2 --- AR3
+        end
+
+        %% Jasper 集群
+        subgraph JASCLUSTER[JasperReport 服务集群]
+          JR1[Jasper 节点 1\n线程池/容器配额]
+          JR2[Jasper 节点 2]
+          JR3[Jasper 节点 3]
+          JRMon[监控 Agent]
+          JR1 --- JR2 --- JR3
+        end
+
+        %% 渲染与结果处理
+        subgraph RENDER[渲染与结果处理]
+          ARRENDER[ARJS 渲染器]
+          JRRENDER[Jasper 渲染器]
+          AGG[结果聚合服务\n(分片报表合并)]
+          FMT[格式转换\nPDF/Excel/HTML]
+          STYLE[样式适配与一致性]
+          PAGING[分页差异处理]
+        end
+
+        %% 监控与告警
+        subgraph MON[监控与告警]
+          MC[指标采集: CPU/内存/渲染耗时]
+          DIST[耗时分布与基线]
+          ALERT[异常自动告警]
+          MC --> DIST --> ALERT
+        end
+
+        %% 运行时管理
+        subgraph OPS[运行时管理与一致性]
+          ISOLATION[资源隔离: Docker/配额]
+          QUEUE[请求队列管理]
+          SCALE[动态扩缩容]
+          HOT[热点报表预加载]
+          CONSIST[最终一致性/审计/补偿]
+        end
+
+        %% ARJS 特殊处理
+        subgraph ARJS_SPEC[ARJS 特殊处理]
+          RESOPT[浏览器资源加载优化]
+          SSR[服务端渲染降级]
+          CORS[跨域访问控制]
+        end
+
+        %% 主干流程与连线
+        SR -->|3a. 选择 ARJS| AR1
+        SR -->|3b. 选择 Jasper| JR1
+        AR1 --> ARRENDER
+        JR1 --> JRRENDER
+        ARRENDER --> AGG
+        JRRENDER --> AGG
+        AGG --> FMT --> STYLE --> PAGING -->|4. 渲染结果返回| A
+
+        %% 缓存与数据源连接
+        RCL <--> AR1
+        RCL <--> JR1
+        LC <--> AR1
+        LC <--> JR1
+        AR1 --> JDBC
+        JR1 --> JDBC
+
+        %% 监控采集
+        ARMon --> MC
+        JRMon --> MC
+
+        %% 运行时管理连线
+        SR --> QUEUE
+        QUEUE --> AR1
+        QUEUE --> JR1
+        SCALE --> ARJSCLUSTER
+        SCALE --> JASCLUSTER
+        HOT --> CACHE
+        CONSIST --> METADB
+
+        %% ARJS 特殊处理连线
+        ARRENDER --> RESOPT
+        ARRENDER --> SSR
+        GW --> CORS
+    </div>
+  </div>
+</body>
+</html>

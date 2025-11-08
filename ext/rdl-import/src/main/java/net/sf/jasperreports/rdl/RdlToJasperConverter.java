@@ -37,10 +37,12 @@ import net.sf.jasperreports.engine.design.JRDesignQuery;
 import net.sf.jasperreports.engine.design.JRDesignSection;
 import net.sf.jasperreports.engine.design.JRDesignStaticText;
 import net.sf.jasperreports.engine.design.JRDesignTextField;
+import net.sf.jasperreports.engine.design.JRDesignImage;
 import net.sf.jasperreports.engine.design.JasperDesign;
 import net.sf.jasperreports.engine.type.HorizontalTextAlignEnum;
 import net.sf.jasperreports.engine.type.VerticalTextAlignEnum;
 import net.sf.jasperreports.engine.JRLineBox;
+import net.sf.jasperreports.engine.type.ScaleImageEnum;
 import net.sf.jasperreports.rdl.model.*;
 
 /**
@@ -54,6 +56,8 @@ public class RdlToJasperConverter
 	// Pattern to match RDL field expressions like =Fields!FieldName.Value
 	private static final Pattern FIELD_EXPRESSION_PATTERN =
 		Pattern.compile("=Fields!([\\w]+)\\.Value", Pattern.CASE_INSENSITIVE);
+
+	private final ExpressionTranslator exprTranslator = new ExpressionTranslator();
 
 	/**
 	 * Convert RDL report to JasperDesign.
@@ -155,13 +159,8 @@ public class RdlToJasperConverter
 			jasperDesign.addField(jrField);
 		}
 
-		// Set query if available
-		if (dataSet.getQuery() != null && dataSet.getQuery().getCommandText() != null)
-		{
-			JRDesignQuery query = new JRDesignQuery();
-			query.setText(dataSet.getQuery().getCommandText());
-			jasperDesign.setQuery(query);
-		}
+		// Skip setting query; demo uses bean data source. Setting SQL here
+		// would require a SQL query executer and a JDBC connection.
 	}
 
 	/**
@@ -175,12 +174,10 @@ public class RdlToJasperConverter
 		}
 
 		RdlReportItems reportItems = rdlReport.getBody().getReportItems();
-		if (reportItems.getTextbox() == null || reportItems.getTextbox().isEmpty())
-		{
-			return;
-		}
 
-		List<RdlTextbox> textboxes = reportItems.getTextbox();
+		List<RdlTextbox> textboxes = reportItems.getTextbox() == null ? new ArrayList<>() : reportItems.getTextbox();
+		List<RdlImage> images = reportItems.getImage() == null ? new ArrayList<>() : reportItems.getImage();
+		List<RdlTablix> tablixes = reportItems.getTablix() == null ? new ArrayList<>() : reportItems.getTablix();
 
 		// Classify textboxes into title, columnHeader, and detail
 		List<RdlTextbox> titleElements = new ArrayList<>();
@@ -210,16 +207,21 @@ public class RdlToJasperConverter
 			}
 		}
 
-		// Create title band if there are title elements
-		if (!titleElements.isEmpty())
+		// Create title band if there are title elements or images
+		if (!titleElements.isEmpty() || !images.isEmpty())
 		{
-			int titleHeight = calculateBandHeight(titleElements);
+			int titleHeight = Math.max(calculateBandHeight(titleElements), calculateImageBandHeight(images));
 			JRDesignBand titleBand = new JRDesignBand();
 			titleBand.setHeight(titleHeight);
 
 			for (RdlTextbox textbox : titleElements)
 			{
 				convertTextboxToBand(textbox, titleBand, 0);
+			}
+
+			for (RdlImage image : images)
+			{
+				convertImageToBand(image, titleBand, 0);
 			}
 
 			jasperDesign.setTitle(titleBand);
@@ -252,11 +254,12 @@ public class RdlToJasperConverter
 		}
 
 		// Create detail band if there are detail elements
+		JRDesignBand detailBandForText = null;
 		if (!detailElements.isEmpty())
 		{
 			int detailHeight = calculateBandHeight(detailElements);
-			JRDesignBand detailBand = new JRDesignBand();
-			detailBand.setHeight(detailHeight);
+			detailBandForText = new JRDesignBand();
+			detailBandForText.setHeight(detailHeight);
 
 			// Sort elements by X position and adjust them to be contiguous (no gaps)
 			detailElements.sort((a, b) -> {
@@ -270,12 +273,41 @@ public class RdlToJasperConverter
 			int currentX = 0;
 			for (RdlTextbox textbox : detailElements)
 			{
-				convertTextboxToBandWithAdjustedX(textbox, detailBand, minY, currentX, true);
+				convertTextboxToBandWithAdjustedX(textbox, detailBandForText, minY, currentX, true);
 				currentX += convertDimensionToPixels(textbox.getWidth());
 			}
 
 			JRDesignSection detailSection = (JRDesignSection) jasperDesign.getDetailSection();
-			detailSection.addBand(detailBand);
+			detailSection.addBand(detailBandForText);
+		}
+
+		// Minimal tablix skeleton: add placeholders into detail section
+		if (!tablixes.isEmpty())
+		{
+			JRDesignBand tablixBand = new JRDesignBand();
+			// Rough default height; if multiple, compute max bottom
+			int maxBottom = 0;
+			for (RdlTablix t : tablixes)
+			{
+				int bottom = convertDimensionToPixels(t.getTop()) + convertDimensionToPixels(t.getHeight());
+				maxBottom = Math.max(maxBottom, bottom);
+			}
+			tablixBand.setHeight(Math.max(80, maxBottom));
+
+			for (RdlTablix tablix : tablixes)
+			{
+				JRDesignStaticText placeholder = new JRDesignStaticText();
+				placeholder.setText("Tablix(" + (tablix.getName() != null ? tablix.getName() : "") + ")");
+				placeholder.setX(convertDimensionToPixels(tablix.getLeft()));
+				placeholder.setY(convertDimensionToPixels(tablix.getTop()));
+				placeholder.setWidth(convertDimensionToPixels(tablix.getWidth()));
+				placeholder.setHeight(convertDimensionToPixels(tablix.getHeight()));
+				addBordersToElement(placeholder);
+				tablixBand.addElement(placeholder);
+			}
+
+			JRDesignSection detailSection = (JRDesignSection) jasperDesign.getDetailSection();
+			detailSection.addBand(tablixBand);
 		}
 	}
 
@@ -331,9 +363,7 @@ public class RdlToJasperConverter
 			return;
 		}
 
-		// Determine if this is a field expression or static text
-		Matcher matcher = FIELD_EXPRESSION_PATTERN.matcher(value);
-		boolean isFieldExpression = matcher.matches();
+		boolean isExpression = value.trim().startsWith("=");
 
 		// Convert position and size with Y offset and adjusted X
 		int x = adjustedX;  // Use the adjusted X position instead of original
@@ -341,7 +371,7 @@ public class RdlToJasperConverter
 		int width = convertDimensionToPixels(rdlTextbox.getWidth());
 		int height = convertDimensionToPixels(rdlTextbox.getHeight());
 
-		if (isFieldExpression)
+		if (isExpression)
 		{
 			// Create text field for dynamic content
 			JRDesignTextField textField = new JRDesignTextField();
@@ -350,12 +380,7 @@ public class RdlToJasperConverter
 			textField.setWidth(width);
 			textField.setHeight(height);
 
-			// Extract field name and create expression
-			String fieldName = matcher.group(1);
-			JRDesignExpression expression = new JRDesignExpression();
-			// Convert to Java Bean naming convention (first letter lowercase)
-			String beanFieldName = fieldName.substring(0, 1).toLowerCase() + fieldName.substring(1);
-			expression.setText("$F{" + beanFieldName + "}");
+			JRDesignExpression expression = exprTranslator.translate(value);
 			textField.setExpression(expression);
 
 			// Set default alignment
@@ -406,9 +431,7 @@ public class RdlToJasperConverter
 			return;
 		}
 
-		// Determine if this is a field expression or static text
-		Matcher matcher = FIELD_EXPRESSION_PATTERN.matcher(value);
-		boolean isFieldExpression = matcher.matches();
+		boolean isExpression = value.trim().startsWith("=");
 
 		// Convert position and size with Y offset
 		int x = convertDimensionToPixels(rdlTextbox.getLeft());
@@ -416,7 +439,7 @@ public class RdlToJasperConverter
 		int width = convertDimensionToPixels(rdlTextbox.getWidth());
 		int height = convertDimensionToPixels(rdlTextbox.getHeight());
 
-		if (isFieldExpression)
+		if (isExpression)
 		{
 			// Create text field for dynamic content
 			JRDesignTextField textField = new JRDesignTextField();
@@ -425,12 +448,7 @@ public class RdlToJasperConverter
 			textField.setWidth(width);
 			textField.setHeight(height);
 
-			// Extract field name and create expression
-			String fieldName = matcher.group(1);
-			JRDesignExpression expression = new JRDesignExpression();
-			// Convert to Java Bean naming convention (first letter lowercase)
-			String beanFieldName = fieldName.substring(0, 1).toLowerCase() + fieldName.substring(1);
-			expression.setText("$F{" + beanFieldName + "}");
+			JRDesignExpression expression = exprTranslator.translate(value);
 			textField.setExpression(expression);
 
 			// Set default alignment
@@ -500,6 +518,62 @@ public class RdlToJasperConverter
 		box.getBottomPen().setLineWidth(0.5f);
 		// Right border on all elements to close the table
 		box.getRightPen().setLineWidth(0.5f);
+	}
+
+
+	/**
+	 * Convert image element to band.
+	 */
+	private void convertImageToBand(RdlImage image, JRDesignBand band, int yOffset) throws JRException
+	{
+		JRDesignImage jrImage = new JRDesignImage(null);
+		jrImage.setX(convertDimensionToPixels(image.getLeft()));
+		jrImage.setY(convertDimensionToPixels(image.getTop()) - yOffset);
+		jrImage.setWidth(convertDimensionToPixels(image.getWidth()));
+		jrImage.setHeight(convertDimensionToPixels(image.getHeight()));
+
+		// Sizing mapping
+		String sizing = image.getSizing() != null ? image.getSizing().toLowerCase() : "autosize";
+		switch (sizing) {
+			case "fit":
+				jrImage.setScaleImage(ScaleImageEnum.FILL_FRAME);
+				break;
+			case "fitproportional":
+				jrImage.setScaleImage(ScaleImageEnum.RETAIN_SHAPE);
+				break;
+			case "clip":
+				jrImage.setScaleImage(ScaleImageEnum.CLIP);
+				break;
+			default:
+				jrImage.setScaleImage(ScaleImageEnum.RETAIN_SHAPE);
+		}
+
+		String value = image.getValue();
+		if (value != null && value.trim().startsWith("="))
+		{
+			JRDesignExpression expr = exprTranslator.translate(value);
+			jrImage.setExpression(expr);
+		}
+		else if (value != null)
+		{
+			// Treat as external resource path literal
+			JRDesignExpression expr = new JRDesignExpression();
+			expr.setText("\"" + value + "\"");
+			jrImage.setExpression(expr);
+		}
+
+		band.addElement(jrImage);
+	}
+
+	private int calculateImageBandHeight(List<RdlImage> images)
+	{
+		int maxBottom = 0;
+		for (RdlImage img : images)
+		{
+			int bottom = convertDimensionToPixels(img.getTop()) + convertDimensionToPixels(img.getHeight());
+			maxBottom = Math.max(maxBottom, bottom);
+		}
+		return maxBottom;
 	}
 
 

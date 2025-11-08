@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="OrderDetailReport"
+              pageWidth="1400"
+              pageHeight="595"
+              orientation="Landscape"
+              columnWidth="1360"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="7c871f91-a3bb-4e08-8a6e-3f6c4d4f3e5e">
+
+    <field name="Id" class="java.lang.Integer"/>
+    <field name="OrderId" class="java.lang.String"/>
+    <field name="OrderDate" class="java.util.Date"/>
+    <field name="CustomerName" class="java.lang.String"/>
+    <field name="CustomerCode" class="java.lang.String"/>
+    <field name="ProductName" class="java.lang.String"/>
+    <field name="ProductCode" class="java.lang.String"/>
+    <field name="Category" class="java.lang.String"/>
+    <field name="Quantity" class="java.lang.Integer"/>
+    <field name="UnitPrice" class="java.math.BigDecimal"/>
+    <field name="TotalAmount" class="java.math.BigDecimal"/>
+    <field name="Discount" class="java.math.BigDecimal"/>
+    <field name="NetAmount" class="java.math.BigDecimal"/>
+    <field name="SalesRep" class="java.lang.String"/>
+    <field name="Region" class="java.lang.String"/>
+    <field name="Status" class="java.lang.String"/>
+    <field name="Priority" class="java.lang.String"/>
+    <field name="ShippingMethod" class="java.lang.String"/>
+    <field name="DeliveryDate" class="java.util.Date"/>
+    <field name="Warehouse" class="java.lang.String"/>
+
+    <variable name="TotalAmountSum" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{TotalAmount}]]></variableExpression>
+        <initialValueExpression><![CDATA[new BigDecimal(0)]]></initialValueExpression>
+    </variable>
+
+    <variable name="NetAmountSum" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{NetAmount}]]></variableExpression>
+        <initialValueExpression><![CDATA[new BigDecimal(0)]]></initialValueExpression>
+    </variable>
+
+    <title>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="0" width="1360" height="40" uuid="title-1"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="24" isBold="true"/>
+                </textElement>
+                <text><![CDATA[订单明细报表]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="30">
+            <staticText>
+                <reportElement x="0" y="0" width="40" height="30" uuid="header-id"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="40" y="0" width="80" height="30" uuid="header-orderid"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[订单号]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="120" y="0" width="70" height="30" uuid="header-date"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[订单日期]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="190" y="0" width="120" height="30" uuid="header-customer"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[客户名称]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="310" y="0" width="70" height="30" uuid="header-custcode"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[客户代码]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="380" y="0" width="120" height="30" uuid="header-product"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[产品名称]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="500" y="0" width="70" height="30" uuid="header-prodcode"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[产品代码]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="570" y="0" width="80" height="30" uuid="header-category"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[分类]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="650" y="0" width="50" height="30" uuid="header-qty"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[数量]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="700" y="0" width="80" height="30" uuid="header-price"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[单价]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="780" y="0" width="90" height="30" uuid="header-total"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[总金额]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="870" y="0" width="50" height="30" uuid="header-discount"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[折扣]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="920" y="0" width="90" height="30" uuid="header-net"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[净金额]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="1010" y="0" width="80" height="30" uuid="header-sales"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[销售代表]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="1090" y="0" width="60" height="30" uuid="header-region"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[地区]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="1150" y="0" width="60" height="30" uuid="header-status"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[状态]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="1210" y="0" width="60" height="30" uuid="header-priority"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[优先级]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="1270" y="0" width="90" height="30" uuid="header-ship"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[配送方式]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="40" height="20" uuid="detail-id"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Id}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="40" y="0" width="80" height="20" uuid="detail-orderid"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{OrderId}]]></textFieldExpression>
+            </textField>
+            <textField pattern="yyyy-MM-dd">
+                <reportElement x="120" y="0" width="70" height="20" uuid="detail-date"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{OrderDate}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="190" y="0" width="120" height="20" uuid="detail-customer"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{CustomerName}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="310" y="0" width="70" height="20" uuid="detail-custcode"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{CustomerCode}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="380" y="0" width="120" height="20" uuid="detail-product"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ProductName}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="500" y="0" width="70" height="20" uuid="detail-prodcode"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ProductCode}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="570" y="0" width="80" height="20" uuid="detail-category"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Category}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="650" y="0" width="50" height="20" uuid="detail-qty"/>
+                <box rightPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Quantity}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement x="700" y="0" width="80" height="20" uuid="detail-price"/>
+                <box rightPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{UnitPrice}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement x="780" y="0" width="90" height="20" uuid="detail-total"/>
+                <box rightPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{TotalAmount}]]></textFieldExpression>
+            </textField>
+            <textField pattern="0.00%">
+                <reportElement x="870" y="0" width="50" height="20" uuid="detail-discount"/>
+                <box rightPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Discount}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement x="920" y="0" width="90" height="20" uuid="detail-net"/>
+                <box rightPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{NetAmount}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="1010" y="0" width="80" height="20" uuid="detail-sales"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{SalesRep}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="1090" y="0" width="60" height="20" uuid="detail-region"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Region}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="1150" y="0" width="60" height="20" uuid="detail-status"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Status}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="1210" y="0" width="60" height="20" uuid="detail-priority"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Priority}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="1270" y="0" width="90" height="20" uuid="detail-ship"/>
+                <box leftPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle">
+                    <font size="7"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ShippingMethod}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="30">
+            <staticText>
+                <reportElement x="0" y="0" width="780" height="30" uuid="summary-label"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[总计:  ]]></text>
+            </staticText>
+            <textField pattern="#,##0.00">
+                <reportElement x="780" y="0" width="90" height="30" uuid="summary-total"/>
+                <box rightPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$V{TotalAmountSum}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="870" y="0" width="50" height="30" uuid="summary-blank"/>
+                <box><pen lineWidth="0.5"/></box>
+                <text><![CDATA[]]></text>
+            </staticText>
+            <textField pattern="#,##0.00">
+                <reportElement x="920" y="0" width="90" height="30" uuid="summary-net"/>
+                <box rightPadding="3"><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$V{NetAmountSum}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="1010" y="0" width="350" height="30" uuid="summary-blank2"/>
+                <box><pen lineWidth="0.5"/></box>
+                <text><![CDATA[]]></text>
+            </staticText>
+        </band>
+    </summary>
+
+</jasperReport>

@@ -1,0 +1,249 @@
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective settings
+[WARNING] Unrecognised tag: 'distributionManagement' (position: START_TAG seen ...</servers>\n    \n    <distributionManagement>... @165:29)  @ /Users/lshl124/Downloads/apache-maven-3.9.11/conf/settings.xml, line 165, column 29
+[WARNING] 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------< net.sf.jasperreports:jasperreports-samples-webapp >----------
+[INFO] Building jasperreports-samples-webapp master-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] >>> jetty:12.0.16:run (default-cli) > test-compile @ jasperreports-samples-webapp >>>
+[INFO] 
+[INFO] --- buildnumber:3.2.0:create (default) @ jasperreports-samples-webapp ---
+[INFO] Executing: /bin/sh -c cd '/Users/lshl124/Documents/daniel/git/code/opensource/jasperreports-master/demo/samples/webapp' && 'git' 'rev-parse' '--verify' 'HEAD'
+[INFO] Working directory: /Users/lshl124/Documents/daniel/git/code/opensource/jasperreports-master/demo/samples/webapp
+[INFO] Storing buildNumber: 54588f202f9f82dd7b7c76de36260ffe2f41fafb at timestamp: 1762568477247
+[INFO] Executing: /bin/sh -c cd '/Users/lshl124/Documents/daniel/git/code/opensource/jasperreports-master/demo/samples/webapp' && 'git' 'symbolic-ref' 'HEAD'
+[INFO] Working directory: /Users/lshl124/Documents/daniel/git/code/opensource/jasperreports-master/demo/samples/webapp
+[INFO] Storing scmBranch: build-crosstab
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-license) @ jasperreports-samples-webapp ---
+[INFO] Copying 1 resource from ../../.. to target/classes/META-INF
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ jasperreports-samples-webapp ---
+[INFO] Copying 0 resource from src to target/classes
+[INFO] skip non existing resourceDirectory /Users/lshl124/Documents/daniel/git/code/opensource/jasperreports-master/demo/samples/webapp/reports
+[INFO] 
+[INFO] --- flatten:1.3.0:flatten (flatten) @ jasperreports-samples-webapp ---
+[INFO] Generating flattened POM of project net.sf.jasperreports:jasperreports-samples-webapp:war:master-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.12.0:compile (default-compile) @ jasperreports-samples-webapp ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ jasperreports-samples-webapp ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.12.0:testCompile (default-testCompile) @ jasperreports-samples-webapp ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] <<< jetty:12.0.16:run (default-cli) < test-compile @ jasperreports-samples-webapp <<<
+[INFO] 
+[INFO] 
+[INFO] --- jetty:12.0.16:run (default-cli) @ jasperreports-samples-webapp ---
+[WARNING] Error injecting: org.eclipse.jetty.ee10.maven.plugin.JettyRunMojo
+java.lang.TypeNotPresentException: Type org.eclipse.jetty.ee10.maven.plugin.JettyRunMojo not present
+    at org.eclipse.sisu.space.URLClassSpace.loadClass (URLClassSpace.java:149)
+    at org.eclipse.sisu.space.NamedClass.load (NamedClass.java:48)
+    at org.eclipse.sisu.space.AbstractDeferredClass.get (AbstractDeferredClass.java:50)
+    at com.google.inject.internal.ProviderInternalFactory.provision (ProviderInternalFactory.java:86)
+    at com.google.inject.internal.InternalFactoryToInitializableAdapter.provision (InternalFactoryToInitializableAdapter.java:57)
+    at com.google.inject.internal.ProviderInternalFactory$1.call (ProviderInternalFactory.java:67)
+    at com.google.inject.internal.ProvisionListenerStackCallback$Provision.provision (ProvisionListenerStackCallback.java:109)
+    at com.google.inject.internal.ProvisionListenerStackCallback$Provision.provision (ProvisionListenerStackCallback.java:124)
+    at com.google.inject.internal.ProvisionListenerStackCallback.provision (ProvisionListenerStackCallback.java:66)
+    at com.google.inject.internal.ProviderInternalFactory.circularGet (ProviderInternalFactory.java:62)
+    at com.google.inject.internal.InternalFactoryToInitializableAdapter.get (InternalFactoryToInitializableAdapter.java:47)
+    at com.google.inject.internal.InjectorImpl$1.get (InjectorImpl.java:1101)
+    at org.eclipse.sisu.inject.Guice4$2.get (Guice4.java:235)
+    at org.eclipse.sisu.inject.LazyBeanEntry.getValue (LazyBeanEntry.java:83)
+    at org.eclipse.sisu.plexus.LazyPlexusBean.getValue (LazyPlexusBean.java:53)
+    at org.codehaus.plexus.DefaultPlexusContainer.lookup (DefaultPlexusContainer.java:267)
+    at org.codehaus.plexus.DefaultPlexusContainer.lookup (DefaultPlexusContainer.java:259)
+    at org.apache.maven.plugin.internal.DefaultMavenPluginManager.getConfiguredMojo (DefaultMavenPluginManager.java:491)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:114)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at sun.reflect.NativeMethodAccessorImpl.invoke0 (Native Method)
+    at sun.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:62)
+    at sun.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke (Method.java:498)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+Caused by: java.lang.UnsupportedClassVersionError: org/eclipse/jetty/ee10/maven/plugin/JettyRunMojo has been compiled by a more recent version of the Java Runtime (class file version 61.0), this version of the Java Runtime only recognizes class file versions up to 52.0
+    at java.lang.ClassLoader.defineClass1 (Native Method)
+    at java.lang.ClassLoader.defineClass (ClassLoader.java:756)
+    at java.security.SecureClassLoader.defineClass (SecureClassLoader.java:142)
+    at java.net.URLClassLoader.defineClass (URLClassLoader.java:473)
+    at java.net.URLClassLoader.access$100 (URLClassLoader.java:74)
+    at java.net.URLClassLoader$1.run (URLClassLoader.java:369)
+    at java.net.URLClassLoader$1.run (URLClassLoader.java:363)
+    at java.security.AccessController.doPrivileged (Native Method)
+    at java.net.URLClassLoader.findClass (URLClassLoader.java:362)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.findClassInternal (ClassRealm.java:256)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClassFromSelf (ClassRealm.java:351)
+    at org.codehaus.plexus.classworlds.strategy.SelfFirstStrategy.loadClass (SelfFirstStrategy.java:36)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.unsynchronizedLoadClass (ClassRealm.java:225)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass (ClassRealm.java:210)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass (ClassRealm.java:205)
+    at org.eclipse.sisu.space.URLClassSpace.loadClass (URLClassSpace.java:141)
+    at org.eclipse.sisu.space.NamedClass.load (NamedClass.java:48)
+    at org.eclipse.sisu.space.AbstractDeferredClass.get (AbstractDeferredClass.java:50)
+    at com.google.inject.internal.ProviderInternalFactory.provision (ProviderInternalFactory.java:86)
+    at com.google.inject.internal.InternalFactoryToInitializableAdapter.provision (InternalFactoryToInitializableAdapter.java:57)
+    at com.google.inject.internal.ProviderInternalFactory$1.call (ProviderInternalFactory.java:67)
+    at com.google.inject.internal.ProvisionListenerStackCallback$Provision.provision (ProvisionListenerStackCallback.java:109)
+    at com.google.inject.internal.ProvisionListenerStackCallback$Provision.provision (ProvisionListenerStackCallback.java:124)
+    at com.google.inject.internal.ProvisionListenerStackCallback.provision (ProvisionListenerStackCallback.java:66)
+    at com.google.inject.internal.ProviderInternalFactory.circularGet (ProviderInternalFactory.java:62)
+    at com.google.inject.internal.InternalFactoryToInitializableAdapter.get (InternalFactoryToInitializableAdapter.java:47)
+    at com.google.inject.internal.InjectorImpl$1.get (InjectorImpl.java:1101)
+    at org.eclipse.sisu.inject.Guice4$2.get (Guice4.java:235)
+    at org.eclipse.sisu.inject.LazyBeanEntry.getValue (LazyBeanEntry.java:83)
+    at org.eclipse.sisu.plexus.LazyPlexusBean.getValue (LazyPlexusBean.java:53)
+    at org.codehaus.plexus.DefaultPlexusContainer.lookup (DefaultPlexusContainer.java:267)
+    at org.codehaus.plexus.DefaultPlexusContainer.lookup (DefaultPlexusContainer.java:259)
+    at org.apache.maven.plugin.internal.DefaultMavenPluginManager.getConfiguredMojo (DefaultMavenPluginManager.java:491)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:114)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at sun.reflect.NativeMethodAccessorImpl.invoke0 (Native Method)
+    at sun.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:62)
+    at sun.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke (Method.java:498)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.717 s
+[INFO] Finished at: 2025-11-08T10:21:17+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.eclipse.jetty.ee10:jetty-ee10-maven-plugin:12.0.16:run (default-cli) on project jasperreports-samples-webapp: Execution default-cli of goal org.eclipse.jetty.ee10:jetty-ee10-maven-plugin:12.0.16:run failed: Unable to load the mojo 'run' in the plugin 'org.eclipse.jetty.ee10:jetty-ee10-maven-plugin:12.0.16' due to an API incompatibility: org.codehaus.plexus.component.repository.exception.ComponentLookupException: org/eclipse/jetty/ee10/maven/plugin/JettyRunMojo has been compiled by a more recent version of the Java Runtime (class file version 61.0), this version of the Java Runtime only recognizes class file versions up to 52.0
+[ERROR] -----------------------------------------------------
+[ERROR] realm =    plugin>org.eclipse.jetty.ee10:jetty-ee10-maven-plugin:12.0.16
+[ERROR] strategy = org.codehaus.plexus.classworlds.strategy.SelfFirstStrategy
+[ERROR] urls[0] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/jetty-ee10-maven-plugin/12.0.16/jetty-ee10-maven-plugin-12.0.16.jar
+[ERROR] urls[1] = file:/Users/lshl124/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar
+[ERROR] urls[2] = file:/Users/lshl124/.m2/repository/org/apache/maven/plugin-tools/maven-plugin-tools-api/3.15.1/maven-plugin-tools-api-3.15.1.jar
+[ERROR] urls[3] = file:/Users/lshl124/.m2/repository/org/codehaus/plexus/plexus-sec-dispatcher/2.0/plexus-sec-dispatcher-2.0.jar
+[ERROR] urls[4] = file:/Users/lshl124/.m2/repository/org/codehaus/plexus/plexus-cipher/2.0/plexus-cipher-2.0.jar
+[ERROR] urls[5] = file:/Users/lshl124/.m2/repository/org/apache/maven/maven-builder-support/3.9.9/maven-builder-support-3.9.9.jar
+[ERROR] urls[6] = file:/Users/lshl124/.m2/repository/org/apache/maven/resolver/maven-resolver-named-locks/1.9.22/maven-resolver-named-locks-1.9.22.jar
+[ERROR] urls[7] = file:/Users/lshl124/.m2/repository/org/apache/maven/shared/maven-shared-utils/3.4.2/maven-shared-utils-3.4.2.jar
+[ERROR] urls[8] = file:/Users/lshl124/.m2/repository/org/eclipse/sisu/org.eclipse.sisu.inject/0.9.0.M3/org.eclipse.sisu.inject-0.9.0.M3.jar
+[ERROR] urls[9] = file:/Users/lshl124/.m2/repository/com/google/inject/guice/7.0.0/guice-7.0.0.jar
+[ERROR] urls[10] = file:/Users/lshl124/.m2/repository/aopalliance/aopalliance/1.0/aopalliance-1.0.jar
+[ERROR] urls[11] = file:/Users/lshl124/.m2/repository/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar
+[ERROR] urls[12] = file:/Users/lshl124/.m2/repository/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar
+[ERROR] urls[13] = file:/Users/lshl124/.m2/repository/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.jar
+[ERROR] urls[14] = file:/Users/lshl124/.m2/repository/org/codehaus/plexus/plexus-component-annotations/2.2.0/plexus-component-annotations-2.2.0.jar
+[ERROR] urls[15] = file:/Users/lshl124/.m2/repository/org/apache/maven/reporting/maven-reporting-api/4.0.0/maven-reporting-api-4.0.0.jar
+[ERROR] urls[16] = file:/Users/lshl124/.m2/repository/org/apache/maven/doxia/doxia-sink-api/2.0.0/doxia-sink-api-2.0.0.jar
+[ERROR] urls[17] = file:/Users/lshl124/.m2/repository/org/codehaus/plexus/plexus-utils/4.0.2/plexus-utils-4.0.2.jar
+[ERROR] urls[18] = file:/Users/lshl124/.m2/repository/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.jar
+[ERROR] urls[19] = file:/Users/lshl124/.m2/repository/commons-logging/commons-logging/1.2/commons-logging-1.2.jar
+[ERROR] urls[20] = file:/Users/lshl124/.m2/repository/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.jar
+[ERROR] urls[21] = file:/Users/lshl124/.m2/repository/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar
+[ERROR] urls[22] = file:/Users/lshl124/.m2/repository/org/codehaus/plexus/plexus-java/1.3.0/plexus-java-1.3.0.jar
+[ERROR] urls[23] = file:/Users/lshl124/.m2/repository/com/thoughtworks/qdox/qdox/2.1.0/qdox-2.1.0.jar
+[ERROR] urls[24] = file:/Users/lshl124/.m2/repository/org/codehaus/plexus/plexus-xml/4.0.4/plexus-xml-4.0.4.jar
+[ERROR] urls[25] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-home/12.0.16/jetty-home-12.0.16.zip
+[ERROR] urls[26] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-http/12.0.16/jetty-http-12.0.16.jar
+[ERROR] urls[27] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-io/12.0.16/jetty-io-12.0.16.jar
+[ERROR] urls[28] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-jmx/12.0.16/jetty-jmx-12.0.16.jar
+[ERROR] urls[29] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-jndi/12.0.16/jetty-jndi-12.0.16.jar
+[ERROR] urls[30] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-maven/12.0.16/jetty-maven-12.0.16.jar
+[ERROR] urls[31] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-xml/12.0.16/jetty-xml-12.0.16.jar
+[ERROR] urls[32] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-security/12.0.16/jetty-security-12.0.16.jar
+[ERROR] urls[33] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-server/12.0.16/jetty-server-12.0.16.jar
+[ERROR] urls[34] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-util/12.0.16/jetty-util-12.0.16.jar
+[ERROR] urls[35] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/jetty-ee10-annotations/12.0.16/jetty-ee10-annotations-12.0.16.jar
+[ERROR] urls[36] = file:/Users/lshl124/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar
+[ERROR] urls[37] = file:/Users/lshl124/.m2/repository/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar
+[ERROR] urls[38] = file:/Users/lshl124/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar
+[ERROR] urls[39] = file:/Users/lshl124/.m2/repository/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar
+[ERROR] urls[40] = file:/Users/lshl124/.m2/repository/org/ow2/asm/asm-tree/9.7.1/asm-tree-9.7.1.jar
+[ERROR] urls[41] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/jetty-ee10-apache-jsp/12.0.16/jetty-ee10-apache-jsp-12.0.16.jar
+[ERROR] urls[42] = file:/Users/lshl124/.m2/repository/org/mortbay/jasper/apache-jsp/10.1.31/apache-jsp-10.1.31.jar
+[ERROR] urls[43] = file:/Users/lshl124/.m2/repository/jakarta/servlet/jsp/jakarta.servlet.jsp-api/3.1.1/jakarta.servlet.jsp-api-3.1.1.jar
+[ERROR] urls[44] = file:/Users/lshl124/.m2/repository/org/eclipse/jdt/ecj/3.38.0/ecj-3.38.0.jar
+[ERROR] urls[45] = file:/Users/lshl124/.m2/repository/org/mortbay/jasper/apache-el/10.1.31/apache-el-10.1.31.jar
+[ERROR] urls[46] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/jetty-ee10-glassfish-jstl/12.0.16/jetty-ee10-glassfish-jstl-12.0.16.jar
+[ERROR] urls[47] = file:/Users/lshl124/.m2/repository/jakarta/servlet/jsp/jstl/jakarta.servlet.jsp.jstl-api/3.0.0/jakarta.servlet.jsp.jstl-api-3.0.0.jar
+[ERROR] urls[48] = file:/Users/lshl124/.m2/repository/org/glassfish/web/jakarta.servlet.jsp.jstl/3.0.1/jakarta.servlet.jsp.jstl-3.0.1.jar
+[ERROR] urls[49] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/jetty-ee10-plus/12.0.16/jetty-ee10-plus-12.0.16.jar
+[ERROR] urls[50] = file:/Users/lshl124/.m2/repository/jakarta/enterprise/jakarta.enterprise.cdi-api/4.0.1/jakarta.enterprise.cdi-api-4.0.1.jar
+[ERROR] urls[51] = file:/Users/lshl124/.m2/repository/jakarta/el/jakarta.el-api/5.0.1/jakarta.el-api-5.0.1.jar
+[ERROR] urls[52] = file:/Users/lshl124/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1.MR/jakarta.inject-api-2.0.1.MR.jar
+[ERROR] urls[53] = file:/Users/lshl124/.m2/repository/jakarta/enterprise/jakarta.enterprise.lang-model/4.0.1/jakarta.enterprise.lang-model-4.0.1.jar
+[ERROR] urls[54] = file:/Users/lshl124/.m2/repository/jakarta/interceptor/jakarta.interceptor-api/2.1.0/jakarta.interceptor-api-2.1.0.jar
+[ERROR] urls[55] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-plus/12.0.16/jetty-plus-12.0.16.jar
+[ERROR] urls[56] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/jetty-ee10-quickstart/12.0.16/jetty-ee10-quickstart-12.0.16.jar
+[ERROR] urls[57] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/jetty-ee10-servlet/12.0.16/jetty-ee10-servlet-12.0.16.jar
+[ERROR] urls[58] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-session/12.0.16/jetty-session-12.0.16.jar
+[ERROR] urls[59] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/jetty-ee10-webapp/12.0.16/jetty-ee10-webapp-12.0.16.jar
+[ERROR] urls[60] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-ee/12.0.16/jetty-ee-12.0.16.jar
+[ERROR] urls[61] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/websocket/jetty-ee10-websocket-jakarta-server/12.0.16/jetty-ee10-websocket-jakarta-server-12.0.16.jar
+[ERROR] urls[62] = file:/Users/lshl124/.m2/repository/jakarta/websocket/jakarta.websocket-api/2.1.1/jakarta.websocket-api-2.1.1.jar
+[ERROR] urls[63] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/websocket/jetty-ee10-websocket-jakarta-client/12.0.16/jetty-ee10-websocket-jakarta-client-12.0.16.jar
+[ERROR] urls[64] = file:/Users/lshl124/.m2/repository/jakarta/websocket/jakarta.websocket-client-api/2.1.1/jakarta.websocket-client-api-2.1.1.jar
+[ERROR] urls[65] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-client/12.0.16/jetty-client-12.0.16.jar
+[ERROR] urls[66] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/jetty-alpn-client/12.0.16/jetty-alpn-client-12.0.16.jar
+[ERROR] urls[67] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/websocket/jetty-ee10-websocket-jakarta-common/12.0.16/jetty-ee10-websocket-jakarta-common-12.0.16.jar
+[ERROR] urls[68] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/websocket/jetty-websocket-core-client/12.0.16/jetty-websocket-core-client-12.0.16.jar
+[ERROR] urls[69] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/websocket/jetty-ee10-websocket-servlet/12.0.16/jetty-ee10-websocket-servlet-12.0.16.jar
+[ERROR] urls[70] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/websocket/jetty-websocket-core-server/12.0.16/jetty-websocket-core-server-12.0.16.jar
+[ERROR] urls[71] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/ee10/websocket/jetty-ee10-websocket-jetty-server/12.0.16/jetty-ee10-websocket-jetty-server-12.0.16.jar
+[ERROR] urls[72] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/websocket/jetty-websocket-jetty-api/12.0.16/jetty-websocket-jetty-api-12.0.16.jar
+[ERROR] urls[73] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/websocket/jetty-websocket-jetty-common/12.0.16/jetty-websocket-jetty-common-12.0.16.jar
+[ERROR] urls[74] = file:/Users/lshl124/.m2/repository/org/eclipse/jetty/websocket/jetty-websocket-core-common/12.0.16/jetty-websocket-core-common-12.0.16.jar
+[ERROR] Number of foreign imports: 1
+[ERROR] import: Entry[import  from realm ClassRealm[maven.api, parent: null]]
+[ERROR] 
+[ERROR] -----------------------------------------------------
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginContainerException

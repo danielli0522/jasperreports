@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:dd="http://schemas.datadynamics.com/reporting/2005/02/reportdefinition">
+  <dd:Name>运费交叉报表</dd:Name>
+  <DataSets>
+    <DataSet Name="运费数据集">
+      <Query>
+        <DataSourceName>ShippingDataSource</DataSourceName>
+        <CommandText>SELECT 国家, 运费, 订单日期 FROM 运费表</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="国家">
+          <DataField>国家</DataField>
+        </Field>
+        <Field Name="运费">
+          <DataField>运费</DataField>
+        </Field>
+        <Field Name="订单日期">
+          <DataField>订单日期</DataField>
+        </Field>
+        <Field Name="月份">
+          <Value>=Month(Fields!订单日期.Value)</Value>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <Body>
+    <Height>6in</Height>
+    <ReportItems>
+      <Tablix Name="运费交叉表">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>1.5in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.5in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.5in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.5in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.5in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="国家_Label">
+                      <CanGrow>true</CanGrow>
+                      <Value>国家</Value>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="一月_Header">
+                      <CanGrow>true</CanGrow>
+                      <Value>一月</Value>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="二月_Header">
+                      <CanGrow>true</CanGrow>
+                      <Value>二月</Value>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="三月_Header">
+                      <CanGrow>true</CanGrow>
+                      <Value>三月</Value>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.5in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="国家_Value">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!国家.Value</Value>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="运费_一月">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Sum(IIF(Fields!月份.Value = 1, Fields!运费.Value, 0))</Value>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="运费_二月">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Sum(IIF(Fields!月份.Value = 2, Fields!运费.Value, 0))</Value>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="运费_三月">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Sum(IIF(Fields!月份.Value = 3, Fields!运费.Value, 0))</Value>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="月份_ColumnGroup_一月">
+                <GroupExpressions>
+                  <GroupExpression>=1</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <TablixHeader>
+                <Size>0.5in</Size>
+              </TablixHeader>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="月份_ColumnGroup_二月">
+                <GroupExpressions>
+                  <GroupExpression>=2</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <TablixHeader>
+                <Size>0.5in</Size>
+              </TablixHeader>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="月份_ColumnGroup_三月">
+                <GroupExpressions>
+                  <GroupExpression>=3</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <TablixHeader>
+                <Size>0.5in</Size>
+              </TablixHeader>
+            </TablixMember>
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="国家_RowGroup">
+                <GroupExpressions>
+                  <GroupExpression>=Fields!国家.Value</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <TablixHeader>
+                <Size>1.5in</Size>
+              </TablixHeader>
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>运费数据集</DataSetName>
+        <Top>0.5in</Top>
+        <Left>0.5in</Left>
+        <Height>1in</Height>
+        <Width>6in</Width>
+      </Tablix>
+    </ReportItems>
+  </Body>
+  <Width>8in</Width>
+  <Page>
+    <PageHeight>11in</PageHeight>
+    <PageWidth>8.5in</PageWidth>
+    <LeftMargin>0.5in</LeftMargin>
+    <RightMargin>0.5in</RightMargin>
+    <TopMargin>0.5in</TopMargin>
+    <BottomMargin>0.5in</BottomMargin>
+  </Page>
+</Report>

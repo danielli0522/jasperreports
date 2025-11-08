@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>测试最小显示时间</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .status { background: #f0f0f0; padding: 10px; margin: 10px 0; }
+        .button { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        .button:disabled { background: #ccc; }
+        .progress { width: 100%; background: #eee; height: 20px; }
+        .progress-bar { width: 0%; background: #007bff; height: 100%; transition: width 0.3s; }
+    </style>
+</head>
+<body>
+    <h1>测试最小显示时间功能</h1>
+
+    <div id="statusBox" class="status">准备就绪</div>
+
+    <button id="startBtn" class="button" onclick="startTest()">启动测试</button>
+
+    <div id="progressSection" style="display: none;">
+        <h3>测试进度</h3>
+        <div class="progress">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <p>进度: <span id="percentage">0</span>%</p>
+        <p>状态: <span id="statusText">等待中...</span></p>
+        <p>已处理: <span id="currentRecords">0</span> / <span id="totalRecords">0</span></p>
+        <p>耗时: <span id="elapsedTime">0</span>秒</p>
+        <p>可查看页面: <span id="availablePages">0</span> / <span id="totalPages">0</span></p>
+    </div>
+
+    <div id="resultsSection" style="display: none;">
+        <h3>测试结果</h3>
+        <p>✅ 测试已完成！</p>
+        <button class="button" onclick="location.reload()">重新测试</button>
+    </div>
+
+    <script>
+        let currentTestId = null;
+        let pollInterval = null;
+        let minDisplayTimeReached = false;
+        let progressStartTime = null;
+        const MIN_DISPLAY_TIME = 3000; // 3秒
+
+        function updateStatus(message) {
+            document.getElementById('statusBox').textContent = message;
+        }
+
+        async function startTest() {
+            try {
+                const startBtn = document.getElementById('startBtn');
+                startBtn.disabled = true;
+                startBtn.textContent = '测试进行中...';
+
+                updateStatus('正在启动测试...');
+
+                const response = await fetch('http://localhost:8083/api/test/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'recordCount=100&virtualizer=none'
+                });
+
+                const data = await response.text();
+                const params = parseResponse(data);
+                currentTestId = params.testId;
+
+                updateStatus('✅ 测试已启动: ' + currentTestId);
+
+                // 开始进度监控
+                progressStartTime = Date.now();
+                minDisplayTimeReached = false;
+
+                setTimeout(() => {
+                    minDisplayTimeReached = true;
+                    console.log('⏰ 最小显示时间已到');
+                }, MIN_DISPLAY_TIME);
+
+                document.getElementById('progressSection').style.display = 'block';
+                startProgressPolling();
+
+            } catch (error) {
+                updateStatus('❌ 启动失败: ' + error.message);
+                console.error('启动测试失败:', error);
+                resetUI();
+            }
+        }
+
+        function startProgressPolling() {
+            pollInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`http://localhost:8083/api/test/progress/${currentTestId}`);
+                    const progressData = await response.text();
+                    const progress = parseResponse(progressData);
+
+                    updateProgress({
+                        status: progress.status,
+                        percentage: parseFloat(progress.percentage) || 0,
+                        currentRecords: parseInt(progress.currentRecords) || 0,
+                        totalRecords: parseInt(progress.totalRecords) || 0,
+                        elapsedTime: parseInt(progress.elapsedTime) || 0,
+                        availablePages: parseInt(progress.availablePages) || 0,
+                        totalPages: parseInt(progress.totalPages) || 0
+                    });
+
+                    if (progress.status === 'COMPLETED') {
+                        if (minDisplayTimeReached) {
+                            console.log('✅ 测试完成且最小显示时间已到，显示结果');
+                            stopProgressPolling();
+                            showResults();
+                        } else {
+                            console.log('⏳ 测试完成但最小显示时间未到，显示"即将完成"');
+                            updateProgress({
+                                status: 'COMPLETING',
+                                percentage: 100,
+                                currentRecords: progress.currentRecords,
+                                totalRecords: progress.totalRecords,
+                                elapsedTime: progress.elapsedTime,
+                                availablePages: progress.availablePages,
+                                totalPages: progress.totalPages
+                            });
+                        }
+                    } else if (progress.status === 'FAILED') {
+                        stopProgressPolling();
+                        updateStatus('❌ 测试失败');
+                        resetUI();
+                    }
+                } catch (error) {
+                    console.error('获取进度失败:', error);
+                }
+            }, 500);
+        }
+
+        function updateProgress(progress) {
+            document.getElementById('progressBar').style.width = progress.percentage + '%';
+            document.getElementById('percentage').textContent = progress.percentage.toFixed(1);
+            document.getElementById('currentRecords').textContent = progress.currentRecords.toLocaleString();
+            document.getElementById('totalRecords').textContent = progress.totalRecords.toLocaleString();
+            document.getElementById('elapsedTime').textContent = progress.elapsedTime;
+            document.getElementById('availablePages').textContent = progress.availablePages.toLocaleString();
+            document.getElementById('totalPages').textContent = progress.totalPages.toLocaleString();
+
+            const statusTexts = {
+                'RUNNING': '运行中...',
+                'COMPLETED': '已完成',
+                'COMPLETING': '即将完成...',
+                'FAILED': '失败',
+                'PENDING': '等待中...'
+            };
+
+            document.getElementById('statusText').textContent = statusTexts[progress.status] || progress.status;
+
+            updateStatus(`📊 状态: ${statusTexts[progress.status] || progress.status} (${progress.percentage.toFixed(1)}%)`);
+        }
+
+        function stopProgressPolling() {
+            if (pollInterval) {
+                clearInterval(pollInterval);
+                pollInterval = null;
+            }
+        }
+
+        function showResults() {
+            document.getElementById('progressSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+            updateStatus('✅ 测试完成！');
+        }
+
+        function resetUI() {
+            const startBtn = document.getElementById('startBtn');
+            startBtn.disabled = false;
+            startBtn.textContent = '启动测试';
+
+            document.getElementById('progressSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+
+            currentTestId = null;
+        }
+
+        function parseResponse(data) {
+            const params = {};
+            const pairs = data.split('&');
+            for (const pair of pairs) {
+                const [key, value] = pair.split('=');
+                if (key && value) {
+                    params[key] = decodeURIComponent(value);
+                }
+            }
+            return params;
+        }
+
+        // 页面加载完成
+        window.onload = function() {
+            console.log('🚀 测试页面已加载，可以开始测试');
+        };
+    </script>
+</body>
+</html>

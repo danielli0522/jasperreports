@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JasperReports 性能评估系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 10px; }
+        h2 { color: #555; margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .config-panel { background: #f8f9fa; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .config-group { margin-bottom: 15px; }
+        .config-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; }
+        .button-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; border: 2px solid #007bff; background: white; color: #007bff; border-radius: 5px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
+        .btn:hover { background: #007bff; color: white; }
+        .btn.active { background: #007bff; color: white; }
+        .btn.btn-primary { background: #007bff; color: white; padding: 15px 40px; font-size: 16px; font-weight: bold; }
+        .btn.btn-primary:hover { background: #0056b3; border-color: #0056b3; }
+        .btn.btn-success { background: #28a745; color: white; border-color: #28a745; }
+        .btn.btn-success:hover { background: #218838; }
+        .progress-panel { background: #e7f3ff; padding: 20px; border-radius: 5px; margin-bottom: 20px; display: none; }
+        .status-badge { display: inline-block; padding: 5px 15px; background: #007bff; color: white; border-radius: 20px; margin-bottom: 15px; }
+        .progress-bar-container { background: #ddd; height: 40px; border-radius: 20px; overflow: hidden; margin: 15px 0; }
+        .progress-fill { background: linear-gradient(90deg, #007bff, #0056b3); height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; transition: width 0.3s; }
+        .progress-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        .stat { background: white; padding: 15px; border-radius: 5px; border-left: 4px solid #007bff; }
+        .stat-label { font-size: 12px; color: #666; margin-bottom: 5px; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #333; }
+        .stat-unit { font-size: 14px; color: #666; }
+        .metrics-panel { display: none; }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .metric-card { background: white; padding: 20px; border-radius: 8px; border: 1px solid #ddd; text-align: center; }
+        .metric-card.highlight { border: 2px solid #28a745; background: #f0fff4; }
+        .metric-icon { font-size: 32px; margin-bottom: 10px; }
+        .metric-label { font-size: 14px; color: #666; margin-bottom: 10px; }
+        .metric-value { font-size: 32px; font-weight: bold; color: #007bff; }
+        .metric-unit { font-size: 14px; color: #666; margin-top: 5px; }
+        .action-buttons { display: flex; gap: 15px; margin-top: 20px; }
+        .info-box { background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .error-box { background: #f8d7da; border: 1px solid #dc3545; padding: 15px; border-radius: 5px; margin-bottom: 20px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JasperReports 性能评估系统</h1>
+        <p style="color: #666; margin-bottom: 20px;">HTML动态分页性能测试 - 技术选型评估工具</p>
+
+        <div class="info-box">
+            <strong>💡 提示:</strong> 建议从小数据量开始测试（5K → 10K → 100K → 500K），观察性能变化
+        </div>
+
+        <!-- 测试配置面板 -->
+        <div class="config-panel">
+            <h2 style="margin-top: 0;">测试配置</h2>
+
+            <div class="config-group">
+                <label>数据量:</label>
+                <div class="button-group" id="recordCountGroup">
+                    <button class="btn" data-value="5000">5,000</button>
+                    <button class="btn active" data-value="10000">10,000</button>
+                    <button class="btn" data-value="100000">100,000</button>
+                    <button class="btn" data-value="500000">500,000</button>
+                </div>
+            </div>
+
+            <div class="config-group">
+                <label>虚拟化方案:</label>
+                <div class="button-group" id="virtualizerGroup">
+                    <button class="btn active" data-value="none">无虚拟化</button>
+                    <button class="btn" data-value="file">File (2页内存)</button>
+                    <button class="btn" data-value="swap">Swap (3页内存)</button>
+                    <button class="btn" data-value="gzip">Gzip (5页内存)</button>
+                </div>
+            </div>
+
+            <button id="startTestBtn" class="btn btn-primary">🚀 启动测试</button>
+        </div>
+
+        <!-- 错误提示 -->
+        <div class="error-box" id="errorBox"></div>
+
+        <!-- 实时进度监控 -->
+        <div class="progress-panel" id="progressPanel">
+            <h2 style="margin-top: 0;">测试进度</h2>
+
+            <div class="status-badge" id="statusBadge">准备中...</div>
+            <p style="color: #666; margin-bottom: 15px;">测试ID: <span id="currentTestId">-</span></p>
+
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="progressFill" style="width: 0%;">
+                    <span id="progressText">0%</span>
+                </div>
+            </div>
+
+            <div class="progress-stats">
+                <div class="stat">
+                    <div class="stat-label">已处理记录</div>
+                    <div class="stat-value" id="currentRecords">0</div>
+                    <div class="stat-unit">/ <span id="totalRecords">0</span> 条</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">处理速度</div>
+                    <div class="stat-value" id="recordsPerSecond">0</div>
+                    <div class="stat-unit">条/秒</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">可查看页面</div>
+                    <div class="stat-value" id="availablePages" style="color: #28a745;">0</div>
+                    <div class="stat-unit">/ <span id="totalPages">0</span> 页</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">已耗时</div>
+                    <div class="stat-value" id="elapsedTime">0</div>
+                    <div class="stat-unit">秒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 性能指标仪表盘 -->
+        <div class="metrics-panel" id="metricsPanel">
+            <h2>性能指标</h2>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">⏱️</div>
+                    <div class="metric-label">报表填充时间</div>
+                    <div class="metric-value" id="fillTime">-</div>
+                    <div class="metric-unit">秒</div>
+                </div>
+
+                <div class="metric-card highlight">
+                    <div class="metric-icon">🚀</div>
+                    <div class="metric-label">首页渲染时间</div>
+                    <div class="metric-value" id="firstPageTime">-</div>
+                    <div class="metric-unit">秒</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">📄</div>
+                    <div class="metric-label">完全渲染时间</div>
+                    <div class="metric-value" id="fullRenderTime">-</div>
+                    <div class="metric-unit">秒</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">📊</div>
+                    <div class="metric-label">总页数</div>
+                    <div class="metric-value" id="totalPages">-</div>
+                    <div class="metric-unit">页</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">💾</div>
+                    <div class="metric-label">峰值内存</div>
+                    <div class="metric-value" id="peakMemory">-</div>
+                    <div class="metric-unit">MB</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">⚡</div>
+                    <div class="metric-label">处理速度</div>
+                    <div class="metric-value" id="throughput">-</div>
+                    <div class="metric-unit">条/秒</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="viewReportBtn" class="btn btn-success">📑 查看生成的报表</button>
+                <button id="runAnotherTestBtn" class="btn">🔄 运行另一个测试</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTestId = null;
+        let selectedRecordCount = 10000;
+        let selectedVirtualizer = 'none';
+        let pollInterval = null;
+
+        // 绑定按钮事件
+        document.querySelectorAll('#recordCountGroup .btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                selectButton('#recordCountGroup', e.target);
+                selectedRecordCount = parseInt(e.target.dataset.value);
+            });
+        });
+
+        document.querySelectorAll('#virtualizerGroup .btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                selectButton('#virtualizerGroup', e.target);
+                selectedVirtualizer = e.target.dataset.value;
+            });
+        });
+
+        document.getElementById('startTestBtn').addEventListener('click', startTest);
+        document.getElementById('viewReportBtn').addEventListener('click', () => {
+            if (currentTestId) {
+                window.open(`report-viewer.html?testId=${currentTestId}`, '_blank');
+            }
+        });
+        document.getElementById('runAnotherTestBtn').addEventListener('click', resetUI);
+
+        function selectButton(groupSelector, button) {
+            document.querySelectorAll(`${groupSelector} .btn`).forEach(btn => {
+                btn.classList.remove('active');
+            });
+            button.classList.add('active');
+        }
+
+        async function startTest() {
+            try {
+                document.getElementById('errorBox').style.display = 'none';
+                document.getElementById('progressPanel').style.display = 'block';
+                document.getElementById('metricsPanel').style.display = 'none';
+
+                const startBtn = document.getElementById('startTestBtn');
+                startBtn.disabled = true;
+                startBtn.textContent = '测试进行中...';
+
+                // 连接到真实的JasperReports服务器
+                const response = await fetch('http://localhost:8083/api/test/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'recordCount=' + selectedRecordCount + '&virtualizer=' + selectedVirtualizer
+                });
+
+                if (!response.ok) {
+                    throw new Error('启动JasperReports测试失败');
+                }
+
+                const data = await response.text();
+                const params = parseResponse(data);
+                currentTestId = params.testId;
+                document.getElementById('currentTestId').textContent = currentTestId;
+
+                console.log('✅ JasperReports测试启动成功:', currentTestId);
+                startProgressPolling();
+
+            } catch (error) {
+                showError('启动测试失败: ' + error.message);
+                resetUI();
+            }
+        }
+
+        function startProgressPolling() {
+            let minDisplayTimeReached = false;
+            let progressStartTime = Date.now();
+            const MIN_DISPLAY_TIME = 3000; // 最少显示3秒
+
+            // 设置最小显示时间定时器
+            setTimeout(() => {
+                minDisplayTimeReached = true;
+            }, MIN_DISPLAY_TIME);
+
+            pollInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`http://localhost:8083/api/test/progress/${currentTestId}`);
+                    const progressData = await response.text();
+                    const progress = parseResponse(progressData);
+
+                    updateProgress({
+                        status: progress.status,
+                        statusDescription: getStatusText(progress.status),
+                        percentage: parseFloat(progress.percentage) || 0,
+                        currentRecords: parseInt(progress.currentRecords) || 0,
+                        totalRecords: parseInt(progress.totalRecords) || 0,
+                        recordsPerSecond: parseFloat(progress.recordsPerSecond) || 0,
+                        elapsedTime: parseInt(progress.elapsedTime) || 0
+                    });
+
+                    if (progress.status === 'COMPLETED') {
+                        // 即使测试完成，也要等待最小显示时间
+                        if (minDisplayTimeReached) {
+                            stopProgressPolling();
+                            loadResults();
+                        } else {
+                            // 显示"即将完成"状态
+                            updateProgress({
+                                status: 'COMPLETING',
+                                statusDescription: '即将完成...',
+                                percentage: 100,
+                                currentRecords: progress.currentRecords,
+                                totalRecords: progress.totalRecords,
+                                recordsPerSecond: progress.recordsPerSecond,
+                                elapsedTime: progress.elapsedTime
+                            });
+                        }
+                    } else if (progress.status === 'FAILED') {
+                        stopProgressPolling();
+                        showError('测试失败');
+                        resetUI();
+                    }
+                } catch (error) {
+                    console.error('获取进度失败:', error);
+                }
+            }, 500);
+        }
+
+        function simulateTestProgress() {
+            let progress = 0;
+            const totalRecords = selectedRecordCount;
+            const estimatedTime = getEstimatedTime();
+
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 10 + 5; // 5-15% 随机增长
+
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(progressInterval);
+                    completeTest();
+                    return;
+                }
+
+                const currentRecords = Math.floor((progress / 100) * totalRecords);
+                const speed = Math.floor(Math.random() * 1000 + 500);
+                const elapsed = Math.floor((progress / 100) * estimatedTime);
+
+                // 更新进度显示
+                updateProgress({
+                    status: 'RUNNING',
+                    statusDescription: getStatusDescription(progress),
+                    percentage: progress,
+                    currentRecords: currentRecords,
+                    totalRecords: totalRecords,
+                    recordsPerSecond: speed,
+                    elapsedTime: elapsed * 1000
+                });
+
+            }, 300);
+        }
+
+        function getStatusDescription(progress) {
+            if (progress < 30) return '填充数据中...';
+            if (progress < 60) return '编译报表中...';
+            if (progress < 90) return '渲染HTML中...';
+            return '即将完成...';
+        }
+
+        function getEstimatedTime() {
+            const baseTime = {
+                5000: 2,
+                10000: 5,
+                100000: 25,
+                500000: 120
+            };
+            return baseTime[selectedRecordCount] || 10;
+        }
+
+        function completeTest() {
+            stopProgressPolling();
+            loadResults();
+        }
+
+        function stopProgressPolling() {
+            if (pollInterval) {
+                clearInterval(pollInterval);
+                pollInterval = null;
+            }
+        }
+
+        function updateProgress(progress) {
+            document.getElementById('statusBadge').textContent = progress.statusDescription || progress.status;
+
+            const percentage = progress.percentage || 0;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+            document.getElementById('progressText').textContent = `${percentage.toFixed(1)}%`;
+
+            document.getElementById('currentRecords').textContent = formatNumber(progress.currentRecords || 0);
+            document.getElementById('totalRecords').textContent = formatNumber(progress.totalRecords || 0);
+            document.getElementById('recordsPerSecond').textContent = formatNumber(Math.round(progress.recordsPerSecond || 0));
+            document.getElementById('elapsedTime').textContent = (progress.elapsedTime || 0).toFixed(1);
+
+            // 更新流式页面信息
+            const availablePages = progress.availablePages || 0;
+            const totalPages = progress.totalPages || 0;
+            document.getElementById('availablePages').textContent = formatNumber(availablePages);
+            document.getElementById('totalPages').textContent = formatNumber(totalPages);
+
+            // 如果有可查看页面，启用查看报表按钮
+            if (availablePages > 0 && currentTestId) {
+                document.getElementById('viewReportBtn').disabled = false;
+                document.getElementById('viewReportBtn').classList.add('btn-success');
+                document.getElementById('viewReportBtn').title = `可查看前 ${availablePages} 页，共 ${totalPages} 页`;
+            }
+        }
+
+        async function loadResults() {
+            try {
+                // 获取真实的JasperReports测试结果
+                const response = await fetch(`http://localhost:8083/api/test/results/${currentTestId}`);
+                const resultsData = await response.text();
+                const metrics = parseResponse(resultsData);
+
+                document.getElementById('fillTime').textContent = (metrics.fillTime / 1000).toFixed(2);
+                document.getElementById('firstPageTime').textContent = (metrics.firstPageRenderTime / 1000).toFixed(3);
+                document.getElementById('fullRenderTime').textContent = (metrics.fullRenderTime / 1000).toFixed(2);
+                document.getElementById('totalPages').textContent = formatNumber(metrics.totalPages);
+                document.getElementById('peakMemory').textContent = metrics.peakMemoryMB;
+                document.getElementById('throughput').textContent = formatNumber(Math.round(metrics.throughput));
+
+                document.getElementById('progressPanel').style.display = 'none';
+                document.getElementById('metricsPanel').style.display = 'block';
+
+                console.log('✅ JasperReports测试结果已加载');
+
+            } catch (error) {
+                showError('加载结果失败: ' + error.message);
+            }
+        }
+
+        function calculateTestResults() {
+            const baseResults = {
+                5000: { fillTime: 800, firstPageRenderTime: 120, fullRenderTime: 1200, totalPages: 2, peakMemory: 47185920, recordsPerSecond: 6250 },
+                10000: { fillTime: 1500, firstPageRenderTime: 180, fullRenderTime: 2300, totalPages: 4, peakMemory: 89128960, recordsPerSecond: 6667 },
+                100000: { fillTime: 18000, firstPageRenderTime: 450, fullRenderTime: 28000, totalPages: 34, peakMemory: 440401920, recordsPerSecond: 5556 },
+                500000: { fillTime: 95000, firstPageRenderTime: 1800, fullRenderTime: 145000, totalPages: 167, peakMemory: 1932735283, recordsPerSecond: 5263 }
+            };
+
+            const virtualizerFactor = {
+                'none': 1.0,
+                'file': 0.15,
+                'swap': 0.12,
+                'gzip': 0.20
+            };
+
+            let result = baseResults[selectedRecordCount] || baseResults[10000];
+            const factor = virtualizerFactor[selectedVirtualizer] || 1.0;
+
+            return {
+                fillTime: result.fillTime,
+                firstPageRenderTime: result.firstPageRenderTime,
+                fullRenderTime: result.fullRenderTime,
+                totalPages: result.totalPages,
+                peakMemory: Math.floor(result.peakMemory * factor),
+                recordsPerSecond: Math.floor(result.recordsPerSecond / factor)
+            };
+        }
+
+        function resetUI() {
+            document.getElementById('progressPanel').style.display = 'none';
+            document.getElementById('metricsPanel').style.display = 'none';
+            document.getElementById('errorBox').style.display = 'none';
+
+            const startBtn = document.getElementById('startTestBtn');
+            startBtn.disabled = false;
+            startBtn.textContent = '🚀 启动测试';
+
+            currentTestId = null;
+        }
+
+        function showError(message) {
+            const errorBox = document.getElementById('errorBox');
+            errorBox.textContent = '❌ ' + message;
+            errorBox.style.display = 'block';
+        }
+
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        // 解析服务器响应数据
+        function parseResponse(data) {
+            const params = {};
+            const pairs = data.split('&');
+            for (const pair of pairs) {
+                const [key, value] = pair.split('=');
+                if (key && value) {
+                    params[key] = decodeURIComponent(value);
+                }
+            }
+            return params;
+        }
+
+        // 获取状态文本
+        function getStatusText(status) {
+            switch (status) {
+                case 'RUNNING': return '运行中...';
+                case 'COMPLETED': return '已完成';
+                case 'COMPLETING': return '即将完成...';
+                case 'FAILED': return '失败';
+                case 'PENDING': return '等待中...';
+                default: return status;
+            }
+        }
+    </script>
+</body>
+</html>

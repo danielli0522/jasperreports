@@ -33,8 +33,8 @@ public class ExpressionTranslator {
     }
 
     private String toJavaExpression(String expr) {
-        // Fields!Name.Value -> $F{Name}
-        expr = expr.replaceAll("Fields!([A-Za-z0-9_]+)\\.Value", "\\$F{$1}");
+        // Fields!Name.Value -> $F{name} (lower camel for Jasper bean fields)
+        expr = replaceFields(expr);
         // Parameters!Name.Value -> $P{Name}
         expr = expr.replaceAll("Parameters!([A-Za-z0-9_]+)\\.Value", "\\$P{$1}");
         // Globals!PageNumber / TotalPages -> $V{PAGE_NUMBER} / $V{REPORT_COUNT} (Total Pages via exporter is complex; using PAGE_NUMBER only)
@@ -47,5 +47,18 @@ public class ExpressionTranslator {
 
         // Wrap string literals in quotes if already present; leave as-is.
         return expr;
+    }
+
+    private String replaceFields(String expr) {
+        java.util.regex.Pattern p = java.util.regex.Pattern.compile("Fields!([A-Za-z0-9_]+)\\.Value");
+        java.util.regex.Matcher m = p.matcher(expr);
+        StringBuffer sb = new StringBuffer();
+        while (m.find()) {
+            String original = m.group(1);
+            String bean = original.substring(0,1).toLowerCase() + original.substring(1);
+            m.appendReplacement(sb, java.util.regex.Matcher.quoteReplacement("$F{" + bean + "}"));
+        }
+        m.appendTail(sb);
+        return sb.toString();
     }
 }

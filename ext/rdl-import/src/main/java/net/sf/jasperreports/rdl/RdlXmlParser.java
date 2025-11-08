@@ -45,8 +45,8 @@ public class RdlXmlParser
 	private RdlXmlParser()
 	{
 		this.xmlMapper = new XmlMapper();
-		// Configure XML mapper if needed
-		// xmlMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+		// Configure XML mapper to ignore unknown properties
+		xmlMapper.configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 	}
 
 	public static RdlXmlParser getInstance()

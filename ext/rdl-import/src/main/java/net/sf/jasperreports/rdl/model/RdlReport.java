@@ -35,6 +35,9 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 @JacksonXmlRootElement(localName = "Report", namespace = "http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition")
 public class RdlReport
 {
+	@JacksonXmlProperty(localName = "Name", namespace = "http://schemas.datadynamics.com/reporting/2005/02/reportdefinition")
+	private String name;
+
 	@JacksonXmlProperty(localName = "DataSets")
 	private RdlDataSets dataSets;
 
@@ -46,6 +49,16 @@ public class RdlReport
 
 	@JacksonXmlProperty(localName = "Page")
 	private RdlPage page;
+
+	public String getName()
+	{
+		return name;
+	}
+
+	public void setName(String name)
+	{
+		this.name = name;
+	}
 
 	public RdlDataSets getDataSets()
 	{

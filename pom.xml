@@ -12,6 +12,12 @@
 	<name>JasperReports Library Artifacts</name>
 	<description>Free Java Reporting Library</description>
 	<url>http://jasperreports.sourceforge.net</url>
+	<repositories>
+		<repository>
+			<id>central</id>
+			<url>https://repo.maven.apache.org/maven2</url>
+		</repository>
+	</repositories>
 	<modules>
 		<module>tools/metadata</module>
 		<module>tools/annotation-processors</module>

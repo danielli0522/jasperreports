@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:dd="http://schemas.datadynamics.com/reporting/2005/02/reportdefinition">
+  <dd:Name>运费交叉报表_v2</dd:Name>
+  <DataSets>
+    <DataSet Name="ShippingDataSet">
+      <Query>
+        <DataSourceName>ShippingDB</DataSourceName>
+        <CommandText>
+          SELECT
+            '美国' as Country, 150 as Freight, '2024-01-15' as OrderDate
+          UNION ALL SELECT '美国', 250, '2024-02-10'
+          UNION ALL SELECT '美国', 320, '2024-03-05'
+          UNION ALL SELECT '英国', 180, '2024-01-20'
+          UNION ALL SELECT '英国', 320, '2024-02-05'
+          UNION ALL SELECT '德国', 95, '2024-01-10'
+          UNION ALL SELECT '德国', 280, '2024-02-15'
+        </CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Country">
+          <DataField>Country</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Freight">
+          <DataField>Freight</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="OrderDate">
+          <DataField>OrderDate</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="FreightRange">
+          <Value>=IIF(Fields!Freight.Value &lt; 100, "0-100",
+                 IIF(Fields!Freight.Value &lt; 200, "100-200",
+                 IIF(Fields!Freight.Value &lt; 300, "200-300",
+                 IIF(Fields!Freight.Value &lt; 400, "300-400", "400+"))))</Value>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <Body>
+    <Height>6in</Height>
+    <ReportItems>
+      <Tablix Name="FreightCrosstab">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>2in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.5in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="OrderCountCell">
+                      <CanGrow>true</CanGrow>
+                      <Value>=Count(Fields!Freight.Value)</Value>
+                      <Style>
+                        <Border>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <Group Name="FreightRangeGroup">
+                <GroupExpressions>
+                  <GroupExpression>=Fields!FreightRange.Value</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <SortExpressions>
+                <SortExpression>
+                  <Value>=Fields!FreightRange.Value</Value>
+                </SortExpression>
+              </SortExpressions>
+              <TablixHeader>
+                <Size>0.5in</Size>
+                <CellContents>
+                  <Textbox Name="FreightRangeHeader">
+                    <CanGrow>true</CanGrow>
+                    <Value>=Fields!FreightRange.Value</Value>
+                    <Style>
+                      <Border>
+                        <Style>Solid</Style>
+                      </Border>
+                      <BackgroundColor>#F0F0F0</BackgroundColor>
+                      <FontWeight>Bold</FontWeight>
+                      <TextAlign>Center</TextAlign>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingLeft>2pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                      <PaddingTop>2pt</PaddingTop>
+                      <PaddingBottom>2pt</PaddingBottom>
+                    </Style>
+                  </Textbox>
+                </CellContents>
+              </TablixHeader>
+            </TablixMember>
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <Group Name="CountryGroup">
+                <GroupExpressions>
+                  <GroupExpression>=Fields!Country.Value</GroupExpression>
+                </GroupExpressions>
+              </Group>
+              <SortExpressions>
+                <SortExpression>
+                  <Value>=Fields!Country.Value</Value>
+                </SortExpression>
+              </SortExpressions>
+              <TablixHeader>
+                <Size>1.5in</Size>
+                <CellContents>
+                  <Textbox Name="CountryHeader">
+                    <CanGrow>true</CanGrow>
+                    <Value>=Fields!Country.Value</Value>
+                    <Style>
+                      <Border>
+                        <Style>Solid</Style>
+                      </Border>
+                      <BackgroundColor>#F0F0F0</BackgroundColor>
+                      <FontWeight>Bold</FontWeight>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingLeft>5pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                      <PaddingTop>2pt</PaddingTop>
+                      <PaddingBottom>2pt</PaddingBottom>
+                    </Style>
+                  </Textbox>
+                </CellContents>
+              </TablixHeader>
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>ShippingDataSet</DataSetName>
+        <Top>0.5in</Top>
+        <Left>0.5in</Left>
+        <Height>2in</Height>
+        <Width>8in</Width>
+        <Style>
+          <Border>
+            <Style>Solid</Style>
+          </Border>
+        </Style>
+      </Tablix>
+    </ReportItems>
+  </Body>
+  <Width>10in</Width>
+  <Page>
+    <PageHeight>11in</PageHeight>
+    <PageWidth>8.5in</PageWidth>
+    <LeftMargin>0.5in</LeftMargin>
+    <RightMargin>0.5in</RightMargin>
+    <TopMargin>0.5in</TopMargin>
+    <BottomMargin>0.5in</BottomMargin>
+  </Page>
+</Report>
