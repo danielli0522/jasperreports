@@ -631,4 +631,35 @@ public class CrosstabApp extends AbstractSampleApp
 		return (cal.get(Calendar.MONTH) / 3) + 1;
 	}
 
+	// 新增：返回季度名称（Q1-Q4）
+	public static final String getQuarterName(Date date)
+	{
+		if (date == null) return "Unknown";
+		return "Q" + quarterIndex(date);
+	}
+
+	// 新增：返回年份季度的组合标识
+	public static final String getYearQuarter(Date date)
+	{
+		if (date == null) return "Unknown";
+		Calendar cal = Calendar.getInstance();
+		cal.setTime(date);
+		int year = cal.get(Calendar.YEAR);
+		return year + "-" + getQuarterName(date);
+	}
+
+	// 新增：根据季度名称返回季度索引
+	public static final int quarterFromName(String quarterName)
+	{
+		if (quarterName == null || quarterName.isEmpty()) return 0;
+		if (quarterName.startsWith("Q")) {
+			try {
+				return Integer.parseInt(quarterName.substring(1));
+			} catch (NumberFormatException e) {
+				return 0;
+			}
+		}
+		return 0;
+	}
+
 }

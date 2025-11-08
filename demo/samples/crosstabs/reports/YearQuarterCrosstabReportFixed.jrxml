@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="YearQuarterCrosstabReportFixed" language="java" pageWidth="1200" pageHeight="800" orientation="Landscape" columnWidth="1160" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="net.sf.jasperreports.crosstab.interactive" value="false"/>
+	<property name="net.sf.jasperreports.default.font.name" value="SansSerif"/>
+
+	<style name="Sans_Normal" default="true" fontName="SansSerif" fontSize="10.0"/>
+	<style name="Sans_Bold" fontName="SansSerif" fontSize="10.0" bold="true"/>
+	<style name="Sans_Large" fontName="SansSerif" fontSize="12.0" bold="true"/>
+
+	<field name="productCategory" class="java.lang.String"/>
+	<field name="productName" class="java.lang.String"/>
+	<field name="orderDate" class="java.util.Date"/>
+	<field name="salesAmount" class="java.lang.Double"/>
+	<field name="quantity" class="java.lang.Integer"/>
+
+	<title height="40">
+		<element kind="staticText" x="0" y="10" width="1160" height="30" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[产品销售年度季度交叉报表（年份主列 + 季度子列）]]></text>
+		</element>
+	</title>
+
+	<summary height="600">
+		<element kind="crosstab" x="10" y="10" width="1140" height="580">
+			<dataset/>
+
+			<headerCell>
+				<element kind="staticText" x="2" y="2" width="116" height="36" hTextAlign="Center" vTextAlign="Middle" style="Sans_Large">
+					<text><![CDATA[产品类别 / 年份季度]]></text>
+				</element>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+			</headerCell>
+
+			<rowGroup name="ProductCategory" totalPosition="End" width="120">
+				<bucket class="java.lang.String">
+					<expression><![CDATA[$F{productCategory}]]></expression>
+				</bucket>
+				<header mode="Opaque" backcolor="#F0F0F0">
+					<element kind="textField" x="2" y="2" width="116" height="16">
+						<expression><![CDATA[$V{ProductCategory}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</header>
+				<totalHeader mode="Opaque" backcolor="#FFE6E6">
+					<element kind="staticText" x="2" y="0" width="116" height="16" vTextAlign="Middle">
+						<text><![CDATA[类别总计]]></text>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</totalHeader>
+			</rowGroup>
+
+			<columnGroup name="ShipYear" totalPosition="End" height="30">
+				<bucket class="java.lang.Integer">
+					<expression><![CDATA[$F{orderDate}.getYear() + 1900]]></expression>
+				</bucket>
+				<header mode="Opaque" backcolor="#E3F2FD">
+					<element kind="textField" x="1" y="2" width="74" height="26" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+						<expression><![CDATA[$V{ShipYear} + "年"]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</header>
+				<totalHeader mode="Opaque" backcolor="#FFE0B2">
+					<element kind="staticText" x="1" y="2" width="34" height="26" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+						<text><![CDATA[总计-动]]></text>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</totalHeader>
+			</columnGroup>
+
+			<columnGroup name="ShipQuarter" totalPosition="End" height="25">
+				<bucket class="java.lang.String">
+					<expression><![CDATA[CrosstabApp.getQuarterName($F{orderDate})]]></expression>
+				</bucket>
+				<header mode="Opaque" backcolor="#F3E5F5">
+					<element kind="textField" x="1" y="2" width="38" height="21" hTextAlign="Center" vTextAlign="Middle">
+						<expression><![CDATA[$V{ShipQuarter} + "-dlsl"]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</header>
+				<totalHeader mode="Opaque" backcolor="#FFF0A0">
+					<element kind="staticText" x="1" y="2" width="30" height="21" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+						<text><![CDATA[季度总计]]></text>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</totalHeader>
+			</columnGroup>
+
+			<measure name="SalesAmountSum" calculation="Sum" class="java.lang.Double">
+				<expression><![CDATA[$F{salesAmount}]]></expression>
+			</measure>
+
+			<cell width="40" height="20">
+				<contents mode="Opaque" backcolor="#FFFFFF">
+					<element kind="textField" x="2" y="2" width="36" height="16" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle">
+						<expression><![CDATA[$V{SalesAmountSum}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="0.5"/>
+					</box>
+				</contents>
+			</cell>
+
+			<cell width="36" columnTotalGroup="ShipQuarter">
+				<contents mode="Opaque" backcolor="#FFF0A0">
+					<element kind="textField" x="2" y="2" width="32" height="16" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle" style="Sans_Bold">
+						<expression><![CDATA[$V{SalesAmountSum}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="0.5"/>
+					</box>
+				</contents>
+			</cell>
+
+			<cell height="20" rowTotalGroup="ProductCategory">
+				<contents mode="Opaque" backcolor="#FFE6E6">
+					<element kind="textField" x="2" y="2" width="36" height="16" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle" style="Sans_Bold">
+						<expression><![CDATA[$V{SalesAmountSum}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</contents>
+			</cell>
+
+			<cell rowTotalGroup="ProductCategory" columnTotalGroup="ShipQuarter">
+				<contents mode="Opaque" backcolor="#FFD0D0">
+					<element kind="textField" x="2" y="2" width="32" height="16" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle" style="Sans_Bold">
+						<expression><![CDATA[$V{SalesAmountSum}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</contents>
+			</cell>
+
+			<cell columnTotalGroup="ShipYear">
+				<contents mode="Opaque" backcolor="#FFE0B2">
+					<element kind="textField" x="2" y="2" width="32" height="16" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle" style="Sans_Bold">
+						<expression><![CDATA[$V{SalesAmountSum}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="0.5"/>
+					</box>
+				</contents>
+			</cell>
+
+			<cell rowTotalGroup="ProductCategory" columnTotalGroup="ShipYear">
+				<contents mode="Opaque" backcolor="#FFD0D0">
+					<element kind="textField" x="2" y="2" width="32" height="16" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle" style="Sans_Bold">
+						<expression><![CDATA[$V{SalesAmountSum}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</contents>
+			</cell>
+
+		</element>
+	</summary>
+</jasperReport>
