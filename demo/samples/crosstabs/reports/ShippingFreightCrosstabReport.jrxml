@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="ShippingFreightCrosstabReport" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a7b5c8d1-3f2e-4a5b-9c8d-1e2f3a4b5c6d">
+	<property name="net.sf.jasperreports.crosstab.interactive" value="false"/>
+	<property name="net.sf.jasperreports.default.font.name" value="SansSerif"/>
+	<style name="Sans_Normal" default="true" fontName="SansSerif" fontSize="10.0"/>
+	<style name="Sans_Bold" fontName="SansSerif" fontSize="10.0" bold="true"/>
+
+	<field name="country" class="java.lang.String"/>
+	<field name="freight" class="java.lang.Integer"/>
+	<field name="orderDate" class="java.lang.String"/>
+	<field name="freightRange" class="java.lang.String"/>
+
+	<title height="50">
+		<element kind="staticText" uuid="d1e2f3a4-5b6c-7d8e-9f0a-1b2c3d4e5f6a" x="0" y="10" width="802" height="30" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[运费统计交叉报表（按运费区间）]]></text>
+		</element>
+	</title>
+
+	<summary height="250">
+		<element kind="crosstab" uuid="12fcc3d0-f46e-4987-be7d-05226d019b24" x="10" y="10" width="600" height="220">
+			<dataset/>
+			<headerCell>
+				<element kind="staticText" uuid="e4bccd69-3639-49f9-a52f-cb9d215556a0" x="5" y="5" width="90" height="35" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[国家/运费区间]]></text>
+				</element>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+			</headerCell>
+
+			<!-- Row Group: Country -->
+			<rowGroup name="country" totalPosition="End" width="100">
+				<bucket class="java.lang.String">
+					<expression><![CDATA[$F{country}]]></expression>
+				</bucket>
+				<header mode="Opaque" backcolor="#F0F0F0">
+					<element kind="textField" uuid="2b574bb6-b7c0-4cbd-918b-d56b101147a0" x="5" y="5" width="90" height="25" bold="true" vTextAlign="Middle">
+						<expression><![CDATA[$V{country}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</header>
+				<totalHeader mode="Opaque" backcolor="#FFE6E6">
+					<element kind="staticText" uuid="f6e837cb-ffde-492b-a2d6-7cc1da59decc" x="5" y="5" width="90" height="25" bold="true" vTextAlign="Middle">
+						<text><![CDATA[总计]]></text>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</totalHeader>
+			</rowGroup>
+
+			<!-- Column Group: Freight Range -->
+			<columnGroup name="freightRange" totalPosition="End" height="40">
+				<bucket class="java.lang.String">
+					<expression><![CDATA[$F{freightRange}]]></expression>
+				</bucket>
+				<header mode="Opaque" backcolor="#F0F0F0">
+					<element kind="textField" uuid="f9d671c3-2ea1-46bc-b187-a76fc2f95d8f" x="5" y="5" width="70" height="30" bold="true" hTextAlign="Center" vTextAlign="Middle">
+						<expression><![CDATA[$V{freightRange}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</header>
+				<totalHeader mode="Opaque" backcolor="#FFE6E6">
+					<element kind="staticText" uuid="a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" x="5" y="5" width="70" height="30" bold="true" hTextAlign="Center" vTextAlign="Middle">
+						<text><![CDATA[总计]]></text>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</totalHeader>
+			</columnGroup>
+
+			<!-- Measure: Order Count -->
+			<measure name="orderCount" calculation="Count" class="java.lang.Integer">
+				<expression><![CDATA[1]]></expression>
+			</measure>
+
+			<!-- Data Cell -->
+			<cell width="80" height="30">
+				<contents mode="Opaque" backcolor="#FFFFFF">
+					<element kind="textField" uuid="e256b054-5bed-4834-a6ec-260b20ee28ae" x="0" y="0" width="75" height="25" pattern="#0" hTextAlign="Center" vTextAlign="Middle">
+						<expression><![CDATA[$V{orderCount}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</contents>
+			</cell>
+
+			<!-- Row Total Cell -->
+			<cell width="80" height="30" rowTotalGroup="country">
+				<contents mode="Opaque" backcolor="#FFE6E6">
+					<element kind="textField" uuid="57f1e3a4-c7d7-4122-91e4-46ee46b1f9d6" x="0" y="0" width="75" height="25" bold="true" pattern="#0" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+						<expression><![CDATA[$V{orderCount}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</contents>
+			</cell>
+
+			<!-- Column Total Cell -->
+			<cell width="80" height="30" columnTotalGroup="freightRange">
+				<contents mode="Opaque" backcolor="#FFE6E6">
+					<element kind="textField" uuid="b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e" x="0" y="0" width="75" height="25" bold="true" pattern="#0" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+						<expression><![CDATA[$V{orderCount}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</contents>
+			</cell>
+
+			<!-- Total-Total Cell -->
+			<cell width="80" height="30" rowTotalGroup="country" columnTotalGroup="freightRange">
+				<contents mode="Opaque" backcolor="#FFD0D0">
+					<element kind="textField" uuid="c2d3e4f5-a6b7-8c9d-0e1f-2a3b4c5d6e7f" x="0" y="0" width="75" height="25" bold="true" pattern="#0" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+						<expression><![CDATA[$V{orderCount}]]></expression>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</contents>
+			</cell>
+		</element>
+	</summary>
+</jasperReport>

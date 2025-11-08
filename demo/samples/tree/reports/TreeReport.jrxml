@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="TreeReport" language="java" pageWidth="595" pageHeight="842"
+              columnWidth="515" leftMargin="40" rightMargin="40" topMargin="50" bottomMargin="50"
+              uuid="a1b2c3d4-e5f6-7890-abcd-ef1234567890">
+
+    <!-- 启用书签创建 - 这是PDF树状导航的关键 -->
+    <property name="net.sf.jasperreports.print.create.bookmarks" value="true"/>
+
+    <!-- 样式定义 -->
+    <style name="Sans_Normal" default="true" fontName="DejaVu Sans" fontSize="12.0"/>
+    <style name="Sans_Bold" fontName="DejaVu Sans" fontSize="12.0" bold="true"/>
+    <style name="Level1Style" fontName="DejaVu Sans" fontSize="16.0" bold="true"
+           forecolor="#000080" backcolor="#E0E0FF"/>
+    <style name="Level2Style" fontName="DejaVu Sans" fontSize="14.0" bold="true"
+           forecolor="#004080"/>
+    <style name="Level3Style" fontName="DejaVu Sans" fontSize="12.0" bold="true"
+           forecolor="#006000"/>
+    <style name="Level4Style" fontName="DejaVu Sans" fontSize="11.0"
+           forecolor="#404040"/>
+
+    <!-- 字段定义 -->
+    <field name="level" class="java.lang.Integer"/>
+    <field name="nodeName" class="java.lang.String"/>
+    <field name="nodeType" class="java.lang.String"/>
+    <field name="salesAmount" class="java.lang.Double"/>
+    <field name="orderCount" class="java.lang.Integer"/>
+    <field name="manager" class="java.lang.String"/>
+
+    <!-- 标题 -->
+    <title height="100">
+        <element kind="staticText" uuid="title-1-b2c3d4e5-f6a7-8901-bcde-f23456789012" x="0" y="10" width="515" height="30"
+                 fontSize="24.0" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[销售组织树状报表示例]]></text>
+        </element>
+        <element kind="staticText" uuid="title-2-c3d4e5f6-a7b8-9012-cdef-345678901234" x="0" y="45" width="515" height="40"
+                 fontSize="11.0" hTextAlign="Center">
+            <text><![CDATA[本报表演示JasperReports的层次树状结构功能
+使用PDF阅读器可以查看左侧可展开/折叠的书签树状导航]]></text>
+        </element>
+        <element kind="line" uuid="title-line-d4e5f6g7-b8c9-0123-def0-456789012345" x="0" y="95" width="515" height="1"/>
+    </title>
+
+    <!-- 列头 -->
+    <pageHeader height="30">
+        <element kind="staticText" uuid="header-1-e5f6g7h8-i9j0-1234-567890123456" mode="Opaque" x="0" y="5" width="200" height="20"
+                 forecolor="#FFFFFF" backcolor="#333333" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[组织节点]]></text>
+        </element>
+        <element kind="staticText" uuid="header-2-f6g7h8i9-j0k1-2345-678901234567" mode="Opaque" x="200" y="5" width="80" height="20"
+                 forecolor="#FFFFFF" backcolor="#333333" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[类型]]></text>
+        </element>
+        <element kind="staticText" uuid="header-3-g7h8i9j0-k1l2-3456-789012345678" mode="Opaque" x="280" y="5" width="100" height="20"
+                 forecolor="#FFFFFF" backcolor="#333333" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[销售额]]></text>
+        </element>
+        <element kind="staticText" uuid="header-4-h8i9j0k1-l2m3-4567-890123456789" mode="Opaque" x="380" y="5" width="60" height="20"
+                 forecolor="#FFFFFF" backcolor="#333333" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[订单数]]></text>
+        </element>
+        <element kind="staticText" uuid="header-5-i9j0k1l2-m3n4-5678-901234567890" mode="Opaque" x="440" y="5" width="75" height="20"
+                 forecolor="#FFFFFF" backcolor="#333333" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[负责人]]></text>
+        </element>
+    </pageHeader>
+
+    <!-- 明细 - 包含所有4级节点 -->
+    <detail>
+        <band height="25">
+            <!-- Level 1 节点 -->
+            <element kind="textField" uuid="level1-name" positionType="Float" mode="Opaque"
+                     x="0" y="3" width="200" height="20" textAdjust="StretchHeight"
+                     bookmarkLevel="1" style="Level1Style">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeName}]]></expression>
+                <anchorNameExpression><![CDATA[$F{nodeName}]]></anchorNameExpression>
+            </element>
+            <element kind="textField" uuid="level1-type" positionType="Float" mode="Opaque"
+                     x="200" y="3" width="80" height="20" backcolor="#E0E0FF">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeType}]]></expression>
+            </element>
+            <element kind="textField" uuid="level1-sales" positionType="Float" mode="Opaque"
+                     x="280" y="3" width="100" height="20" pattern="¥#,##0.00"
+                     hTextAlign="Right" backcolor="#E0E0FF" bold="true">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{salesAmount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level1-count" positionType="Float" mode="Opaque"
+                     x="380" y="3" width="60" height="20" hTextAlign="Right"
+                     backcolor="#E0E0FF" bold="true">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{orderCount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level1-manager" positionType="Float" mode="Opaque"
+                     x="440" y="3" width="75" height="20" backcolor="#E0E0FF">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{manager}]]></expression>
+            </element>
+
+            <!-- Level 2 节点 - 缩进20像素 -->
+            <element kind="textField" uuid="level2-name" positionType="Float"
+                     x="20" y="3" width="180" height="20" textAdjust="StretchHeight"
+                     bookmarkLevel="2" style="Level2Style">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA["→ " + $F{nodeName}]]></expression>
+                <anchorNameExpression><![CDATA[$F{nodeName}]]></anchorNameExpression>
+            </element>
+            <element kind="textField" uuid="level2-type" positionType="Float"
+                     x="200" y="3" width="80" height="20">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeType}]]></expression>
+            </element>
+            <element kind="textField" uuid="level2-sales" positionType="Float"
+                     x="280" y="3" width="100" height="20" pattern="¥#,##0.00"
+                     hTextAlign="Right" bold="true" style="Level2Style">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA[$F{salesAmount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level2-count" positionType="Float"
+                     x="380" y="3" width="60" height="20" hTextAlign="Right" style="Level2Style">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA[$F{orderCount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level2-manager" positionType="Float"
+                     x="440" y="3" width="75" height="20">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA[$F{manager}]]></expression>
+            </element>
+
+            <!-- Level 3 节点 - 缩进40像素 -->
+            <element kind="textField" uuid="level3-name" positionType="Float"
+                     x="40" y="3" width="160" height="20" textAdjust="StretchHeight"
+                     bookmarkLevel="3" style="Level3Style">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA["  ▸ " + $F{nodeName}]]></expression>
+                <anchorNameExpression><![CDATA[$F{nodeName}]]></anchorNameExpression>
+            </element>
+            <element kind="textField" uuid="level3-type" positionType="Float"
+                     x="200" y="3" width="80" height="20">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeType}]]></expression>
+            </element>
+            <element kind="textField" uuid="level3-sales" positionType="Float"
+                     x="280" y="3" width="100" height="20" pattern="¥#,##0.00"
+                     hTextAlign="Right" style="Level3Style">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA[$F{salesAmount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level3-count" positionType="Float"
+                     x="380" y="3" width="60" height="20" hTextAlign="Right">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA[$F{orderCount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level3-manager" positionType="Float"
+                     x="440" y="3" width="75" height="20">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA[$F{manager}]]></expression>
+            </element>
+
+            <!-- Level 4 节点 - 缩进60像素 -->
+            <element kind="textField" uuid="level4-name" positionType="Float"
+                     x="60" y="3" width="140" height="20" textAdjust="StretchHeight"
+                     bookmarkLevel="4" style="Level4Style">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA["    • " + $F{nodeName}]]></expression>
+                <anchorNameExpression><![CDATA[$F{nodeName}]]></anchorNameExpression>
+            </element>
+            <element kind="textField" uuid="level4-type" positionType="Float"
+                     x="200" y="3" width="80" height="20">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeType}]]></expression>
+            </element>
+            <element kind="textField" uuid="level4-sales" positionType="Float"
+                     x="280" y="3" width="100" height="20" pattern="¥#,##0.00"
+                     hTextAlign="Right">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA[$F{salesAmount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level4-count" positionType="Float"
+                     x="380" y="3" width="60" height="20" hTextAlign="Right">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA[$F{orderCount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level4-manager" positionType="Float"
+                     x="440" y="3" width="75" height="20">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA[$F{manager}]]></expression>
+            </element>
+        </band>
+    </detail>
+
+    <!-- 页脚 -->
+    <pageFooter height="30">
+        <element kind="line" uuid="footer-line" x="0" y="5" width="515" height="1"/>
+        <element kind="textField" uuid="footer-page" x="200" y="10" width="115" height="15"
+                 hTextAlign="Center">
+            <expression><![CDATA["第 " + $V{PAGE_NUMBER} + " 页"]]></expression>
+        </element>
+    </pageFooter>
+
+    <!-- 总结 -->
+    <summary height="50">
+        <element kind="staticText" uuid="summary-text" x="0" y="20" width="515" height="20"
+                 fontSize="10.0" hTextAlign="Center" italic="true">
+            <text><![CDATA[提示: 在PDF阅读器中查看左侧书签面板,可以看到完整的树状结构并点击导航]]></text>
+        </element>
+    </summary>
+</jasperReport>

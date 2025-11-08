@@ -1,0 +1,63 @@
+<jasperReport name="CompanyReport" language="java" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="50" bottomMargin="50" uuid="f63b652d-5472-4e49-8056-ffe269b969ed">
+	<style name="Sans_Normal" default="true" fontName="DejaVu Sans" fontSize="12.0" bold="false" italic="false" underline="false" strikeThrough="false"/>
+	<style name="Sans_Bold" fontName="DejaVu Sans" fontSize="12.0" bold="true" italic="false" underline="false" strikeThrough="false"/>
+	<style name="Sans_Large" fontName="DejaVu Sans" fontSize="18.0" bold="true" italic="false" underline="false" strikeThrough="false"/>
+	<query language="xPath"><![CDATA[/Company]]></query>
+	<field name="CompanyName" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="Name"/>
+	</field>
+	<title height="60">
+		<element kind="line" uuid="35259bde-aea4-45df-87d4-b7556a698319" x="0" y="0" width="515" height="1"/>
+		<element kind="textField" uuid="e7f87d5d-c1d6-4c93-a234-0369f3d22889" x="0" y="10" width="515" height="30" fontSize="22.0" hTextAlign="Center" style="Sans_Large">
+			<expression><![CDATA[$F{CompanyName} + " - 组织架构报表"]]></expression>
+		</element>
+		<element kind="staticText" uuid="fc1655cb-19ac-4651-a898-18274c7f744c" x="0" y="42" width="515" height="15" fontSize="12.0" hTextAlign="Center" forecolor="#666666" style="Sans_Normal">
+			<text><![CDATA[公司 → 部门 → 员工 → 项目 四层树状结构]]></text>
+		</element>
+		<element kind="line" uuid="5338d75d-908d-40ef-802c-76eb67a525d5" x="0" y="58" width="515" height="1"/>
+	</title>
+	<pageHeader height="25">
+		<element kind="frame" uuid="1920c811-e00e-46c3-bd09-d6a519bfefaf" mode="Opaque" x="0" y="5" width="515" height="18" forecolor="#FFFFFF" backcolor="#3366FF">
+			<element kind="staticText" uuid="42c4a4c5-d807-49b7-bbdd-9a5263a08be9" mode="Opaque" x="5" y="2" width="150" height="14" backcolor="#3366FF" forecolor="#FFFFFF" fontSize="11.0" style="Sans_Bold">
+				<text><![CDATA[公司组织架构详情]]></text>
+			</element>
+			<element kind="textField" uuid="997508db-ff90-4abc-ace9-8cfa93c4b8eb" mode="Opaque" x="420" y="2" width="90" height="14" backcolor="#3366FF" forecolor="#FFFFFF" fontSize="10.0" hTextAlign="Right">
+				<expression><![CDATA["第 " + $V{PAGE_NUMBER} + " 页"]]></expression>
+			</element>
+		</element>
+	</pageHeader>
+	<detail>
+		<band height="90">
+			<element kind="subreport" uuid="6a79002d-f4d5-4887-a4b6-e57edf359386" x="0" y="5" width="515" height="80" removeLineWhenBlank="true">
+				<expression><![CDATA["DepartmentReport.jasper"]]></expression>
+				<parameter name="XML_DATA_DOCUMENT">
+					<expression><![CDATA[$P{XML_DATA_DOCUMENT}]]></expression>
+				</parameter>
+				<parameter name="XML_DATE_PATTERN">
+					<expression><![CDATA[$P{XML_DATE_PATTERN}]]></expression>
+				</parameter>
+				<parameter name="XML_NUMBER_PATTERN">
+					<expression><![CDATA[$P{XML_NUMBER_PATTERN}]]></expression>
+				</parameter>
+				<parameter name="XML_LOCALE">
+					<expression><![CDATA[$P{XML_LOCALE}]]></expression>
+				</parameter>
+				<parameter name="XML_TIME_ZONE">
+					<expression><![CDATA[$P{XML_TIME_ZONE}]]></expression>
+				</parameter>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="40">
+		<element kind="line" uuid="1bae6e78-f0f7-4aef-9ad6-c0f5787fdb78" x="0" y="5" width="515" height="1"/>
+		<element kind="textField" uuid="346d3d65-17e0-42dc-937f-10a0d514f172" x="200" y="15" width="115" height="15" hTextAlign="Center" fontSize="10.0">
+			<expression><![CDATA["第 " + String.valueOf($V{PAGE_NUMBER}) + " 页，共"]]></expression>
+		</element>
+		<element kind="textField" uuid="26cd67a1-5885-4268-b8f9-8c8bf21fb632" x="315" y="15" width="50" height="15" evaluationTime="Report" fontSize="10.0">
+			<expression><![CDATA[" " + String.valueOf($V{PAGE_NUMBER}) + " 页"]]></expression>
+		</element>
+		<element kind="staticText" uuid="3974b0c8-ecd7-4831-b574-d0750e15dcd6" x="0" y="15" width="150" height="15" fontSize="9.0" forecolor="#666666">
+			<text><![CDATA[JasperReports 树状报表示例]]></text>
+		</element>
+	</pageFooter>
+</jasperReport>

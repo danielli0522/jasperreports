@@ -1,0 +1,63 @@
+<jasperReport name="ProjectReport" language="java" pageWidth="480" pageHeight="842" columnWidth="480" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="f09d3a76-eef2-4385-8c49-7fd4ac6f71f3">
+	<style name="Sans_Normal" default="true" fontName="DejaVu Sans" fontSize="8.0" bold="false" italic="false" underline="false" strikeThrough="false"/>
+	<style name="Sans_Bold" fontName="DejaVu Sans" fontSize="8.0" bold="true" italic="false" underline="false" strikeThrough="false"/>
+	<parameter name="EmpID" class="java.lang.String"/>
+	<query language="xPath"><![CDATA[/Company/Department/Employee[EmpID='$P{EmpID}']/Project]]></query>
+	<field name="ProjectID" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="ProjectID"/>
+	</field>
+	<field name="ProjectName" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="ProjectName"/>
+	</field>
+	<field name="Budget" class="java.lang.Double">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="Budget"/>
+	</field>
+	<field name="Status" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="Status"/>
+	</field>
+	<variable name="TotalBudget" calculation="Sum" class="java.lang.Double">
+		<expression><![CDATA[$F{Budget}]]></expression>
+	</variable>
+	<columnHeader height="14">
+		<element kind="frame" uuid="65e168a8-f100-4ccd-9b32-8bfd882289ef" mode="Opaque" x="60" y="2" width="420" height="10" forecolor="#FFCCCC" backcolor="#FFCCCC">
+			<element kind="staticText" uuid="5e3fef13-fd5f-497b-9b27-f086f6d6bec3" mode="Opaque" x="0" y="0" width="60" height="10" backcolor="#FFCCCC" style="Sans_Bold">
+				<text><![CDATA[项目编号]]></text>
+			</element>
+			<element kind="staticText" uuid="a0c0de15-7f11-4066-9d89-fe89b68e0e77" mode="Opaque" x="65" y="0" width="180" height="10" backcolor="#FFCCCC" style="Sans_Bold">
+				<text><![CDATA[项目名称]]></text>
+			</element>
+			<element kind="staticText" uuid="e0b8816a-d75e-44db-9dfa-2dae7524afbd" mode="Opaque" x="250" y="0" width="80" height="10" backcolor="#FFCCCC" hTextAlign="Right" style="Sans_Bold">
+				<text><![CDATA[预算(元)]]></text>
+			</element>
+			<element kind="staticText" uuid="bc946410-3fde-4725-93b2-370257d04a3d" mode="Opaque" x="335" y="0" width="80" height="10" backcolor="#FFCCCC" hTextAlign="Center" style="Sans_Bold">
+				<text><![CDATA[状态]]></text>
+			</element>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="12">
+			<element kind="textField" uuid="0b1191e9-1cd5-4785-9688-3df303a8f417" x="60" y="2" width="60" height="10">
+				<expression><![CDATA[$F{ProjectID}]]></expression>
+			</element>
+			<element kind="textField" uuid="13b73d3d-d655-41e4-b6d2-b71c8bfd715c" x="125" y="2" width="180" height="10">
+				<expression><![CDATA[$F{ProjectName}]]></expression>
+			</element>
+			<element kind="textField" uuid="9daac7bc-9d75-4a63-9772-34b2736010d1" x="310" y="2" width="80" height="10" pattern="#,##0.00" hTextAlign="Right">
+				<expression><![CDATA[$F{Budget}]]></expression>
+			</element>
+			<element kind="textField" uuid="5ba0e602-12ea-4e27-8170-765cfc40866c" x="395" y="2" width="80" height="10" hTextAlign="Center">
+				<expression><![CDATA[$F{Status}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<summary height="12">
+		<element kind="frame" uuid="6fccaefb-c0f8-4309-8db7-61f598299706" mode="Opaque" x="60" y="2" width="420" height="10" forecolor="#FF9999" backcolor="#FF9999">
+			<element kind="staticText" uuid="b5595d57-ee38-4da7-8513-ef5346230984" mode="Opaque" x="165" y="0" width="80" height="10" backcolor="#FF9999" hTextAlign="Right" style="Sans_Bold">
+				<text><![CDATA[项目小计:]]></text>
+			</element>
+			<element kind="textField" uuid="0b40067d-7f20-48b8-9d84-f339cbbd7f31" mode="Opaque" x="250" y="0" width="80" height="10" backcolor="#FF9999" pattern="#,##0.00" hTextAlign="Right" style="Sans_Bold">
+				<expression><![CDATA[$V{TotalBudget}]]></expression>
+			</element>
+		</element>
+	</summary>
+</jasperReport>

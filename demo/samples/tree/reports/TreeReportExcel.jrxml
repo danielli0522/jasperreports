@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="TreeReportExcel" language="java" pageWidth="595" pageHeight="842"
+              columnWidth="515" leftMargin="40" rightMargin="40" topMargin="50" bottomMargin="50"
+              uuid="b2c3d4e5-f6a7-8901-bcde-f23456789012">
+
+    <!-- Excel导出专用属性 -->
+    <property name="net.sf.jasperreports.export.xls.detect.cell.type" value="true"/>
+    <property name="net.sf.jasperreports.export.xls.remove.empty.space.between.rows" value="true"/>
+    <property name="net.sf.jasperreports.export.xls.white.page.background" value="false"/>
+
+    <style name="Sans_Normal" default="true" fontName="Arial" fontSize="11.0"/>
+    <style name="Sans_Bold" fontName="Arial" fontSize="11.0" bold="true"/>
+
+    <!-- 字段定义 -->
+    <field name="level" class="java.lang.Integer"/>
+    <field name="nodeName" class="java.lang.String"/>
+    <field name="nodeType" class="java.lang.String"/>
+    <field name="salesAmount" class="java.lang.Double"/>
+    <field name="orderCount" class="java.lang.Integer"/>
+    <field name="manager" class="java.lang.String"/>
+
+    <!-- 标题 -->
+    <title height="60">
+        <element kind="staticText" uuid="title" x="0" y="10" width="515" height="30"
+                 fontSize="18.0" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[销售组织树状报表（Excel分组版本）]]></text>
+        </element>
+    </title>
+
+    <!-- 列头 -->
+    <columnHeader height="25">
+        <element kind="staticText" uuid="header-1" mode="Opaque" x="0" y="5" width="200" height="20"
+                 forecolor="#FFFFFF" backcolor="#4472C4" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[组织节点]]></text>
+        </element>
+        <element kind="staticText" uuid="header-2" mode="Opaque" x="200" y="5" width="80" height="20"
+                 forecolor="#FFFFFF" backcolor="#4472C4" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[类型]]></text>
+        </element>
+        <element kind="staticText" uuid="header-3" mode="Opaque" x="280" y="5" width="100" height="20"
+                 forecolor="#FFFFFF" backcolor="#4472C4" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[销售额]]></text>
+        </element>
+        <element kind="staticText" uuid="header-4" mode="Opaque" x="380" y="5" width="60" height="20"
+                 forecolor="#FFFFFF" backcolor="#4472C4" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[订单数]]></text>
+        </element>
+        <element kind="staticText" uuid="header-5" mode="Opaque" x="440" y="5" width="75" height="20"
+                 forecolor="#FFFFFF" backcolor="#4472C4" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[负责人]]></text>
+        </element>
+    </columnHeader>
+
+    <!-- 明细 - Level 1 节点（Excel大纲级别1开始） -->
+    <detail>
+        <band height="25">
+            <!-- Level 1 - Excel大纲级别1开始标记 -->
+            <element kind="textField" uuid="level1-name" x="0" y="5" width="200" height="20"
+                     mode="Opaque" backcolor="#D9E1F2" bold="true">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeName}]]></expression>
+                <property name="net.sf.jasperreports.export.xls.row.outline.level.1" value="Body"/>
+            </element>
+            <element kind="textField" uuid="level1-type" x="200" y="5" width="80" height="20"
+                     mode="Opaque" backcolor="#D9E1F2">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeType}]]></expression>
+            </element>
+            <element kind="textField" uuid="level1-sales" x="280" y="5" width="100" height="20"
+                     pattern="¥#,##0.00" hTextAlign="Right" mode="Opaque" backcolor="#D9E1F2" bold="true">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{salesAmount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level1-count" x="380" y="5" width="60" height="20"
+                     hTextAlign="Right" mode="Opaque" backcolor="#D9E1F2" bold="true">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{orderCount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level1-manager" x="440" y="5" width="75" height="20"
+                     mode="Opaque" backcolor="#D9E1F2">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{manager}]]></expression>
+            </element>
+
+            <!-- Level 2 - Excel大纲级别2 -->
+            <element kind="textField" uuid="level2-name" x="0" y="5" width="200" height="20"
+                     mode="Opaque" backcolor="#E7E6E6">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA["  " + $F{nodeName}]]></expression>
+                <property name="net.sf.jasperreports.export.xls.row.outline.level.2" value="Body"/>
+            </element>
+            <element kind="textField" uuid="level2-type" x="200" y="5" width="80" height="20"
+                     mode="Opaque" backcolor="#E7E6E6">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeType}]]></expression>
+            </element>
+            <element kind="textField" uuid="level2-sales" x="280" y="5" width="100" height="20"
+                     pattern="¥#,##0.00" hTextAlign="Right" mode="Opaque" backcolor="#E7E6E6">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA[$F{salesAmount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level2-count" x="380" y="5" width="60" height="20"
+                     hTextAlign="Right" mode="Opaque" backcolor="#E7E6E6">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA[$F{orderCount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level2-manager" x="440" y="5" width="75" height="20"
+                     mode="Opaque" backcolor="#E7E6E6">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA[$F{manager}]]></expression>
+            </element>
+
+            <!-- Level 3 - Excel大纲级别3 -->
+            <element kind="textField" uuid="level3-name" x="0" y="5" width="200" height="20">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA["    " + $F{nodeName}]]></expression>
+                <property name="net.sf.jasperreports.export.xls.row.outline.level.3" value="Body"/>
+            </element>
+            <element kind="textField" uuid="level3-type" x="200" y="5" width="80" height="20">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeType}]]></expression>
+            </element>
+            <element kind="textField" uuid="level3-sales" x="280" y="5" width="100" height="20"
+                     pattern="¥#,##0.00" hTextAlign="Right">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA[$F{salesAmount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level3-count" x="380" y="5" width="60" height="20"
+                     hTextAlign="Right">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA[$F{orderCount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level3-manager" x="440" y="5" width="75" height="20">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA[$F{manager}]]></expression>
+            </element>
+
+            <!-- Level 4 - Excel大纲级别4 -->
+            <element kind="textField" uuid="level4-name" x="0" y="5" width="200" height="20"
+                     forecolor="#666666">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA["      " + $F{nodeName}]]></expression>
+                <property name="net.sf.jasperreports.export.xls.row.outline.level.4" value="Body"/>
+            </element>
+            <element kind="textField" uuid="level4-type" x="200" y="5" width="80" height="20"
+                     forecolor="#666666">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA[$F{nodeType}]]></expression>
+            </element>
+            <element kind="textField" uuid="level4-sales" x="280" y="5" width="100" height="20"
+                     pattern="¥#,##0.00" hTextAlign="Right" forecolor="#666666">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA[$F{salesAmount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level4-count" x="380" y="5" width="60" height="20"
+                     hTextAlign="Right" forecolor="#666666">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA[$F{orderCount}]]></expression>
+            </element>
+            <element kind="textField" uuid="level4-manager" x="440" y="5" width="75" height="20"
+                     forecolor="#666666">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA[$F{manager}]]></expression>
+            </element>
+        </band>
+    </detail>
+
+    <!-- 总结 -->
+    <summary height="40">
+        <element kind="staticText" uuid="summary" x="0" y="15" width="515" height="20"
+                 fontSize="9.0" hTextAlign="Center" italic="true">
+            <text><![CDATA[提示: 在Excel中查看时,可以点击左侧的分组符号展开/折叠各级数据]]></text>
+        </element>
+    </summary>
+</jasperReport>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="TreeReportTOC" language="java" pageWidth="595" pageHeight="842"
+              columnWidth="515" leftMargin="40" rightMargin="40" topMargin="50" bottomMargin="50"
+              uuid="c3d4e5f6-a7b8-9012-cdef-345678901234">
+
+    <style name="Sans_Normal" default="true" fontName="DejaVu Sans" fontSize="12.0"/>
+    <style name="Sans_Bold" fontName="DejaVu Sans" fontSize="12.0" bold="true"/>
+
+    <!-- 书签数据源自动提供的字段 -->
+    <field name="level" class="java.lang.Integer"/>
+    <field name="label" class="java.lang.String"/>
+    <field name="pageIndex" class="java.lang.Integer"/>
+
+    <!-- 标题 -->
+    <title height="80">
+        <element kind="staticText" uuid="toc-title" x="0" y="10" width="515" height="40"
+                 fontSize="20.0" bold="true" hTextAlign="Center" style="Sans_Bold">
+            <text><![CDATA[目录]]></text>
+        </element>
+        <element kind="line" uuid="toc-line" x="0" y="75" width="515" height="1"/>
+    </title>
+
+    <!-- 明细 - 显示所有层级的书签 -->
+    <detail>
+        <band height="30">
+            <!-- Level 1 - 一级目录 -->
+            <element kind="textField" uuid="toc-level1-label" positionType="Float"
+                     x="20" y="5" width="300" height="20" textAdjust="StretchHeight"
+                     linkType="LocalAnchor" bold="true" fontSize="14.0" style="Sans_Bold">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$F{label}]]></expression>
+                <hyperlinkAnchorExpression><![CDATA[$F{label}]]></hyperlinkAnchorExpression>
+            </element>
+            <element kind="staticText" uuid="toc-level1-dots" positionType="Float"
+                     x="320" y="5" width="140" height="20" hTextAlign="Center">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <text><![CDATA[___________________________________________]]></text>
+            </element>
+            <element kind="textField" uuid="toc-level1-page" positionType="Float"
+                     x="460" y="5" width="55" height="20" evaluationTime="Auto"
+                     linkType="LocalAnchor" hTextAlign="Right" bold="true" style="Sans_Bold">
+                <printWhenExpression><![CDATA[$F{level} == 1]]></printWhenExpression>
+                <expression><![CDATA[$V{PAGE_NUMBER} + $F{pageIndex} + 1]]></expression>
+                <hyperlinkAnchorExpression><![CDATA[$F{label}]]></hyperlinkAnchorExpression>
+            </element>
+
+            <!-- Level 2 - 二级目录 -->
+            <element kind="textField" uuid="toc-level2-label" positionType="Float"
+                     x="40" y="8" width="280" height="18" textAdjust="StretchHeight"
+                     linkType="LocalAnchor" fontSize="12.0">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA["→ " + $F{label}]]></expression>
+                <hyperlinkAnchorExpression><![CDATA[$F{label}]]></hyperlinkAnchorExpression>
+            </element>
+            <element kind="staticText" uuid="toc-level2-dots" positionType="Float"
+                     x="320" y="8" width="115" height="18" hTextAlign="Center">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <text><![CDATA[.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .]]></text>
+            </element>
+            <element kind="textField" uuid="toc-level2-page" positionType="Float"
+                     x="435" y="8" width="80" height="18" evaluationTime="Auto"
+                     linkType="LocalAnchor" hTextAlign="Right">
+                <printWhenExpression><![CDATA[$F{level} == 2]]></printWhenExpression>
+                <expression><![CDATA[$V{PAGE_NUMBER} + $F{pageIndex} + 1]]></expression>
+                <hyperlinkAnchorExpression><![CDATA[$F{label}]]></hyperlinkAnchorExpression>
+            </element>
+
+            <!-- Level 3 - 三级目录 -->
+            <element kind="textField" uuid="toc-level3-label" positionType="Float"
+                     x="60" y="10" width="260" height="16" textAdjust="StretchHeight"
+                     linkType="LocalAnchor" fontSize="11.0">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA["  ▸ " + $F{label}]]></expression>
+                <hyperlinkAnchorExpression><![CDATA[$F{label}]]></hyperlinkAnchorExpression>
+            </element>
+            <element kind="staticText" uuid="toc-level3-dots" positionType="Float"
+                     x="320" y="10" width="95" height="16" hTextAlign="Center" fontSize="10.0">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <text><![CDATA[. . . . . . . . . . . . . . . . . . . . .]]></text>
+            </element>
+            <element kind="textField" uuid="toc-level3-page" positionType="Float"
+                     x="415" y="10" width="100" height="16" evaluationTime="Auto"
+                     linkType="LocalAnchor" hTextAlign="Right" fontSize="11.0">
+                <printWhenExpression><![CDATA[$F{level} == 3]]></printWhenExpression>
+                <expression><![CDATA[$V{PAGE_NUMBER} + $F{pageIndex} + 1]]></expression>
+                <hyperlinkAnchorExpression><![CDATA[$F{label}]]></hyperlinkAnchorExpression>
+            </element>
+
+            <!-- Level 4 - 四级目录 -->
+            <element kind="textField" uuid="toc-level4-label" positionType="Float"
+                     x="80" y="12" width="240" height="14" textAdjust="StretchHeight"
+                     linkType="LocalAnchor" fontSize="10.0" forecolor="#606060">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA["    • " + $F{label}]]></expression>
+                <hyperlinkAnchorExpression><![CDATA[$F{label}]]></hyperlinkAnchorExpression>
+            </element>
+            <element kind="staticText" uuid="toc-level4-dots" positionType="Float"
+                     x="320" y="12" width="75" height="14" hTextAlign="Center" fontSize="9.0">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <text><![CDATA[. . . . . . . . . . . . . . . . . . .]]></text>
+            </element>
+            <element kind="textField" uuid="toc-level4-page" positionType="Float"
+                     x="395" y="12" width="120" height="14" evaluationTime="Auto"
+                     linkType="LocalAnchor" hTextAlign="Right" fontSize="10.0" forecolor="#606060">
+                <printWhenExpression><![CDATA[$F{level} == 4]]></printWhenExpression>
+                <expression><![CDATA[$V{PAGE_NUMBER} + $F{pageIndex} + 1]]></expression>
+                <hyperlinkAnchorExpression><![CDATA[$F{label}]]></hyperlinkAnchorExpression>
+            </element>
+        </band>
+    </detail>
+</jasperReport>

@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JasperReports 树状报表 - HTML版本</title>
+    <style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+}
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #333;
+}
+.subtitle {
+    font-size: 1.2em;
+    color: #666;
+    margin-bottom: 20px;
+}
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.controls button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    transition: all 0.3s ease;
+}
+.controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+.controls input {
+    padding: 12px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 14px;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+.controls input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+.stats-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.stat-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+.stat-card h3 {
+    font-size: 1em;
+    margin-bottom: 10px;
+    color: #666;
+}
+.stat-card.total { background: linear-gradient(135deg, #4CAF50, #45a049); color: white; }
+.stat-card.sales { background: linear-gradient(135deg, #2196F3, #1976D2); color: white; }
+.stat-card.employees { background: linear-gradient(135deg, #FF9800, #F57C00); color: white; }
+.stat-card.level1 { background: linear-gradient(135deg, #9C27B0, #7B1FA2); color: white; }
+.stat-card.level2 { background: linear-gradient(135deg, #00BCD4, #0097A7); color: white; }
+.stat-card.level3 { background: linear-gradient(135deg, #8BC34A, #689F38); color: white; }
+.stat-card.level4 { background: linear-gradient(135deg, #FF5722, #E64A19); color: white; }
+.stat-value {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.stat-label {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+.tree-container {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 0 20px;
+}
+.tree {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+.tree-node {
+    margin: 8px 0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+.tree-node.level-1 { border-left-color: #9C27B0; }
+.tree-node.level-2 {
+    border-left-color: #00BCD4;
+    margin-left: 30px;
+}
+.tree-node.level-3 {
+    border-left-color: #8BC34A;
+    margin-left: 60px;
+}
+.tree-node.level-4 {
+    border-left-color: #FF5722;
+    margin-left: 90px;
+}
+.node-header {
+    padding: 15px 20px;
+    cursor: pointer;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.tree-node.level-1 .node-header { background: linear-gradient(135deg, #9C27B0, #7B1FA2); color: white; font-size: 1.1em; }
+.tree-node.level-2 .node-header { background: linear-gradient(135deg, #00BCD4, #0097A7); color: white; font-size: 1em; }
+.tree-node.level-3 .node-header { background: linear-gradient(135deg, #8BC34A, #689F38); color: white; }
+.tree-node.level-4 .node-header { background: linear-gradient(135deg, #FF5722, #E64A19); color: white; }
+.node-header:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.toggle-icon {
+    margin-right: 12px;
+    font-size: 1.2em;
+    transition: transform 0.3s ease;
+}
+.node-icon {
+    margin-right: 12px;
+    font-size: 1.1em;
+}
+.node-name {
+    flex: 1;
+    font-weight: bold;
+}
+.node-type {
+    background: rgba(255,255,255,0.3);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+.node-content {
+    margin-top: 10px;
+    background: rgba(248, 249, 250, 0.9);
+    border-radius: 12px;
+    padding: 20px;
+    margin-left: 20px;
+}
+.node-details p {
+    margin: 8px 0;
+    color: #555;
+}
+.node-details strong {
+    color: #333;
+}
+.child-nodes {
+    margin-top: 15px;
+}
+.footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    margin-top: 40px;
+}
+.generated-time {
+    margin-top: 10px;
+    font-family: monospace;
+    color: #666;
+    font-size: 0.8em;
+}
+@media (max-width: 768px) {
+    .tree-node.level-2 { margin-left: 15px; }
+    .tree-node.level-3 { margin-left: 30px; }
+    .tree-node.level-4 { margin-left: 45px; }
+    .node-content { margin-left: 10px; }
+    .controls { flex-direction: column; }
+    .controls input { width: 100%; max-width: 300px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .header h1 { font-size: 2em; }
+}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 JasperReports 树状报表演示</h1>
+        <p class="subtitle">4级层次结构：大区 → 地区 → 城市 → 门店</p>
+        <div class="controls">
+            <button onclick="expandAll()">展开全部</button>
+            <button onclick="collapseAll()">折叠全部</button>
+            <input type="text" id="searchBox" placeholder="搜索节点..." onkeyup="searchNodes()">
+        </div>
+    </div>
+    <div class="stats-container">
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <h3>总体统计</h3>
+                <div class="stat-value">11</div>
+                <div class="stat-label">总节点数</div>
+            </div>
+            <div class="stat-card sales">
+                <h3>销售总额</h3>
+                <div class="stat-value">¥21,120,000</div>
+                <div class="stat-label">总销售额</div>
+            </div>
+            <div class="stat-card employees">
+                <h3>员工总数</h3>
+                <div class="stat-value">8400</div>
+                <div class="stat-label">总员工数</div>
+            </div>
+            <div class="stat-card level1">
+                <h3>🏢 大区</h3>
+                <div class="stat-value">1</div>
+                <div class="stat-label">节点 | ¥5,280,000</div>
+            </div>
+            <div class="stat-card level2">
+                <h3>🌍 地区</h3>
+                <div class="stat-value">2</div>
+                <div class="stat-label">节点 | ¥5,280,000</div>
+            </div>
+            <div class="stat-card level3">
+                <h3>🏙️ 城市</h3>
+                <div class="stat-value">3</div>
+                <div class="stat-label">节点 | ¥5,280,000</div>
+            </div>
+            <div class="stat-card level4">
+                <h3>🏪 门店</h3>
+                <div class="stat-value">5</div>
+                <div class="stat-label">节点 | ¥5,280,000</div>
+            </div>
+        </div>
+    </div>
+    <div class="tree-container">
+<div class="tree">
+        <div class="tree-node level-1" id="node-1-19944138">
+            <div class="node-header" onclick="toggleNode('node-1-19944138')">
+                <span class="toggle-icon">▶</span>
+                <span class="node-icon">🏢</span>
+                <span class="node-name">中国区</span>
+                <span class="node-type">[大区]</span>
+            </div>
+            <div class="node-content" style="display:none;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥5,280,000.00</p>
+                    <p><strong>员工数:</strong> 2100 人</p>
+                    <p><strong>负责人:</strong> 王总负责</p>
+                </div>
+                <div class="child-nodes">
+        <div class="tree-node level-2" id="node-2-21135468">
+            <div class="node-header" onclick="toggleNode('node-2-21135468')">
+                <span class="toggle-icon">▶</span>
+                <span class="node-icon">🌍</span>
+                <span class="node-name">华东区</span>
+                <span class="node-type">[地区]</span>
+            </div>
+            <div class="node-content" style="display:none;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥3,180,000.00</p>
+                    <p><strong>员工数:</strong> 1260 人</p>
+                    <p><strong>负责人:</strong> 李经理负责</p>
+                </div>
+                <div class="child-nodes">
+        <div class="tree-node level-3" id="node-3-647341">
+            <div class="node-header" onclick="toggleNode('node-3-647341')">
+                <span class="toggle-icon">▶</span>
+                <span class="node-icon">🏙️</span>
+                <span class="node-name">上海</span>
+                <span class="node-type">[城市]</span>
+            </div>
+            <div class="node-content" style="display:none;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥2,100,000.00</p>
+                    <p><strong>员工数:</strong> 840 人</p>
+                    <p><strong>负责人:</strong> 张主管负责</p>
+                </div>
+                <div class="child-nodes">
+        <div class="tree-node level-4" id="node-4-27557857">
+            <div class="node-header" onclick="toggleNode('node-4-27557857')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">浦东店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,200,000.00</p>
+                    <p><strong>员工数:</strong> 480 人</p>
+                    <p><strong>负责人:</strong> 陈店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-24393408">
+            <div class="node-header" onclick="toggleNode('node-4-24393408')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">徐汇店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥900,000.00</p>
+                    <p><strong>员工数:</strong> 360 人</p>
+                    <p><strong>负责人:</strong> 刘店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-34726080">
+            <div class="node-header" onclick="toggleNode('node-4-34726080')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">西湖店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,080,000.00</p>
+                    <p><strong>员工数:</strong> 420 人</p>
+                    <p><strong>负责人:</strong> 周店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-26583713">
+            <div class="node-header" onclick="toggleNode('node-4-26583713')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">朝阳店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,300,000.00</p>
+                    <p><strong>员工数:</strong> 520 人</p>
+                    <p><strong>负责人:</strong> 吴店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-27825294">
+            <div class="node-header" onclick="toggleNode('node-4-27825294')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">海淀店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥800,000.00</p>
+                    <p><strong>员工数:</strong> 320 人</p>
+                    <p><strong>负责人:</strong> 郑店长负责</p>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-3" id="node-3-844817">
+            <div class="node-header" onclick="toggleNode('node-3-844817')">
+                <span class="toggle-icon">▶</span>
+                <span class="node-icon">🏙️</span>
+                <span class="node-name">杭州</span>
+                <span class="node-type">[城市]</span>
+            </div>
+            <div class="node-content" style="display:none;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,080,000.00</p>
+                    <p><strong>员工数:</strong> 420 人</p>
+                    <p><strong>负责人:</strong> 钱主管负责</p>
+                </div>
+                <div class="child-nodes">
+        <div class="tree-node level-4" id="node-4-27557857">
+            <div class="node-header" onclick="toggleNode('node-4-27557857')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">浦东店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,200,000.00</p>
+                    <p><strong>员工数:</strong> 480 人</p>
+                    <p><strong>负责人:</strong> 陈店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-24393408">
+            <div class="node-header" onclick="toggleNode('node-4-24393408')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">徐汇店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥900,000.00</p>
+                    <p><strong>员工数:</strong> 360 人</p>
+                    <p><strong>负责人:</strong> 刘店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-34726080">
+            <div class="node-header" onclick="toggleNode('node-4-34726080')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">西湖店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,080,000.00</p>
+                    <p><strong>员工数:</strong> 420 人</p>
+                    <p><strong>负责人:</strong> 周店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-26583713">
+            <div class="node-header" onclick="toggleNode('node-4-26583713')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">朝阳店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,300,000.00</p>
+                    <p><strong>员工数:</strong> 520 人</p>
+                    <p><strong>负责人:</strong> 吴店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-27825294">
+            <div class="node-header" onclick="toggleNode('node-4-27825294')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">海淀店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥800,000.00</p>
+                    <p><strong>员工数:</strong> 320 人</p>
+                    <p><strong>负责人:</strong> 郑店长负责</p>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-3" id="node-3-679541">
+            <div class="node-header" onclick="toggleNode('node-3-679541')">
+                <span class="toggle-icon">▶</span>
+                <span class="node-icon">🏙️</span>
+                <span class="node-name">北京</span>
+                <span class="node-type">[城市]</span>
+            </div>
+            <div class="node-content" style="display:none;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥2,100,000.00</p>
+                    <p><strong>员工数:</strong> 840 人</p>
+                    <p><strong>负责人:</strong> 孙主管负责</p>
+                </div>
+                <div class="child-nodes">
+        <div class="tree-node level-4" id="node-4-27557857">
+            <div class="node-header" onclick="toggleNode('node-4-27557857')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">浦东店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,200,000.00</p>
+                    <p><strong>员工数:</strong> 480 人</p>
+                    <p><strong>负责人:</strong> 陈店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-24393408">
+            <div class="node-header" onclick="toggleNode('node-4-24393408')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">徐汇店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥900,000.00</p>
+                    <p><strong>员工数:</strong> 360 人</p>
+                    <p><strong>负责人:</strong> 刘店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-34726080">
+            <div class="node-header" onclick="toggleNode('node-4-34726080')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">西湖店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,080,000.00</p>
+                    <p><strong>员工数:</strong> 420 人</p>
+                    <p><strong>负责人:</strong> 周店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-26583713">
+            <div class="node-header" onclick="toggleNode('node-4-26583713')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">朝阳店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,300,000.00</p>
+                    <p><strong>员工数:</strong> 520 人</p>
+                    <p><strong>负责人:</strong> 吴店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-27825294">
+            <div class="node-header" onclick="toggleNode('node-4-27825294')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">海淀店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥800,000.00</p>
+                    <p><strong>员工数:</strong> 320 人</p>
+                    <p><strong>负责人:</strong> 郑店长负责</p>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-2" id="node-2-21174993">
+            <div class="node-header" onclick="toggleNode('node-2-21174993')">
+                <span class="toggle-icon">▶</span>
+                <span class="node-icon">🌍</span>
+                <span class="node-name">华北区</span>
+                <span class="node-type">[地区]</span>
+            </div>
+            <div class="node-content" style="display:none;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥2,100,000.00</p>
+                    <p><strong>员工数:</strong> 840 人</p>
+                    <p><strong>负责人:</strong> 赵经理负责</p>
+                </div>
+                <div class="child-nodes">
+        <div class="tree-node level-3" id="node-3-647341">
+            <div class="node-header" onclick="toggleNode('node-3-647341')">
+                <span class="toggle-icon">▶</span>
+                <span class="node-icon">🏙️</span>
+                <span class="node-name">上海</span>
+                <span class="node-type">[城市]</span>
+            </div>
+            <div class="node-content" style="display:none;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥2,100,000.00</p>
+                    <p><strong>员工数:</strong> 840 人</p>
+                    <p><strong>负责人:</strong> 张主管负责</p>
+                </div>
+                <div class="child-nodes">
+        <div class="tree-node level-4" id="node-4-27557857">
+            <div class="node-header" onclick="toggleNode('node-4-27557857')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">浦东店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,200,000.00</p>
+                    <p><strong>员工数:</strong> 480 人</p>
+                    <p><strong>负责人:</strong> 陈店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-24393408">
+            <div class="node-header" onclick="toggleNode('node-4-24393408')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">徐汇店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥900,000.00</p>
+                    <p><strong>员工数:</strong> 360 人</p>
+                    <p><strong>负责人:</strong> 刘店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-34726080">
+            <div class="node-header" onclick="toggleNode('node-4-34726080')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">西湖店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,080,000.00</p>
+                    <p><strong>员工数:</strong> 420 人</p>
+                    <p><strong>负责人:</strong> 周店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-26583713">
+            <div class="node-header" onclick="toggleNode('node-4-26583713')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">朝阳店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,300,000.00</p>
+                    <p><strong>员工数:</strong> 520 人</p>
+                    <p><strong>负责人:</strong> 吴店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-27825294">
+            <div class="node-header" onclick="toggleNode('node-4-27825294')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">海淀店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥800,000.00</p>
+                    <p><strong>员工数:</strong> 320 人</p>
+                    <p><strong>负责人:</strong> 郑店长负责</p>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-3" id="node-3-844817">
+            <div class="node-header" onclick="toggleNode('node-3-844817')">
+                <span class="toggle-icon">▶</span>
+                <span class="node-icon">🏙️</span>
+                <span class="node-name">杭州</span>
+                <span class="node-type">[城市]</span>
+            </div>
+            <div class="node-content" style="display:none;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,080,000.00</p>
+                    <p><strong>员工数:</strong> 420 人</p>
+                    <p><strong>负责人:</strong> 钱主管负责</p>
+                </div>
+                <div class="child-nodes">
+        <div class="tree-node level-4" id="node-4-27557857">
+            <div class="node-header" onclick="toggleNode('node-4-27557857')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">浦东店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,200,000.00</p>
+                    <p><strong>员工数:</strong> 480 人</p>
+                    <p><strong>负责人:</strong> 陈店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-24393408">
+            <div class="node-header" onclick="toggleNode('node-4-24393408')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">徐汇店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥900,000.00</p>
+                    <p><strong>员工数:</strong> 360 人</p>
+                    <p><strong>负责人:</strong> 刘店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-34726080">
+            <div class="node-header" onclick="toggleNode('node-4-34726080')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">西湖店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,080,000.00</p>
+                    <p><strong>员工数:</strong> 420 人</p>
+                    <p><strong>负责人:</strong> 周店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-26583713">
+            <div class="node-header" onclick="toggleNode('node-4-26583713')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">朝阳店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,300,000.00</p>
+                    <p><strong>员工数:</strong> 520 人</p>
+                    <p><strong>负责人:</strong> 吴店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-27825294">
+            <div class="node-header" onclick="toggleNode('node-4-27825294')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">海淀店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥800,000.00</p>
+                    <p><strong>员工数:</strong> 320 人</p>
+                    <p><strong>负责人:</strong> 郑店长负责</p>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-3" id="node-3-679541">
+            <div class="node-header" onclick="toggleNode('node-3-679541')">
+                <span class="toggle-icon">▶</span>
+                <span class="node-icon">🏙️</span>
+                <span class="node-name">北京</span>
+                <span class="node-type">[城市]</span>
+            </div>
+            <div class="node-content" style="display:none;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥2,100,000.00</p>
+                    <p><strong>员工数:</strong> 840 人</p>
+                    <p><strong>负责人:</strong> 孙主管负责</p>
+                </div>
+                <div class="child-nodes">
+        <div class="tree-node level-4" id="node-4-27557857">
+            <div class="node-header" onclick="toggleNode('node-4-27557857')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">浦东店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,200,000.00</p>
+                    <p><strong>员工数:</strong> 480 人</p>
+                    <p><strong>负责人:</strong> 陈店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-24393408">
+            <div class="node-header" onclick="toggleNode('node-4-24393408')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">徐汇店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥900,000.00</p>
+                    <p><strong>员工数:</strong> 360 人</p>
+                    <p><strong>负责人:</strong> 刘店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-34726080">
+            <div class="node-header" onclick="toggleNode('node-4-34726080')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">西湖店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,080,000.00</p>
+                    <p><strong>员工数:</strong> 420 人</p>
+                    <p><strong>负责人:</strong> 周店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-26583713">
+            <div class="node-header" onclick="toggleNode('node-4-26583713')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">朝阳店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥1,300,000.00</p>
+                    <p><strong>员工数:</strong> 520 人</p>
+                    <p><strong>负责人:</strong> 吴店长负责</p>
+                </div>
+            </div>
+        </div>
+        <div class="tree-node level-4" id="node-4-27825294">
+            <div class="node-header" onclick="toggleNode('node-4-27825294')">
+                <span class="toggle-icon">•</span>
+                <span class="node-icon">🏪</span>
+                <span class="node-name">海淀店</span>
+                <span class="node-type">[门店]</span>
+            </div>
+            <div class="node-content" style="display:block;">
+                <div class="node-details">
+                    <p><strong>销售额:</strong> ¥800,000.00</p>
+                    <p><strong>员工数:</strong> 320 人</p>
+                    <p><strong>负责人:</strong> 郑店长负责</p>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+</div>
+    </div>
+    <div class="footer">
+        <p>由 JasperReports Tree Report Generator 生成</p>
+        <div class="generated-time" id="generatedTime"></div>
+    </div>
+    <script>
+function toggleNode(nodeId) {
+    const node = document.getElementById(nodeId);
+    const content = node.querySelector('.node-content');
+    const icon = node.querySelector('.toggle-icon');
+
+    if (content.style.display === 'none') {
+        content.style.display = 'block';
+        icon.textContent = icon.textContent === '▶' ? '▼' : '▼';
+    } else {
+        content.style.display = 'none';
+        icon.textContent = icon.textContent === '▼' ? '▶' : '▶';
+    }
+}
+
+function expandAll() {
+    const nodes = document.querySelectorAll('.node-content');
+    const icons = document.querySelectorAll('.toggle-icon');
+
+    nodes.forEach(node => {
+        node.style.display = 'block';
+    });
+
+    icons.forEach(icon => {
+        if (icon.textContent === '▶') {
+            icon.textContent = '▼';
+        }
+    });
+}
+
+function collapseAll() {
+    const nodes = document.querySelectorAll('.node-content');
+    const icons = document.querySelectorAll('.toggle-icon');
+
+    nodes.forEach(node => {
+        node.style.display = 'none';
+    });
+
+    icons.forEach(icon => {
+        if (icon.textContent === '▼') {
+            icon.textContent = '▶';
+        }
+    });
+}
+
+function searchNodes() {
+    const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+    const nodes = document.querySelectorAll('.tree-node');
+
+    nodes.forEach(node => {
+        const name = node.querySelector('.node-name').textContent.toLowerCase();
+        const type = node.querySelector('.node-type').textContent.toLowerCase();
+
+        if (name.includes(searchTerm) || type.includes(searchTerm)) {
+            node.style.display = 'block';
+            node.style.background = searchTerm ? 'rgba(255, 235, 59, 0.1)' : 'transparent';
+        } else {
+            node.style.display = 'none';
+            node.style.background = 'transparent';
+        }
+    });
+}
+
+window.onload = function() {
+    document.getElementById('generatedTime').textContent =
+        '生成时间: ' + new Date().toLocaleString('zh-CN');
+};
+    </script>
+</body>
+</html>

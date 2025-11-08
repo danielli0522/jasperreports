@@ -1,0 +1,61 @@
+<jasperReport name="DepartmentReport" language="java" pageWidth="520" pageHeight="842" columnWidth="520" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="9e9a728d-c509-4a16-895f-65f02796ce6f">
+	<style name="Sans_Normal" default="true" fontName="DejaVu Sans" fontSize="10.0" bold="false" italic="false" underline="false" strikeThrough="false"/>
+	<style name="Sans_Bold" fontName="DejaVu Sans" fontSize="10.0" bold="true" italic="false" underline="false" strikeThrough="false"/>
+	<query language="xPath"><![CDATA[/Company/Department]]></query>
+	<field name="DeptID" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="DeptID"/>
+	</field>
+	<field name="DeptName" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="DeptName"/>
+	</field>
+	<field name="Location" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="Location"/>
+	</field>
+	<detail>
+		<band height="65">
+			<element kind="frame" uuid="17414b9e-449f-4dd6-a9bc-38dece370fb6" mode="Opaque" x="20" y="5" width="480" height="15" forecolor="#CCFFFF" backcolor="#CCFFFF">
+				<element kind="staticText" uuid="ce57a7b2-5b94-4d50-83bc-7d0fb573fd8e" mode="Opaque" x="0" y="2" width="60" height="11" backcolor="#CCFFFF" style="Sans_Bold">
+					<text><![CDATA[部门编号:]]></text>
+				</element>
+				<element kind="textField" uuid="17cc6d4c-6bb7-4bcf-821c-2ec5aba28658" mode="Opaque" x="60" y="2" width="80" height="11" backcolor="#CCFFFF" style="Sans_Bold">
+					<expression><![CDATA[$F{DeptID}]]></expression>
+				</element>
+				<element kind="staticText" uuid="d2c77d76-544d-4cc6-b408-f011184e71c0" mode="Opaque" x="150" y="2" width="50" height="11" backcolor="#CCFFFF" style="Sans_Bold">
+					<text><![CDATA[部门名称:]]></text>
+				</element>
+				<element kind="textField" uuid="c0f16314-3474-4076-b237-67f7f1dd2f54" mode="Opaque" x="200" y="2" width="120" height="11" backcolor="#CCFFFF" style="Sans_Bold">
+					<expression><![CDATA[$F{DeptName}]]></expression>
+				</element>
+				<element kind="staticText" uuid="6afe36b3-c6b0-41e7-9476-35038d8a41c8" mode="Opaque" x="330" y="2" width="50" height="11" backcolor="#CCFFFF" style="Sans_Bold">
+					<text><![CDATA[办公地点:]]></text>
+				</element>
+				<element kind="textField" uuid="3df7e04c-6e22-4ee1-8246-f21f92cea4ce" mode="Opaque" x="380" y="2" width="100" height="11" backcolor="#CCFFFF" style="Sans_Bold">
+					<expression><![CDATA[$F{Location}]]></expression>
+				</element>
+			</element>
+			<element kind="line" uuid="28e3571f-9697-4c5e-ada4-5866697d1893" x="20" y="22" width="480" height="1"/>
+			<element kind="subreport" uuid="fc3a3436-4650-4746-a71c-51280d0e8ca1" x="20" y="25" width="480" height="35" removeLineWhenBlank="true">
+				<expression><![CDATA["EmployeeReport.jasper"]]></expression>
+				<parameter name="XML_DATA_DOCUMENT">
+					<expression><![CDATA[$P{XML_DATA_DOCUMENT}]]></expression>
+				</parameter>
+				<parameter name="XML_DATE_PATTERN">
+					<expression><![CDATA[$P{XML_DATE_PATTERN}]]></expression>
+				</parameter>
+				<parameter name="XML_NUMBER_PATTERN">
+					<expression><![CDATA[$P{XML_NUMBER_PATTERN}]]></expression>
+				</parameter>
+				<parameter name="XML_LOCALE">
+					<expression><![CDATA[$P{XML_LOCALE}]]></expression>
+				</parameter>
+				<parameter name="XML_TIME_ZONE">
+					<expression><![CDATA[$P{XML_TIME_ZONE}]]></expression>
+				</parameter>
+				<parameter name="DeptID">
+					<expression><![CDATA[$F{DeptID}]]></expression>
+				</parameter>
+			</element>
+			<element kind="line" uuid="270f2142-e2b3-4d0d-a9b6-d9d9de534f93" x="20" y="62" width="480" height="2" forecolor="#0000FF"/>
+		</band>
+	</detail>
+</jasperReport>

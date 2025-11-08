@@ -1,0 +1,84 @@
+<jasperReport name="EmployeeReport" language="java" pageWidth="500" pageHeight="842" columnWidth="500" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="cf0f3905-c37b-4f9e-935b-b7a3e7c2d52e">
+	<style name="Sans_Normal" default="true" fontName="DejaVu Sans" fontSize="9.0" bold="false" italic="false" underline="false" strikeThrough="false"/>
+	<style name="Sans_Bold" fontName="DejaVu Sans" fontSize="9.0" bold="true" italic="false" underline="false" strikeThrough="false"/>
+	<parameter name="DeptID" class="java.lang.String"/>
+	<query language="xPath"><![CDATA[/Company/Department[DeptID='$P{DeptID}']/Employee]]></query>
+	<field name="EmpID" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="EmpID"/>
+	</field>
+	<field name="EmpName" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="EmpName"/>
+	</field>
+	<field name="Position" class="java.lang.String">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="Position"/>
+	</field>
+	<field name="Salary" class="java.lang.Double">
+		<property name="net.sf.jasperreports.xpath.field.expression" value="Salary"/>
+	</field>
+	<variable name="TotalSalary" calculation="Sum" class="java.lang.Double">
+		<expression><![CDATA[$F{Salary}]]></expression>
+	</variable>
+	<columnHeader height="14">
+		<element kind="frame" uuid="e127e3e5-7b27-46a1-87a2-daff90117e01" mode="Opaque" x="40" y="2" width="460" height="10" forecolor="#CCFFCC" backcolor="#CCFFCC">
+			<element kind="staticText" uuid="260dca7f-a08f-4f45-ab45-1f53cb729c0c" mode="Opaque" x="0" y="0" width="50" height="10" backcolor="#CCFFCC" style="Sans_Bold">
+				<text><![CDATA[员工编号]]></text>
+			</element>
+			<element kind="staticText" uuid="ded7c741-0cd0-4153-a712-bddb9ac60943" mode="Opaque" x="55" y="0" width="80" height="10" backcolor="#CCFFCC" style="Sans_Bold">
+				<text><![CDATA[姓名]]></text>
+			</element>
+			<element kind="staticText" uuid="48079118-788c-4f46-920e-2a0b93765521" mode="Opaque" x="140" y="0" width="120" height="10" backcolor="#CCFFCC" style="Sans_Bold">
+				<text><![CDATA[职位]]></text>
+			</element>
+			<element kind="staticText" uuid="be1cd495-a2e8-4fb8-9664-b9e22fefcf78" mode="Opaque" x="265" y="0" width="80" height="10" backcolor="#CCFFCC" hTextAlign="Right" style="Sans_Bold">
+				<text><![CDATA[薪资(元)]]></text>
+			</element>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="35">
+			<element kind="textField" uuid="9b8ca0e3-bbd8-4f23-adba-75203946a88b" x="40" y="2" width="50" height="10" style="Sans_Bold">
+				<expression><![CDATA[$F{EmpID}]]></expression>
+			</element>
+			<element kind="textField" uuid="14cfcfd7-a9c1-4085-96a6-58c4a02cd693" x="95" y="2" width="80" height="10" style="Sans_Bold">
+				<expression><![CDATA[$F{EmpName}]]></expression>
+			</element>
+			<element kind="textField" uuid="52e17d47-c4b4-4d26-aacd-5759927710b7" x="180" y="2" width="120" height="10">
+				<expression><![CDATA[$F{Position}]]></expression>
+			</element>
+			<element kind="textField" uuid="c1778961-5eb3-472a-8eb0-c0fa0ef586e0" x="305" y="2" width="80" height="10" pattern="#,##0.00" hTextAlign="Right">
+				<expression><![CDATA[$F{Salary}]]></expression>
+			</element>
+			<element kind="subreport" uuid="0da30fb2-d7e0-4e67-9acb-5dadcbbdbb17" x="40" y="15" width="460" height="18" removeLineWhenBlank="true">
+				<expression><![CDATA["ProjectReport.jasper"]]></expression>
+				<parameter name="XML_DATA_DOCUMENT">
+					<expression><![CDATA[$P{XML_DATA_DOCUMENT}]]></expression>
+				</parameter>
+				<parameter name="XML_DATE_PATTERN">
+					<expression><![CDATA[$P{XML_DATE_PATTERN}]]></expression>
+				</parameter>
+				<parameter name="XML_NUMBER_PATTERN">
+					<expression><![CDATA[$P{XML_NUMBER_PATTERN}]]></expression>
+				</parameter>
+				<parameter name="XML_LOCALE">
+					<expression><![CDATA[$P{XML_LOCALE}]]></expression>
+				</parameter>
+				<parameter name="XML_TIME_ZONE">
+					<expression><![CDATA[$P{XML_TIME_ZONE}]]></expression>
+				</parameter>
+				<parameter name="EmpID">
+					<expression><![CDATA[$F{EmpID}]]></expression>
+				</parameter>
+			</element>
+		</band>
+	</detail>
+	<summary height="12">
+		<element kind="frame" uuid="a40e6335-31ce-4faa-beb3-063b1b2ef3ff" mode="Opaque" x="40" y="2" width="460" height="10" forecolor="#99FF99" backcolor="#99FF99">
+			<element kind="staticText" uuid="12487ad4-ea3d-442d-953e-092cfad7dc9d" mode="Opaque" x="180" y="0" width="80" height="10" backcolor="#99FF99" hTextAlign="Right" style="Sans_Bold">
+				<text><![CDATA[员工薪资小计:]]></text>
+			</element>
+			<element kind="textField" uuid="15617ef0-8a6e-4fea-a810-d0d52c0cbd73" mode="Opaque" x="265" y="0" width="80" height="10" backcolor="#99FF99" pattern="#,##0.00" hTextAlign="Right" style="Sans_Bold">
+				<expression><![CDATA[$V{TotalSalary}]]></expression>
+			</element>
+		</element>
+	</summary>
+</jasperReport>
