@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="YearRevenueExpenseReport" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="30" bottomMargin="30" uuid="8f5a1e9a-4b3b-4c5d-9e0f-2a3b4c5d6e7f">
+	<property name="net.sf.jasperreports.print.create.bookmarks" value="false"/>
+	<style name="Sans_Normal" default="true" fontName="DejaVu Sans" fontSize="10.0" bold="false" italic="false" underline="false" strikeThrough="false"/>
+	<style name="Sans_Bold" fontName="DejaVu Sans" fontSize="10.0" bold="true" italic="false" underline="false" strikeThrough="false"/>
+
+	<!-- 数据字段定义 -->
+	<field name="category" class="java.lang.String"/>
+	<field name="year" class="java.lang.Integer"/>
+	<field name="metricType" class="java.lang.String"/>
+	<field name="value" class="java.lang.Double"/>
+
+	<!-- 标题 -->
+	<title height="50">
+		<element kind="staticText" uuid="a1b2c3d4-e5f6-4a5b-8c9d-1a2b3c4d5e6f" x="0" y="5" width="802" height="30" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+			<text><![CDATA[年度收入支出交叉报表]]></text>
+		</element>
+	</title>
+
+	<!-- 摘要 -->
+	<summary height="280">
+		<element kind="crosstab" uuid="c3d4e5f6-a7b8-4c5d-9e1f-2a3b4c5d6e7f" x="0" y="10" width="802" height="260">
+				<dataset/>
+
+				<!-- 表头单元格 -->
+				<headerCell>
+					<element kind="staticText" uuid="e6f7a8b9-c1d2-4f5a-9b1c-2d3e4f5a6b7c" x="5" y="2" width="110" height="38" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+						<text><![CDATA[产品类别]]></text>
+					</element>
+					<box>
+						<pen lineWidth="1.0"/>
+					</box>
+				</headerCell>
+
+				<!-- 行组：产品类别 -->
+				<rowGroup name="CategoryRow" width="120" totalPosition="End">
+					<bucket class="java.lang.String">
+						<expression><![CDATA[$F{category}]]></expression>
+					</bucket>
+					<header>
+						<element kind="textField" uuid="d4e5f6a7-b8c9-4d5e-9f1a-2b3c4d5e6f7a" x="5" y="2" width="110" height="20" fontSize="10.0" vTextAlign="Middle" style="Sans_Normal">
+							<expression><![CDATA[$V{CategoryRow}]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</header>
+					<totalHeader mode="Opaque" backcolor="#E0E0E0">
+						<element kind="staticText" uuid="e5f6a7b8-c9d1-4e5f-9a1b-2c3d4e5f6a7b" x="5" y="2" width="110" height="20" fontSize="11.0" bold="true" vTextAlign="Middle" style="Sans_Bold">
+							<text><![CDATA[总计]]></text>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</totalHeader>
+				</rowGroup>
+
+				<!-- 一级列组：年度（动态） -->
+				<columnGroup name="YearColumn" height="25" totalPosition="End">
+					<bucket class="java.lang.Integer">
+						<expression><![CDATA[$F{year}]]></expression>
+					</bucket>
+					<header>
+						<element kind="textField" uuid="f6a7b8c9-d1e2-4f5a-9b1c-2d3e4f5a6b7c" x="2" y="2" width="50" height="20" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+							<expression><![CDATA[$V{YearColumn} + " 年"]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</header>
+					<totalHeader mode="Opaque" backcolor="#FFE0B0">
+						<element kind="staticText" uuid="a7b8c9d1-e2f3-4a5b-9c1d-2e3f4a5b6c7d" x="2" y="2" width="50" height="20" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+							<text><![CDATA[合计]]></text>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</totalHeader>
+				</columnGroup>
+
+				<!-- 二级列组：财务指标（收入/支出） -->
+				<columnGroup name="MetricColumn" height="20">
+					<bucket class="java.lang.String">
+						<expression><![CDATA[$F{metricType}]]></expression>
+					</bucket>
+					<header>
+						<element kind="textField" uuid="b8c9d1e2-f3a4-4b5c-9d1e-2f3a4b5c6d7e" x="0" y="0" width="54" height="18" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Sans_Bold">
+							<expression><![CDATA[$V{MetricColumn}.equals("支出") ? "支出静" : $V{MetricColumn}]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</header>
+				</columnGroup>
+
+				<!-- 度量值：金额总和 -->
+				<measure name="ValueMeasure" calculation="Sum" class="java.lang.Double">
+					<expression><![CDATA[$F{value}]]></expression>
+				</measure>
+
+				<!-- 数据单元格 -->
+				<cell width="54" height="25">
+					<contents>
+						<element kind="textField" uuid="c9d1e2f3-a4b5-4c5d-9e1f-2a4b5c6d7e8f" x="2" y="2" width="50" height="21" pattern="#,##0.00" fontSize="9.0" hTextAlign="Right" vTextAlign="Middle" style="Sans_Normal">
+							<expression><![CDATA[$V{ValueMeasure}]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</contents>
+				</cell>
+
+				<!-- 年度总计单元格 -->
+				<cell width="54" height="25" columnTotalGroup="YearColumn">
+					<contents mode="Opaque" backcolor="#FFF8E0">
+						<element kind="textField" uuid="d1e2f3a4-b5c6-4d5e-9f1a-2b5c6d7e8f9a" x="2" y="2" width="50" height="21" pattern="#,##0.00" fontSize="9.0" bold="true" hTextAlign="Right" vTextAlign="Middle" style="Sans_Bold">
+							<expression><![CDATA[$V{ValueMeasure}]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</contents>
+				</cell>
+
+				<!-- 类别总计单元格 -->
+				<cell width="54" height="25" rowTotalGroup="CategoryRow">
+					<contents mode="Opaque" backcolor="#F0F0F0">
+						<element kind="textField" uuid="e2f3a4b5-c6d7-4e5f-9a1b-2c6d7e8f9a1b" x="2" y="2" width="50" height="21" pattern="#,##0.00" fontSize="9.0" bold="true" hTextAlign="Right" vTextAlign="Middle" style="Sans_Bold">
+							<expression><![CDATA[$V{ValueMeasure}]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</contents>
+				</cell>
+
+				<!-- 总计单元格 -->
+				<cell width="54" height="25" rowTotalGroup="CategoryRow" columnTotalGroup="YearColumn">
+					<contents mode="Opaque" backcolor="#D0D0D0">
+						<element kind="textField" uuid="f3a4b5c6-d7e8-4f5a-9b1c-2d7e8f9a1b2c" x="2" y="2" width="50" height="21" pattern="#,##0.00" fontSize="10.0" bold="true" hTextAlign="Right" vTextAlign="Middle" style="Sans_Bold">
+							<expression><![CDATA[$V{ValueMeasure}]]></expression>
+						</element>
+						<box>
+							<pen lineWidth="1.0"/>
+						</box>
+					</contents>
+				</cell>
+		</element>
+	</summary>
+
+	<!-- 页脚 -->
+	<pageFooter height="20">
+		<element kind="textField" uuid="b5c6d7e8-f9a1-4b5c-9d1e-2f9a1b2c3d4e" x="350" y="3" width="100" height="15" fontSize="9.0" hTextAlign="Center" style="Sans_Normal">
+			<expression><![CDATA["第 " + $V{PAGE_NUMBER} + " 页"]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>
